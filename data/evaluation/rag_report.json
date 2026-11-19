@@ -9,9 +9,9 @@
     "mrr_at_3": 0.9167,
     "rejection_accuracy": 0.75,
     "overall_accuracy": 0.8611,
-    "average_latency_ms": 3.02,
-    "p50_latency_ms": 2.87,
-    "p95_latency_ms": 3.99,
+    "average_latency_ms": 1.5,
+    "p50_latency_ms": 1.4,
+    "p95_latency_ms": 2.03,
     "errors": [
       {
         "question": "无质量问题的商品退货需要保持什么状态？",
@@ -242,9 +242,9 @@
     "mrr_at_3": 0.9349,
     "rejection_accuracy": 1.0,
     "overall_accuracy": 0.8889,
-    "average_latency_ms": 10.8,
-    "p50_latency_ms": 10.59,
-    "p95_latency_ms": 13.09,
+    "average_latency_ms": 6.11,
+    "p50_latency_ms": 5.96,
+    "p95_latency_ms": 7.85,
     "errors": [
       {
         "question": "无质量问题的商品退货需要保持什么状态？",
@@ -434,9 +434,9 @@
     "mrr_at_3": 0.9661,
     "rejection_accuracy": 1.0,
     "overall_accuracy": 0.9444,
-    "average_latency_ms": 11.53,
-    "p50_latency_ms": 11.53,
-    "p95_latency_ms": 13.47,
+    "average_latency_ms": 6.36,
+    "p50_latency_ms": 6.25,
+    "p95_latency_ms": 7.41,
     "errors": [
       {
         "question": "无质量问题的商品退货需要保持什么状态？",
