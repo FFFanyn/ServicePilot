@@ -1,9 +1,15 @@
-"""Online Qwen customer-support agent with an offline fallback."""
+"""DeepSeek customer-support agent with an offline fallback."""
 
 from __future__ import annotations
 
 import logging
 import re
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and not __package__:
+    # 直接执行文件时，避免同目录 agents.py 遮蔽 agents 包。
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from langchain.agents import create_agent
 from langchain.agents.middleware import (
@@ -14,7 +20,7 @@ from langchain.agents.middleware import (
 )
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import HumanMessage
-from langchain_openai import ChatOpenAI
+from langchain_deepseek import ChatDeepSeek
 from langgraph.graph.state import CompiledStateGraph
 
 from agents.customer_support_mock import customer_support_mock
@@ -23,6 +29,22 @@ from core import settings
 from customer_support.tools import CUSTOMER_SUPPORT_TOOLS
 
 logger = logging.getLogger(__name__)
+
+
+def _build_deepseek_model() -> ChatDeepSeek:
+    """Share the model configuration between the agent and connection check."""
+    if not settings.DEEPSEEK_API_KEY:
+        raise ValueError("请在本地 .env 中配置 DEEPSEEK_API_KEY")
+    return ChatDeepSeek(
+        api_key=settings.DEEPSEEK_API_KEY,
+        model="deepseek-flash",
+        temperature=0,
+        streaming=True,
+        timeout=60,
+        max_retries=2,
+        extra_body={"thinking": {"type": "disabled"}},
+    )
+
 
 SYSTEM_PROMPT = """
 你是星河商城的智能客服与工单协同 Agent。
@@ -156,39 +178,30 @@ def build_customer_support_graph(model: BaseChatModel) -> CompiledStateGraph:
                 }
             ),
         ],
-        name="customer-support-qwen",
+        name="customer-support-deepseek",
     )
 
 
 class CustomerSupportAgent(LazyLoadingAgent):
-    """Select Qwen when configured, otherwise retain the deterministic mock."""
+    """Select DeepSeek when configured, otherwise retain the deterministic mock."""
 
-    def _qwen_is_configured(self) -> bool:
-        return bool(
-            settings.DASHSCOPE_API_KEY and settings.DASHSCOPE_BASE_URL and settings.DASHSCOPE_MODEL
-        )
+    def _deepseek_is_configured(self) -> bool:
+        return bool(settings.DEEPSEEK_API_KEY)
 
     async def load(self) -> None:
         mode = settings.CUSTOMER_SUPPORT_MODE.lower()
-        use_qwen = mode == "qwen" or (mode == "auto" and self._qwen_is_configured())
-        if mode not in {"auto", "mock", "qwen"}:
-            raise ValueError("CUSTOMER_SUPPORT_MODE must be auto, mock, or qwen")
-        if use_qwen and not self._qwen_is_configured():
-            raise ValueError("Qwen mode requires all DASHSCOPE settings")
+        use_deepseek = mode in {"deepseek", "qwen"} or (
+            mode == "auto" and self._deepseek_is_configured()
+        )
+        if mode not in {"auto", "mock", "qwen", "deepseek"}:
+            raise ValueError("CUSTOMER_SUPPORT_MODE must be auto, mock, qwen, or deepseek")
+        if use_deepseek and not self._deepseek_is_configured():
+            raise ValueError("DeepSeek mode requires DEEPSEEK_API_KEY")
 
-        if use_qwen:
-            model = ChatOpenAI(
-                api_key=settings.DASHSCOPE_API_KEY,
-                base_url=settings.DASHSCOPE_BASE_URL,
-                model=settings.DASHSCOPE_MODEL,
-                temperature=0,
-                streaming=True,
-                timeout=60,
-                max_retries=2,
-                extra_body={"enable_thinking": False},
-            )
+        if use_deepseek:
+            model = _build_deepseek_model()
             self._graph = build_customer_support_graph(model)
-            logger.info("Customer support mode: Qwen")
+            logger.info("Customer support mode: DeepSeek")
         else:
             self._graph = customer_support_mock
             logger.info("Customer support mode: offline mock")
@@ -196,3 +209,29 @@ class CustomerSupportAgent(LazyLoadingAgent):
 
 
 customer_support_agent = CustomerSupportAgent()
+
+
+if __name__ == "__main__":
+    # 从项目根目录执行：python src/agents/customer_support_agent.py
+    from openai import APIConnectionError, APIStatusError, APITimeoutError
+
+    try:
+        model = _build_deepseek_model()
+        print("正在测试 DeepSeek API（deepseek-flash）……", flush=True)
+        response = model.invoke([HumanMessage(content="请只回复：连接成功")])
+        if not response.content:
+            raise ValueError("API 返回了空内容")
+    except APITimeoutError:
+        print("连接失败：请求超时，请检查网络或稍后重试。", file=sys.stderr)
+        sys.exit(1)
+    except APIConnectionError:
+        print("连接失败：无法访问 DeepSeek API，请检查网络和代理配置。", file=sys.stderr)
+        sys.exit(1)
+    except APIStatusError as exc:
+        print(f"连接失败：API 返回 HTTP {exc.status_code}，请检查密钥、余额及模型权限。", file=sys.stderr)
+        sys.exit(1)
+    except ValueError as exc:
+        print(f"测试失败：{exc}", file=sys.stderr)
+        sys.exit(1)
+    else:
+        print(f"API 连通成功，模型回复：{response.content}")

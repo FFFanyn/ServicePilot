@@ -59,6 +59,7 @@ dependencies = [
     "langchain-mcp-adapters>=0.3.0",
     "ddgs>=9.14.4",
     "fastembed>=0.8.0",
+    "langchain-deepseek>=1.1.1",
 ]
 
 [dependency-groups]
