@@ -1,9 +1,8 @@
-"""DeepSeek customer-support agent with an offline fallback."""
+"""DeepSeek-only customer-support agent."""
 
 from __future__ import annotations
 
 import logging
-import re
 import sys
 from pathlib import Path
 
@@ -23,12 +22,15 @@ from langchain_core.messages import HumanMessage
 from langchain_deepseek import ChatDeepSeek
 from langgraph.graph.state import CompiledStateGraph
 
-from agents.customer_support_mock import customer_support_mock
 from agents.lazy_agent import LazyLoadingAgent
+from agents.tool_trace_middleware import tool_trace_middleware
 from core import settings
+from customer_support.question_router import QuestionRouter
+from customer_support.trace_service import record_route
 from customer_support.tools import CUSTOMER_SUPPORT_TOOLS
 
 logger = logging.getLogger(__name__)
+question_router = QuestionRouter()
 
 
 def _build_deepseek_model() -> ChatDeepSeek:
@@ -54,6 +56,8 @@ SYSTEM_PROMPT = """
    投诉或人工客服升级等商城政策时，必须立即
    调用 search_policy。不得只做自我介绍，不得返回功能菜单，不得先追问用户。
    回答必须基于工具返回的原文，并标注来源文件和章节。
+   若工具返回 evidence_status=insufficient 或 unavailable，明确说明证据不足或暂无法判断，不推测；
+   为 partial 时只回答有依据的部分，并说明缺失信息。只能引用工具提供的材料。
 2. 订单查询必须调用 get_order_status；退款资格必须调用 check_refund_eligibility。
 3. 查询订单或退款资格前必须获得订单号和手机号后四位，缺少时先向用户询问。
 4. 如果用户已经给出订单号和手机号后四位，并提出“查询订单、订单状态、物流状态、
@@ -76,45 +80,8 @@ SYSTEM_PROMPT = """
 
 
 def _forced_tool_for_message(message: str) -> str | None:
-    """Route clear business intents deterministically; leave ambiguous ones to the LLM."""
-    text = re.sub(r"\s+", "", message.lower())
-    has_order_id = bool(re.search(r"(?:ord|ol)\d{4,6}", text, re.IGNORECASE))
-    has_phone_last4 = bool(re.search(r"(?:手机|手机号|后四位)[^\d]{0,8}\d{4}", text))
-
-    if has_order_id and has_phone_last4:
-        if any(term in text for term in ("退款", "退货", "能退", "资格")):
-            return "check_refund_eligibility"
-        if any(term in text for term in ("查询", "状态", "物流", "延迟", "到哪")):
-            return "get_order_status"
-
-    policy_terms = (
-        "政策",
-        "规则",
-        "条件",
-        "七天无理由",
-        "发票",
-        "保修",
-        "质保",
-        "换货",
-        "补发",
-        "取消订单",
-        "退款到账",
-        "收货地址",
-        "修改地址",
-        "支付失败",
-        "重复扣款",
-        "优惠券",
-        "促销",
-        "隐私",
-        "验证码",
-        "投诉",
-        "维修",
-        "人工客服",
-        "真人客服",
-    )
-    if not has_order_id and any(term in text for term in policy_terms):
-        return "search_policy"
-    return None
+    """保留旧接口，供现有测试和评测脚本使用。"""
+    return question_router.route(message).tool_name
 
 
 @wrap_model_call
@@ -140,11 +107,14 @@ async def deterministic_tool_routing(
         return await handler(request)
     if not isinstance(content, str):
         return await handler(request)
-    tool_name = _forced_tool_for_message(content)
+    decision = question_router.route(content)
+    await record_route(decision)
+    tool_name = decision.tool_name
     logger.debug(
-        "Deterministic routing candidate: tool=%s, content_length=%d",
-        tool_name,
-        len(content),
+        "Deterministic routing candidate: intent=%s, tool=%s, reason=%s",
+        decision.intent,
+        decision.tool_name,
+        decision.reason,
     )
     if tool_name is None:
         return await handler(request)
@@ -169,6 +139,7 @@ def build_customer_support_graph(model: BaseChatModel) -> CompiledStateGraph:
         system_prompt=SYSTEM_PROMPT,
         middleware=[
             deterministic_tool_routing,
+            tool_trace_middleware,
             HumanInTheLoopMiddleware(
                 interrupt_on={
                     "create_support_ticket": {
@@ -182,30 +153,18 @@ def build_customer_support_graph(model: BaseChatModel) -> CompiledStateGraph:
     )
 
 
-class CustomerSupportAgent(LazyLoadingAgent):
-    """Select DeepSeek when configured, otherwise retain the deterministic mock."""
+def create_deepseek_graph() -> CompiledStateGraph:
+    """Factory for the service and LangGraph development server."""
+    return build_customer_support_graph(_build_deepseek_model())
 
-    def _deepseek_is_configured(self) -> bool:
-        return bool(settings.DEEPSEEK_API_KEY)
+
+class CustomerSupportAgent(LazyLoadingAgent):
+    """Run the customer-support graph exclusively through DeepSeek."""
 
     async def load(self) -> None:
-        mode = settings.CUSTOMER_SUPPORT_MODE.lower()
-        use_deepseek = mode in {"deepseek", "qwen"} or (
-            mode == "auto" and self._deepseek_is_configured()
-        )
-        if mode not in {"auto", "mock", "qwen", "deepseek"}:
-            raise ValueError("CUSTOMER_SUPPORT_MODE must be auto, mock, qwen, or deepseek")
-        if use_deepseek and not self._deepseek_is_configured():
-            raise ValueError("DeepSeek mode requires DEEPSEEK_API_KEY")
-
-        if use_deepseek:
-            model = _build_deepseek_model()
-            self._graph = build_customer_support_graph(model)
-            logger.info("Customer support mode: DeepSeek")
-        else:
-            self._graph = customer_support_mock
-            logger.info("Customer support mode: offline mock")
+        self._graph = create_deepseek_graph()
         self._loaded = True
+        logger.info("Customer support mode: DeepSeek (deepseek-flash)")
 
 
 customer_support_agent = CustomerSupportAgent()
@@ -228,7 +187,10 @@ if __name__ == "__main__":
         print("连接失败：无法访问 DeepSeek API，请检查网络和代理配置。", file=sys.stderr)
         sys.exit(1)
     except APIStatusError as exc:
-        print(f"连接失败：API 返回 HTTP {exc.status_code}，请检查密钥、余额及模型权限。", file=sys.stderr)
+        print(
+            f"连接失败：API 返回 HTTP {exc.status_code}，请检查密钥、余额及模型权限。",
+            file=sys.stderr,
+        )
         sys.exit(1)
     except ValueError as exc:
         print(f"测试失败：{exc}", file=sys.stderr)

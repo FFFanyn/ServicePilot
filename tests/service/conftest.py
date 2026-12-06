@@ -21,7 +21,8 @@ def mock_agent():
         return_value=[("values", {"messages": [AIMessage(content="Test response")]})]
     )
     agent_mock.get_state = Mock()  # Default empty mock for get_state
-    with patch("service.service.get_agent", Mock(return_value=agent_mock)):
+    with (patch("service.service.get_agent", Mock(return_value=agent_mock)),
+          patch("service.streaming.get_agent", Mock(return_value=agent_mock))):
         yield agent_mock
 
 
@@ -41,11 +42,13 @@ def mock_httpx():
         def mock_stream(method: str, url: str, **kwargs):
             # Strip the base URL since TestClient expects just the path
             path = url.replace("http://0.0.0.0", "")
+            kwargs.pop("trust_env", None)
             return client.stream(method, path, **kwargs)
 
         def mock_get(url: str, **kwargs):
             # Strip the base URL since TestClient expects just the path
             path = url.replace("http://0.0.0.0", "")
+            kwargs.pop("trust_env", None)
             return client.get(path, **kwargs)
 
         with patch("httpx.stream", mock_stream):

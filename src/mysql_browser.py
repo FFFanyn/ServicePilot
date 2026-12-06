@@ -10,12 +10,19 @@ import httpx
 import pandas as pd
 import streamlit as st
 
+from client.client import use_environment_proxy
+
 AGENT_URL = os.getenv("AGENT_URL", "http://127.0.0.1:8080")
 
 
 @st.cache_data(ttl=10)
 def api_get(path: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
-    response = httpx.get(f"{AGENT_URL}{path}", params=params, timeout=10)
+    response = httpx.get(
+        f"{AGENT_URL}{path}",
+        params=params,
+        timeout=10,
+        trust_env=use_environment_proxy(AGENT_URL),
+    )
     response.raise_for_status()
     return response.json()
 

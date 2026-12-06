@@ -13,7 +13,6 @@ class Provider(StrEnum):
     AWS = auto()
     OLLAMA = auto()
     OPENROUTER = auto()
-    FAKE = auto()
 
 
 class OpenAIModelName(StrEnum):
@@ -100,12 +99,6 @@ class OpenAICompatibleName(StrEnum):
     OPENAI_COMPATIBLE = "openai-compatible"
 
 
-class FakeModelName(StrEnum):
-    """Fake model for testing."""
-
-    FAKE = "fake"
-
-
 type AllModelEnum = (
     OpenAIModelName
     | OpenAICompatibleName
@@ -118,5 +111,4 @@ type AllModelEnum = (
     | AWSModelName
     | OllamaModelName
     | OpenRouterModelName
-    | FakeModelName
 )

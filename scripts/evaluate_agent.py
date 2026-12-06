@@ -20,8 +20,8 @@ from customer_support.store import (  # noqa: E402
     refund_eligibility,
 )
 
-DEFAULT_CASES = Path("data/evaluation/agent_routing_cases.json")
-DEFAULT_REPORT = Path("data/evaluation/agent_report.json")
+DEFAULT_CASES = Path("evaluation/agent_routing_cases.json")
+DEFAULT_REPORT = Path("evaluation/agent_report.json")
 
 
 def _check(name: str, condition: bool, actual: Any, expected: Any) -> dict[str, Any]:

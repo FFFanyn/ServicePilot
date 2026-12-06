@@ -13,10 +13,10 @@ from typing import Any
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from customer_support.rag import PolicyKnowledgeBase  # noqa: E402
+from rag.retrieval import PolicyKnowledgeBase  # noqa: E402
 
-DEFAULT_CASES = Path("data/evaluation/rag_cases.json")
-DEFAULT_REPORT = Path("data/evaluation/rag_report.json")
+DEFAULT_CASES = Path("evaluation/rag_cases.json")
+DEFAULT_REPORT = Path("evaluation/rag_report.json")
 
 
 def evaluate(
@@ -26,7 +26,9 @@ def evaluate(
 ) -> dict[str, Any]:
     """Compute positive retrieval, out-of-scope rejection, and latency metrics."""
     # Warm up ONNX/Chroma so the three methods compare steady-state latency.
-    knowledge_base.search(cases[0]["question"], top_k=3, method=method)
+    base_method = "hybrid" if method == "hybrid_rerank" else method
+    rerank = method == "hybrid_rerank"
+    knowledge_base.search(cases[0]["question"], top_k=3, method=base_method, use_reranker=rerank)
     hit_at_1 = 0
     hit_at_3 = 0
     reciprocal_rank = 0.0
@@ -37,7 +39,7 @@ def evaluate(
 
     for case in cases:
         started = time.perf_counter()
-        hits = knowledge_base.search(case["question"], top_k=3, method=method)
+        hits = knowledge_base.search(case["question"], top_k=3, method=base_method, use_reranker=rerank)
         latencies_ms.append((time.perf_counter() - started) * 1000)
         predicted = [hit["title"] for hit in hits]
         expected = case["expected_title"]
@@ -59,6 +61,7 @@ def evaluate(
                 "case_type": case.get("case_type", "unspecified"),
                 "correct": correct,
                 "top_hit": hits[0] if hits else None,
+                "hits": hits,
             }
         )
 
@@ -81,6 +84,7 @@ def evaluate(
         "p50_latency_ms": round(median(latencies_ms), 2),
         "p95_latency_ms": round(ordered_latency[p95_index], 2),
         "errors": [detail for detail in details if not detail["correct"]],
+        "details": details,
     }
 
 
@@ -89,6 +93,7 @@ def main() -> None:
     parser.add_argument("--cases", type=Path, default=DEFAULT_CASES)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     parser.add_argument("--rebuild", action="store_true")
+    parser.add_argument("--with-rerank", action="store_true", help="评测可选交叉编码器重排")
     args = parser.parse_args()
 
     cases = json.loads(args.cases.read_text(encoding="utf-8"))
@@ -96,7 +101,10 @@ def main() -> None:
     chunk_count = knowledge_base.ensure_index(force_rebuild=args.rebuild)
     print(f"知识库索引完成：{chunk_count} 个切片")
 
-    reports = [evaluate(knowledge_base, cases, method) for method in ("lexical", "dense", "hybrid")]
+    methods = ["lexical", "dense", "hybrid"]
+    if args.with_rerank:
+        methods.append("hybrid_rerank")
+    reports = [evaluate(knowledge_base, cases, method) for method in methods]
     for report in reports:
         print(
             f"{report['method']:>7} | "

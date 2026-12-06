@@ -8,7 +8,7 @@
 - 时间范围：2016—2018年
 - 说明：Olist公开的匿名真实商业数据
 
-原始CSV放在`data/raw/olist`，该目录被Git忽略，不随项目提交。
+原始 CSV 通常放在 `data/raw/olist` 或 `data/raw`，可通过 `--source` 指定。
 
 ## 数据真实性边界
 
@@ -34,20 +34,50 @@
 - 客服工单及其处理状态。
 - 商品是否拆封。原数据没有该字段，程序不会伪造；七天内退款会返回“需人工审核”。
 
-## 导入
+## 直接导入 MySQL（默认）
+
+先启动本地 MySQL，并确认已存在 ecommerce_support 数据库。新库执行
+uv run python scripts/init_mysql.py 初始化表结构。
+脚本不创建、重建或修改表结构，也不需要配置模型 API 密钥。
+CSV 可位于 data/raw/olist 或 data/raw；当前目录不同时使用 --source 指定。
+
+在项目根目录的 PowerShell 中运行：
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\import_olist.py
+$env:MYSQL_HOST = "127.0.0.1"
+$env:MYSQL_PORT = "3306"
+$env:MYSQL_USER = "support_app"
+$env:MYSQL_PASSWORD = "你的数据库密码"
+python scripts/import_olist.py --database ecommerce_support
 ```
 
-数据库已存在时，确认需要完整重建再使用：
+也支持项目根目录 .env 中的 MYSQL_* 配置；已有环境变量优先。
+--host、--port、--user、--database 可覆盖连接配置。主机运行时应使用
+127.0.0.1 和实际监听端口；MYSQL_PORT 默认 3306。
+
+数据量较大时可调整 --batch-size（默认 2000）；--limit 100 表示只导入前
+100 笔按购买时间排序的订单及其关联数据，不是每个 CSV 各取 100 行。
+--limit 会改变快照日期和数据范围，适合独立测试库。
+
+导入顺序为客户、商品、卖家、订单、明细、支付、评价。缺失值转为 SQL NULL，
+四位演示凭据保留前导零。所有批次、元数据、质量校验和导入记录在同一事务中完成，
+中途失败回滚，不使用 TRUNCATE 或关闭外键。要求相关表均为 InnoDB。
+
+相同 CSV 内容及 limit 已成功导入、各表行数符合预期时跳过写入。目标表已有数据
+而未匹配本次导入记录时，默认拒绝覆盖；确认替换可使用：
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\import_olist.py --force
+python scripts/import_olist.py --database ecommerce_support --force
 ```
 
-脚本先生成临时SQLite数据库，所有表写入并创建索引后才替换正式文件，避免失败时留下
-半成品。输出数据库为`data/olist_support.db`。
+--force 只事务性替换七张导入数据表，不清空演示 customers/orders、
+support_tickets、pending_actions 或 olist_support_tickets。
+已有 Olist 工单时拒绝替换关联订单，防止工单引用的数据被重映射。
+dataset_metadata 仅更新本次来源相关键；migration_history 记录
+olist_csv_direct_v1。命令成功后输出各表行数、质量检查和演示查询凭据。
+
+脚本仅支持 MySQL，不再生成 SQLite 快照，也不提供 `--backend` 参数。
+部署步骤见 [本地运行](../deployment/local-mysql.md)。
 
 ## 关系表
 
@@ -83,7 +113,7 @@ customers 1 ── N orders 1 ── N order_items N ── 1 products
 - 孤儿订单明细：0
 - 重复订单别名：0
 
-机器可读报告：`data/evaluation/olist_import_report.json`
+机器可读报告：`evaluation/olist_import_report.json`
 
 ## 演示订单
 

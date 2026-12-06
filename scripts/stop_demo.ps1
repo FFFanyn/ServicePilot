@@ -12,8 +12,8 @@ function Stop-ProcessTree([int]$RootProcessId) {
     Stop-Process -Id $RootProcessId -Force
 }
 
-foreach ($Name in @("service", "app")) {
-    $PidPath = "data\logs\$Name.pid"
+foreach ($Name in @("service", "app", "browser")) {
+    $PidPath = "logs\$Name.pid"
     if (Test-Path $PidPath) {
         $ProcessId = Get-Content -LiteralPath $PidPath
         Stop-ProcessTree -RootProcessId $ProcessId
@@ -23,13 +23,14 @@ foreach ($Name in @("service", "app")) {
 }
 
 # Older versions stopped only the uv launcher and could leave its Python child.
-foreach ($Port in @(8080, 8501)) {
+foreach ($Port in @(8080, 8501, 8081)) {
     $Connection = Get-NetTCPConnection -LocalPort $Port -State Listen
     foreach ($Item in $Connection) {
         $Process = Get-CimInstance Win32_Process -Filter "ProcessId = $($Item.OwningProcess)"
         if (
             $Process.CommandLine -like "*src/run_service.py*" -or
-            $Process.CommandLine -like "*src/streamlit_app.py*"
+            $Process.CommandLine -like "*src/streamlit_app.py*" -or
+            $Process.CommandLine -like "*src/mysql_browser.py*"
         ) {
             Stop-ProcessTree -RootProcessId $Process.ProcessId
             Write-Host "Stopped leftover demo process on port $Port"

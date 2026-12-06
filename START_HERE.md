@@ -1,27 +1,40 @@
 # 从这里开始：电商智能客服与 RAG 知识库
 
-你现在不需要懂 LangGraph、FastAPI、数据库或 Docker。第一阶段的目标只有一个：
+你现在不需要懂 LangGraph、FastAPI、数据库。第一阶段的目标只有一个：
 
 > 在浏览器中完成“查政策 → 查订单 → 判断退款 → 确认创建工单”。
 
 ## 第一次使用
 
-在项目目录空白处按住 `Shift` 并点击鼠标右键，选择“在此处打开 PowerShell”，运行：
+先复制 `.env.deepseek.example` 为 `.env`，填写 `DEEPSEEK_API_KEY`。
+本项目只运行真实 DeepSeek 客服，调用外部 API 会产生费用，缺少密钥无法启动。
 
-```powershell
-.\scripts\setup_demo.cmd
+在 WSL / Ubuntu 中进入项目目录，安装依赖：
+
+```bash
+cd /home/wunan/ecommerce-support-agent
+uv sync --frozen
 ```
 
-第一次会下载约 90MB 的中文 Embedding 模型。看到 RAG 的三组指标且客服模块测试
-全部通过，表示环境、知识库、模拟数据库和核心业务代码都正常。
+填写 .env 后可运行检索评测，首次会准备本地中文向量模型：
+
+```bash
+uv run python scripts/evaluate_rag.py
+```
 
 ## 启动
 
-```powershell
-.\scripts\start_demo.cmd
+分别在两个终端、同一项目目录执行：
+
+```bash
+uv run python src/run_service.py
 ```
 
-浏览器会打开 <http://127.0.0.1:8501>。
+```bash
+uv run streamlit run src/streamlit_app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+浏览器访问 http://127.0.0.1:8501。每个终端保持运行，不会自动打开浏览器。
 
 推荐依次输入：
 
@@ -46,18 +59,18 @@
 
 ## 自动验收
 
-保持项目正在运行，然后另开一个 PowerShell：
+另开一个终端执行单元测试（不请求真实 API）：
 
-```powershell
-.\scripts\run_tests.cmd
+```bash
+uv run pytest tests/customer_support -q
 ```
 
-看到 `验收结果：9/9 项通过` 表示当前业务主流程和 RAG 路由都正常。
+测试通过表示确定性业务规则、工具调用和确认机制通过检查。真实模型效果需要另行在页面验证。
 
 ## 单独做 RAG 实验
 
-```powershell
-.\scripts\evaluate_rag.cmd
+```bash
+uv run python scripts/evaluate_rag.py
 ```
 
 你会看到三种检索方法的对比：
@@ -68,78 +81,68 @@
 
 评测集包含 64 条相关问题和 8 条越界问题。`Hit@1` 表示第一条结果答对的比例，
 `Hit@3` 表示前三条中包含正确政策的比例；同时报告 MRR@3、越界拒答率和 P95 检索
-延迟。逐题错误保存在 `data/evaluation/rag_report.json`。
+延迟。逐题错误保存在 `evaluation/rag_report.json`。
 
 单独运行 Agent 业务验收：
 
-```powershell
-.\.venv\Scripts\python.exe scripts\evaluate_agent.py
+```bash
+uv run python scripts/evaluate_agent.py
 ```
 
 它验证确定性路由、退款规则、身份校验和工单幂等，详细结果写入
-`data/evaluation/agent_report.json`。
+`evaluation/agent_report.json`。
 
-## 切换到真实 Qwen Agent
+## DeepSeek API 连接测试
 
-默认 `.env.mock.example` 使用离线规则 Agent，不产生模型费用。真实 Qwen 模式需要在
-本地 `.env` 中配置：
+在本地 `.env` 中配置 `DEEPSEEK_API_KEY`，可参考 `.env.deepseek.example`。
+不要把真实密钥写入代码、示例文件或 Git。
 
-```env
-CUSTOMER_SUPPORT_MODE=auto
-DASHSCOPE_API_KEY=只保存在本机的Key
-DASHSCOPE_BASE_URL=https://你的业务空间.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
-DASHSCOPE_MODEL=qwen3.7-plus-2026-05-26
+```bash
+python src/agents/customer_support_agent.py
 ```
 
-可参考 `.env.qwen.example`，但绝不能把真实 Key 写进示例文件、代码或 Git。
-
-连接与工具调用测试：
-
-```powershell
-.\.venv\Scripts\python.exe scripts\check_qwen_connection.py
-.\.venv\Scripts\python.exe scripts\check_qwen_tool_call.py
-```
-
-真实客服 Agent 会调用政策、订单、退款资格和工单工具。创建工单属于写操作，程序会
-硬性暂停，只有用户回复“确认”后才执行。
-
-在线模式下，`run_tests.cmd`会自动跳过9条HTTP批量用例，避免意外产生多次API费用。
-请在网页中手动验收订单查询、RAG政策问答和工单确认三条必要链路。
+连接测试会发送一条真实 API 请求。模型使用 `deepseek-flash`，创建工单仍需用户明确确认。
+服务仅注册 `customer-support`，不存在离线模式和自动降级。
 
 ## 停止
 
-```powershell
-.\scripts\stop_demo.cmd
+```bash
+# 在后端和页面所在终端分别按 Ctrl+C
 ```
 
-## Docker + MySQL 完整部署
+## 本地 MySQL 运行
 
-本地学习版使用 SQLite；完整部署版会把 99,441 条 Olist 订单迁入 MySQL，并用
-Docker Compose 同时运行 MySQL、FastAPI Agent 和 Streamlit。
+先安装并启动本地 MySQL，创建 ecommerce_support 数据库，在 .env 设置
+BUSINESS_DATABASE_TYPE=mysql 和 MYSQL_* 连接参数，再执行：
 
-Docker Desktop 安装并启动后，运行：
-
-```powershell
-.\scripts\start_docker.cmd
-.\scripts\verify_docker.cmd
-.\scripts\verify_qwen_docker.cmd
+```bash
+uv run python scripts/init_mysql.py
+uv run python scripts/import_olist.py --database ecommerce_support
 ```
 
-详细的启动、验收、日志排查和面试讲法见：
-[Docker + MySQL 部署说明](docs/deployment/docker-mysql.md)。
+[完整本地运行说明](docs/deployment/local-mysql.md)。
+另开终端启动只读浏览器：
 
-图形化查看 MySQL：打开只读页面 <http://127.0.0.1:8081>，选择数据表即可查看，
-无需输入数据库命令或密码。
+```bash
+uv run streamlit run src/mysql_browser.py --server.address 127.0.0.1 --server.port 8081
+```
+
+按前面的“启动”步骤分别启动后端和聊天页；三个进程就绪后，在另一个终端验收：
+
+```bash
+uv run python scripts/verify_local.py
+```
+默认的小型演示仍可设置 BUSINESS_DATABASE_TYPE=sqlite。
 
 ## 报错怎么办
 
-不要乱删文件，也不用重装电脑。把 PowerShell 的红字发给 Codex，我会根据日志继续排查。
+先查看启动终端的错误信息，并检查 .env、数据库连通性和端口占用。
 
-运行日志位于：
+手动启动时日志直接显示在各终端；需要文件日志时可使用：
 
 ```text
-data/logs/service.err.log
-data/logs/app.err.log
+mkdir -p logs
+uv run python src/run_service.py 2>&1 | tee logs/service.log
 ```
 
 ## 学习与问题记录

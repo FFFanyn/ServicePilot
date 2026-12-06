@@ -2,7 +2,7 @@
 
 The production iteration will move the same schema behind SQLAlchemy/MySQL.
 Keeping this first version in the Python standard library makes the business
-flow testable before Docker or external services are introduced.
+flow testable before external services are introduced.
 """
 
 from __future__ import annotations
@@ -14,15 +14,16 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
-
+# 设置数据库文件的路径
+# os.getenv(key, default=None)
 DEFAULT_DB_PATH = Path(os.getenv("CUSTOMER_SUPPORT_DB_PATH", "data/customer_support.db"))
 
 
 def _use_mysql(db_path: str | Path | None = None) -> bool:
-    """Use MySQL in Docker, while explicit test database paths stay on SQLite."""
+    """Use configured MySQL, while explicit test database paths stay on SQLite."""
     return db_path is None and os.getenv("BUSINESS_DATABASE_TYPE", "sqlite").lower() == "mysql"
 
-
+# 负责建立 SQLite 数据库连接
 def _connect(db_path: str | Path | None = None) -> sqlite3.Connection:
     path = Path(db_path or DEFAULT_DB_PATH)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -30,7 +31,7 @@ def _connect(db_path: str | Path | None = None) -> sqlite3.Connection:
     connection.row_factory = sqlite3.Row
     return connection
 
-
+# SQLite 数据库初始化函数，负责创建客服系统所需的数据库表，并插入固定的演示数据
 def initialize_database(db_path: str | Path | None = None) -> Path:
     """Create the demo schema and insert deterministic seed data."""
     path = Path(db_path or DEFAULT_DB_PATH)
@@ -84,7 +85,7 @@ def initialize_database(db_path: str | Path | None = None) -> Path:
         connection.commit()
     return path
 
-
+# Agent tool：验证用户身份并查询订单信息
 def get_order_status(
     order_id: str,
     phone_last4: str,
@@ -130,7 +131,7 @@ def get_order_status(
         "item_condition": row["item_condition"],
     }
 
-
+# agent tool：判断订单是否符合退货退款条件
 def refund_eligibility(
     order_id: str,
     phone_last4: str,
@@ -181,7 +182,7 @@ def refund_eligibility(
         "order": order,
     }
 
-
+# agent tool：创建客服工单并防止重复创建（重点）
 def create_support_ticket(
     order_id: str,
     category: str,
@@ -215,10 +216,12 @@ def create_support_ticket(
 
     initialize_database(db_path)
     with closing(_connect(db_path)) as connection:
+        # 检查是否已经存在相同工单
         existing = connection.execute(
             "SELECT id, status FROM support_tickets WHERE idempotency_key = ?",
             (idempotency_key,),
         ).fetchone()
+        # 如果已经存在相同幂等键的工单，直接返回
         if existing:
             return {
                 "ok": True,
@@ -226,12 +229,15 @@ def create_support_ticket(
                 "status": existing["status"],
                 "duplicate": True,
             }
+        # 检查关联订单是否存在
         order = connection.execute(
             "SELECT id FROM orders WHERE id = ?",
             (order_id.upper(),),
         ).fetchone()
         if order is None:
             return {"ok": False, "error": "未找到该订单，无法创建工单。"}
+        
+        # 生成唯一工单编号
         ticket_id = f"TKT-{uuid4().hex[:8].upper()}"
         connection.execute(
             """

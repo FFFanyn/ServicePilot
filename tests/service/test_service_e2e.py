@@ -101,7 +101,7 @@ def test_agent_stream(mock_database_settings, mock_httpx):
             return static_agent
         return None
 
-    with patch("service.service.get_agent", side_effect=agent_lookup):
+    with patch("service.streaming.get_agent", side_effect=agent_lookup):
         for response in client.stream("Test message", stream_tokens=False):
             if isinstance(response, ChatMessage):
                 messages.append(response)

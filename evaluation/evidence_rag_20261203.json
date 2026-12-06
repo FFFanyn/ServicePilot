@@ -1,0 +1,4748 @@
+{
+  "completed": 125,
+  "total": 125,
+  "workers": 3,
+  "baseline": "/home/wunan/ecommerce-support-agent/evaluation/rag_no_rerank_20261203.json",
+  "top_k": 2,
+  "rerank": false,
+  "summary": {
+    "positive": {
+      "sufficient": 98,
+      "insufficient": 2,
+      "partial": 12
+    },
+    "negative": {
+      "insufficient": 13
+    }
+  },
+  "details": [
+    {
+      "index": 0,
+      "question": "耳机签收三天，包装拆了但商品完好，可以申请无理由退货吗？",
+      "expected_title": "七天无理由退款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7868,
+          "lexical_rank": 1,
+          "lexical_score": 25.8646,
+          "lexical_overlap": 0.5
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1181,
+          "dense_rank": 2,
+          "dense_relevance": 0.6569,
+          "lexical_rank": 2,
+          "lexical_score": 12.3716,
+          "lexical_overlap": 0.2083
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "bd8b59686811edc9"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 3039.1
+    },
+    {
+      "index": 1,
+      "question": "普通商品收货第六天不想要了，附件都在，能退吗？",
+      "expected_title": "七天无理由退款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1292,
+          "dense_rank": 1,
+          "dense_relevance": 0.741,
+          "lexical_rank": 1,
+          "lexical_score": 7.6713,
+          "lexical_overlap": 0.2105
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.0914,
+          "dense_rank": 2,
+          "dense_relevance": 0.6653,
+          "lexical_rank": 3,
+          "lexical_score": 2.1791,
+          "lexical_overlap": 0.0526
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "bd8b59686811edc9"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 2837.36
+    },
+    {
+      "index": 2,
+      "question": "货还在路上，可以直接走七天无理由吗？",
+      "expected_title": "七天无理由退款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1515,
+          "dense_rank": 1,
+          "dense_relevance": 0.605,
+          "lexical_rank": 1,
+          "lexical_score": 12.0886,
+          "lexical_overlap": 0.3333
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1278,
+          "dense_rank": 2,
+          "dense_relevance": 0.5593,
+          "lexical_rank": 2,
+          "lexical_score": 9.3948,
+          "lexical_overlap": 0.2667
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "bd8b59686811edc9"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 2872.3
+    },
+    {
+      "index": 3,
+      "question": "无质量问题的商品退货需要保持什么状态？",
+      "expected_title": "七天无理由退款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1497,
+          "dense_rank": 1,
+          "dense_relevance": 0.6902,
+          "lexical_rank": 2,
+          "lexical_score": 13.1819,
+          "lexical_overlap": 0.3529
+        },
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1411,
+          "dense_rank": 3,
+          "dense_relevance": 0.6347,
+          "lexical_rank": 1,
+          "lexical_score": 13.3285,
+          "lexical_overlap": 0.3529
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "政策片段未说明无质量问题商品退货时需要保持的商品状态。",
+      "error_type": null,
+      "duration_ms": 802.21
+    },
+    {
+      "index": 4,
+      "question": "定制刻字的键盘买错了还能退吗？",
+      "expected_title": "特殊商品退换限制",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1049,
+          "dense_rank": 1,
+          "dense_relevance": 0.5981,
+          "lexical_rank": 1,
+          "lexical_score": 2.4541,
+          "lexical_overlap": 0.0769
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.0833,
+          "dense_rank": 2,
+          "dense_relevance": 0.5518,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "abcbbcd08688be6f",
+        "bd8b59686811edc9"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 689.32
+    },
+    {
+      "index": 5,
+      "question": "已经激活的软件兑换码支持七天无理由吗？",
+      "expected_title": "特殊商品退换限制",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1399,
+          "dense_rank": 1,
+          "dense_relevance": 0.6179,
+          "lexical_rank": 2,
+          "lexical_score": 11.849,
+          "lexical_overlap": 0.2941
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1368,
+          "dense_rank": 2,
+          "dense_relevance": 0.5466,
+          "lexical_rank": 1,
+          "lexical_score": 13.9286,
+          "lexical_overlap": 0.2941
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "abcbbcd08688be6f"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 734.89
+    },
+    {
+      "index": 6,
+      "question": "生鲜水果收到后不喜欢能不能退？",
+      "expected_title": "特殊商品退换限制",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1012,
+          "dense_rank": 1,
+          "dense_relevance": 0.6023,
+          "lexical_rank": 5,
+          "lexical_score": 1.2007,
+          "lexical_overlap": 0.0769
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.0833,
+          "dense_rank": 2,
+          "dense_relevance": 0.5768,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "abcbbcd08688be6f"
+      ],
+      "missing_information": "缺少生鲜水果是否属于鲜活易腐商品的具体界定，以及收到后因主观不喜欢（非质量问题）能否退货的直接规定；也未说明质量问题退货所需的具体凭证要求。",
+      "error_type": null,
+      "duration_ms": 1437.38
+    },
+    {
+      "index": 7,
+      "question": "定制商品有质量故障也完全不能售后吗？",
+      "expected_title": "特殊商品退换限制",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1591,
+          "dense_rank": 1,
+          "dense_relevance": 0.6819,
+          "lexical_rank": 1,
+          "lexical_score": 13.3825,
+          "lexical_overlap": 0.375
+        },
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.1012,
+          "dense_rank": 2,
+          "dense_relevance": 0.5952,
+          "lexical_rank": 4,
+          "lexical_score": 3.4093,
+          "lexical_overlap": 0.125
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "abcbbcd08688be6f"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 631.71
+    },
+    {
+      "index": 8,
+      "question": "仓库验收通过后银行卡退款多久能到账？",
+      "expected_title": "退款到账时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.826,
+          "lexical_rank": 1,
+          "lexical_score": 20.0605,
+          "lexical_overlap": 0.625
+        },
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1058,
+          "dense_rank": 3,
+          "dense_relevance": 0.6359,
+          "lexical_rank": 3,
+          "lexical_score": 3.5776,
+          "lexical_overlap": 0.1875
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "ae4b609a0d095f0d"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 706.17
+    },
+    {
+      "index": 9,
+      "question": "平台显示退款成功三天了，钱还没回来怎么办？",
+      "expected_title": "退款到账时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.1111,
+          "dense_rank": 1,
+          "dense_relevance": 0.6581,
+          "lexical_rank": 1,
+          "lexical_score": 3.254,
+          "lexical_overlap": 0.1111
+        },
+        {
+          "title": "优惠券与促销",
+          "content": "优惠券需要满足有效期、适用商品、最低金额和用户范围等条件，不同活动是否叠加以结算页为准。订单取消后，未过期且未被活动规则排除的优惠券通常会在 24 小时内退回；因退款导致订单不再满足满减条件时，退款金额会扣除相应优惠分摊。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "735e1f921e6e8953",
+          "score": 0.0843,
+          "dense_rank": 3,
+          "dense_relevance": 0.5993,
+          "lexical_rank": 5,
+          "lexical_score": 0.9725,
+          "lexical_overlap": 0.0556
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "ae4b609a0d095f0d"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 637.6
+    },
+    {
+      "index": 10,
+      "question": "退到余额和退到信用卡的时间一样吗？",
+      "expected_title": "退款到账时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.1429,
+          "dense_rank": 1,
+          "dense_relevance": 0.6534,
+          "lexical_rank": 1,
+          "lexical_score": 9.2158,
+          "lexical_overlap": 0.2857
+        },
+        {
+          "title": "优惠券与促销",
+          "content": "优惠券需要满足有效期、适用商品、最低金额和用户范围等条件，不同活动是否叠加以结算页为准。订单取消后，未过期且未被活动规则排除的优惠券通常会在 24 小时内退回；因退款导致订单不再满足满减条件时，退款金额会扣除相应优惠分摊。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "735e1f921e6e8953",
+          "score": 0.0935,
+          "dense_rank": 2,
+          "dense_relevance": 0.593,
+          "lexical_rank": 4,
+          "lexical_score": 2.3674,
+          "lexical_overlap": 0.0714
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "ae4b609a0d095f0d"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 732.38
+    },
+    {
+      "index": 11,
+      "question": "退款超过正常时间，创建工单要提供什么信息？",
+      "expected_title": "退款到账时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.1296,
+          "dense_rank": 2,
+          "dense_relevance": 0.6525,
+          "lexical_rank": 2,
+          "lexical_score": 6.5936,
+          "lexical_overlap": 0.2778
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1274,
+          "dense_rank": 3,
+          "dense_relevance": 0.6386,
+          "lexical_rank": 1,
+          "lexical_score": 6.7419,
+          "lexical_overlap": 0.2778
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "ae4b609a0d095f0d"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 600.68
+    },
+    {
+      "index": 12,
+      "question": "收到的包裹少了一根数据线，怎么申请补发？",
+      "expected_title": "换货与缺件补发",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1123,
+          "dense_rank": 1,
+          "dense_relevance": 0.6546,
+          "lexical_rank": 1,
+          "lexical_score": 5.9703,
+          "lexical_overlap": 0.1176
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1029,
+          "dense_rank": 2,
+          "dense_relevance": 0.58,
+          "lexical_rank": 2,
+          "lexical_score": 5.4737,
+          "lexical_overlap": 0.1176
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "7559b4de6f76fc82"
+      ],
+      "missing_information": "缺少具体的补发申请操作入口或流程步骤（如通过哪个页面/渠道提交申请），以及48小时时限外是否还能申请补发的说明。",
+      "error_type": null,
+      "duration_ms": 990.29
+    },
+    {
+      "index": 13,
+      "question": "商家发错颜色了，可以换货吗？",
+      "expected_title": "换货与缺件补发",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.124,
+          "dense_rank": 1,
+          "dense_relevance": 0.6305,
+          "lexical_rank": 1,
+          "lexical_score": 4.4416,
+          "lexical_overlap": 0.1818
+        },
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.0973,
+          "dense_rank": 2,
+          "dense_relevance": 0.5949,
+          "lexical_rank": 3,
+          "lexical_score": 0.5701,
+          "lexical_overlap": 0.0909
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7559b4de6f76fc82"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 592.66
+    },
+    {
+      "index": 14,
+      "question": "快递箱破损且商品碎了，需要拍哪些照片？",
+      "expected_title": "换货与缺件补发",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1364,
+          "dense_rank": 1,
+          "dense_relevance": 0.5644,
+          "lexical_rank": 1,
+          "lexical_score": 8.1548,
+          "lexical_overlap": 0.25
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1042,
+          "dense_rank": 2,
+          "dense_relevance": 0.5242,
+          "lexical_rank": 2,
+          "lexical_score": 4.1169,
+          "lexical_overlap": 0.125
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7559b4de6f76fc82"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 684.73
+    },
+    {
+      "index": 15,
+      "question": "同一件商品已经退款，还能再要求补发吗？",
+      "expected_title": "换货与缺件补发",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1477,
+          "dense_rank": 1,
+          "dense_relevance": 0.6621,
+          "lexical_rank": 1,
+          "lexical_score": 10.642,
+          "lexical_overlap": 0.3125
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1012,
+          "dense_rank": 2,
+          "dense_relevance": 0.6435,
+          "lexical_rank": 4,
+          "lexical_score": 3.1748,
+          "lexical_overlap": 0.125
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7559b4de6f76fc82"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 756.23
+    },
+    {
+      "index": 16,
+      "question": "订单刚付款还没拣货，现在可以取消吗？",
+      "expected_title": "订单取消",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1515,
+          "dense_rank": 1,
+          "dense_relevance": 0.8038,
+          "lexical_rank": 1,
+          "lexical_score": 10.5429,
+          "lexical_overlap": 0.3333
+        },
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1167,
+          "dense_rank": 2,
+          "dense_relevance": 0.6661,
+          "lexical_rank": 2,
+          "lexical_score": 3.2061,
+          "lexical_overlap": 0.2
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "fa5419c2b15cca89"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 672.56
+    },
+    {
+      "index": 17,
+      "question": "包裹已经出库了，为什么不能直接取消？",
+      "expected_title": "订单取消",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1394,
+          "dense_rank": 1,
+          "dense_relevance": 0.6849,
+          "lexical_rank": 1,
+          "lexical_score": 10.3324,
+          "lexical_overlap": 0.2667
+        },
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1278,
+          "dense_rank": 2,
+          "dense_relevance": 0.6253,
+          "lexical_rank": 2,
+          "lexical_score": 7.2111,
+          "lexical_overlap": 0.2667
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "fa5419c2b15cca89"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 629.8
+    },
+    {
+      "index": 18,
+      "question": "待付款订单不要了需要找客服吗？",
+      "expected_title": "订单取消",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1329,
+          "dense_rank": 3,
+          "dense_relevance": 0.6142,
+          "lexical_rank": 1,
+          "lexical_score": 9.1666,
+          "lexical_overlap": 0.3077
+        },
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.1294,
+          "dense_rank": 1,
+          "dense_relevance": 0.6753,
+          "lexical_rank": 2,
+          "lexical_score": 3.3746,
+          "lexical_overlap": 0.2308
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "fa5419c2b15cca89"
+      ],
+      "missing_information": "政策片段说明待付款订单可以直接取消，但未明确用户取消待付款订单是否需要联系客服。",
+      "error_type": null,
+      "duration_ms": 800.6
+    },
+    {
+      "index": 19,
+      "question": "运输中的订单想撤销，应该怎么处理？",
+      "expected_title": "订单取消",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1494,
+          "dense_rank": 4,
+          "dense_relevance": 0.6449,
+          "lexical_rank": 1,
+          "lexical_score": 8.9329,
+          "lexical_overlap": 0.4286
+        },
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1239,
+          "dense_rank": 1,
+          "dense_relevance": 0.6954,
+          "lexical_rank": 3,
+          "lexical_score": 3.2656,
+          "lexical_overlap": 0.2143
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "fa5419c2b15cca89",
+        "bd8b59686811edc9"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 634.81
+    },
+    {
+      "index": 20,
+      "question": "普通快递一般几天能送到？",
+      "expected_title": "物流时效与轨迹",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流时效与轨迹",
+          "content": "普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7f8f5424b754e7d7",
+          "score": 0.1455,
+          "dense_rank": 1,
+          "dense_relevance": 0.7979,
+          "lexical_rank": 1,
+          "lexical_score": 5.8975,
+          "lexical_overlap": 0.3
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.0894,
+          "dense_rank": 3,
+          "dense_relevance": 0.5769,
+          "lexical_rank": 6,
+          "lexical_score": 1.2007,
+          "lexical_overlap": 0.1
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7f8f5424b754e7d7"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 654.06
+    },
+    {
+      "index": 21,
+      "question": "偏远地区配送时间会多几天吗？",
+      "expected_title": "物流时效与轨迹",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流时效与轨迹",
+          "content": "普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7f8f5424b754e7d7",
+          "score": 0.1515,
+          "dense_rank": 1,
+          "dense_relevance": 0.7288,
+          "lexical_rank": 1,
+          "lexical_score": 10.2611,
+          "lexical_overlap": 0.3333
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.0952,
+          "dense_rank": 2,
+          "dense_relevance": 0.5553,
+          "lexical_rank": 4,
+          "lexical_score": 1.6124,
+          "lexical_overlap": 0.0833
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7f8f5424b754e7d7"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 619.66
+    },
+    {
+      "index": 22,
+      "question": "在哪里看承运商和快递单号？",
+      "expected_title": "物流时效与轨迹",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流时效与轨迹",
+          "content": "普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7f8f5424b754e7d7",
+          "score": 0.166,
+          "dense_rank": 2,
+          "dense_relevance": 0.604,
+          "lexical_rank": 1,
+          "lexical_score": 10.3302,
+          "lexical_overlap": 0.4545
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1169,
+          "dense_rank": 1,
+          "dense_relevance": 0.6061,
+          "lexical_rank": 4,
+          "lexical_score": 3.2248,
+          "lexical_overlap": 0.1818
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7f8f5424b754e7d7"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 600.86
+    },
+    {
+      "index": 23,
+      "question": "预计送达日期是不是保证当天一定到？",
+      "expected_title": "物流时效与轨迹",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流时效与轨迹",
+          "content": "普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7f8f5424b754e7d7",
+          "score": 0.1273,
+          "dense_rank": 1,
+          "dense_relevance": 0.728,
+          "lexical_rank": 1,
+          "lexical_score": 7.6219,
+          "lexical_overlap": 0.2
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1167,
+          "dense_rank": 2,
+          "dense_relevance": 0.5896,
+          "lexical_rank": 2,
+          "lexical_score": 5.867,
+          "lexical_overlap": 0.2
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7f8f5424b754e7d7"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 939.59
+    },
+    {
+      "index": 24,
+      "question": "快递卡住六天没有任何更新怎么办？",
+      "expected_title": "物流异常",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1169,
+          "dense_rank": 1,
+          "dense_relevance": 0.646,
+          "lexical_rank": 1,
+          "lexical_score": 4.9536,
+          "lexical_overlap": 0.1429
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.0833,
+          "dense_rank": 2,
+          "dense_relevance": 0.5889,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3064c5de15dd2e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 615.98
+    },
+    {
+      "index": 25,
+      "question": "订单显示签收，但我根本没有收到包裹。",
+      "expected_title": "物流异常",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.6671,
+          "lexical_rank": 1,
+          "lexical_score": 17.4149,
+          "lexical_overlap": 0.5333
+        },
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1024,
+          "dense_rank": 2,
+          "dense_relevance": 0.612,
+          "lexical_rank": 4,
+          "lexical_score": 1.817,
+          "lexical_overlap": 0.1333
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3064c5de15dd2e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 711.5
+    },
+    {
+      "index": 26,
+      "question": "已经超过预计日期还没送到，应该找谁核查？",
+      "expected_title": "物流异常",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1337,
+          "dense_rank": 1,
+          "dense_relevance": 0.6041,
+          "lexical_rank": 1,
+          "lexical_score": 10.2407,
+          "lexical_overlap": 0.2353
+        },
+        {
+          "title": "物流时效与轨迹",
+          "content": "普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7f8f5424b754e7d7",
+          "score": 0.0931,
+          "dense_rank": 2,
+          "dense_relevance": 0.5796,
+          "lexical_rank": 2,
+          "lexical_score": 2.8147,
+          "lexical_overlap": 0.0588
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3064c5de15dd2e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 625.26
+    },
+    {
+      "index": 27,
+      "question": "包裹疑似丢失，客服能直接保证退款吗？",
+      "expected_title": "物流异常",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7042,
+          "lexical_rank": 1,
+          "lexical_score": 16.8444,
+          "lexical_overlap": 0.5333
+        },
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1038,
+          "dense_rank": 2,
+          "dense_relevance": 0.6676,
+          "lexical_rank": 3,
+          "lexical_score": 2.6428,
+          "lexical_overlap": 0.1333
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3064c5de15dd2e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 616.76
+    },
+    {
+      "index": 28,
+      "question": "订单还没拣货，我想更改收件地址。",
+      "expected_title": "收货地址修改",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1469,
+          "dense_rank": 1,
+          "dense_relevance": 0.7443,
+          "lexical_rank": 1,
+          "lexical_score": 7.932,
+          "lexical_overlap": 0.3077
+        },
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1026,
+          "dense_rank": 3,
+          "dense_relevance": 0.6272,
+          "lexical_rank": 2,
+          "lexical_score": 3.4473,
+          "lexical_overlap": 0.1538
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "16eabdcb0c30bb95"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 645.09
+    },
+    {
+      "index": 29,
+      "question": "快递已经发出还能改到另一个省吗？",
+      "expected_title": "收货地址修改",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1223,
+          "dense_rank": 2,
+          "dense_relevance": 0.5804,
+          "lexical_rank": 1,
+          "lexical_score": 6.7839,
+          "lexical_overlap": 0.2143
+        },
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.0909,
+          "dense_rank": 1,
+          "dense_relevance": 0.6344,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "16eabdcb0c30bb95"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 677.51
+    },
+    {
+      "index": 30,
+      "question": "填错门牌号了，在哪修改配送信息？",
+      "expected_title": "收货地址修改",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1189,
+          "dense_rank": 1,
+          "dense_relevance": 0.6284,
+          "lexical_rank": 1,
+          "lexical_score": 6.0316,
+          "lexical_overlap": 0.1538
+        },
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.0833,
+          "dense_rank": 2,
+          "dense_relevance": 0.5935,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "16eabdcb0c30bb95"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 593.79
+    },
+    {
+      "index": 31,
+      "question": "出库后平台为什么不能直接给我改地址？",
+      "expected_title": "收货地址修改",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7367,
+          "lexical_rank": 1,
+          "lexical_score": 16.981,
+          "lexical_overlap": 0.5
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.0907,
+          "dense_rank": 4,
+          "dense_relevance": 0.5311,
+          "lexical_rank": 3,
+          "lexical_score": 2.712,
+          "lexical_overlap": 0.125
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "16eabdcb0c30bb95"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 844.22
+    },
+    {
+      "index": 32,
+      "question": "电子产品的免费保修期通常多长？",
+      "expected_title": "商品保修",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7727,
+          "lexical_rank": 1,
+          "lexical_score": 19.9872,
+          "lexical_overlap": 0.5385
+        },
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.0943,
+          "dense_rank": 2,
+          "dense_relevance": 0.5899,
+          "lexical_rank": 4,
+          "lexical_score": 1.1675,
+          "lexical_overlap": 0.0769
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "813072027ec73ea8"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 556.05
+    },
+    {
+      "index": 33,
+      "question": "鼠标进水后失灵属于免费质保吗？",
+      "expected_title": "商品保修",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.1469,
+          "dense_rank": 1,
+          "dense_relevance": 0.5633,
+          "lexical_rank": 1,
+          "lexical_score": 9.937,
+          "lexical_overlap": 0.3077
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.0833,
+          "dense_rank": 2,
+          "dense_relevance": 0.5085,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "813072027ec73ea8"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 665.32
+    },
+    {
+      "index": 34,
+      "question": "设备自己出现性能故障，可以申请保修吗？",
+      "expected_title": "商品保修",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7347,
+          "lexical_rank": 1,
+          "lexical_score": 16.9858,
+          "lexical_overlap": 0.5
+        },
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.1146,
+          "dense_rank": 2,
+          "dense_relevance": 0.6233,
+          "lexical_rank": 2,
+          "lexical_score": 5.1611,
+          "lexical_overlap": 0.1875
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "813072027ec73ea8"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 839.69
+    },
+    {
+      "index": 35,
+      "question": "私自拆机后还能享受免费保修吗？",
+      "expected_title": "商品保修",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7414,
+          "lexical_rank": 1,
+          "lexical_score": 20.5389,
+          "lexical_overlap": 0.5385
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.0833,
+          "dense_rank": 2,
+          "dense_relevance": 0.5447,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "813072027ec73ea8"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 774.65
+    },
+    {
+      "index": 36,
+      "question": "申请维修需要提交设备序列号吗？",
+      "expected_title": "维修申请与进度",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7171,
+          "lexical_rank": 1,
+          "lexical_score": 20.6178,
+          "lexical_overlap": 0.6923
+        },
+        {
+          "title": "发票服务",
+          "content": "订单完成后 45 天内可以申请电子普通发票或符合条件的增值税专用发票。发票抬头和税号提交前需要完成格式校验；已开具的增值税专用发票不能在系统中直接修改，需要先申请红冲并通过财务审核。退款后发票可能需要作废或红冲。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "b4a94638ea412e68",
+          "score": 0.1154,
+          "dense_rank": 3,
+          "dense_relevance": 0.5659,
+          "lexical_rank": 2,
+          "lexical_score": 4.1498,
+          "lexical_overlap": 0.2308
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "a589430e932e1c61"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 577.88
+    },
+    {
+      "index": 37,
+      "question": "售后中心收到设备后多久完成初检？",
+      "expected_title": "维修申请与进度",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.741,
+          "lexical_rank": 1,
+          "lexical_score": 18.428,
+          "lexical_overlap": 0.5714
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.0952,
+          "dense_rank": 4,
+          "dense_relevance": 0.5744,
+          "lexical_rank": 2,
+          "lexical_score": 3.3117,
+          "lexical_overlap": 0.1429
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "a589430e932e1c61"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 803.28
+    },
+    {
+      "index": 38,
+      "question": "我在哪里查看返修进度？",
+      "expected_title": "维修申请与进度",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.1111,
+          "dense_rank": 1,
+          "dense_relevance": 0.5343,
+          "lexical_rank": 1,
+          "lexical_score": 3.553,
+          "lexical_overlap": 0.1111
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "a589430e932e1c61"
+      ],
+      "missing_information": "政策片段仅说明维修状态变化时会更新进度，未说明用户可在哪个页面、入口或渠道查看返修进度。",
+      "error_type": null,
+      "duration_ms": 874.71
+    },
+    {
+      "index": 39,
+      "question": "付费维修能不经过我确认就开始吗？",
+      "expected_title": "维修申请与进度",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.1429,
+          "dense_rank": 1,
+          "dense_relevance": 0.6609,
+          "lexical_rank": 1,
+          "lexical_score": 10.5454,
+          "lexical_overlap": 0.2857
+        },
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.0952,
+          "dense_rank": 2,
+          "dense_relevance": 0.6266,
+          "lexical_rank": 2,
+          "lexical_score": 2.0704,
+          "lexical_overlap": 0.0714
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "a589430e932e1c61"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 670.27
+    },
+    {
+      "index": 40,
+      "question": "公司报销，订单完成二十天后还能开电子发票吗？",
+      "expected_title": "发票服务",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "发票服务",
+          "content": "订单完成后 45 天内可以申请电子普通发票或符合条件的增值税专用发票。发票抬头和税号提交前需要完成格式校验；已开具的增值税专用发票不能在系统中直接修改，需要先申请红冲并通过财务审核。退款后发票可能需要作废或红冲。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "b4a94638ea412e68",
+          "score": 0.1388,
+          "dense_rank": 1,
+          "dense_relevance": 0.6882,
+          "lexical_rank": 1,
+          "lexical_score": 11.4334,
+          "lexical_overlap": 0.2632
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.092,
+          "dense_rank": 3,
+          "dense_relevance": 0.5746,
+          "lexical_rank": 4,
+          "lexical_score": 1.7548,
+          "lexical_overlap": 0.1053
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "b4a94638ea412e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 663.58
+    },
+    {
+      "index": 41,
+      "question": "增值税专票抬头填错后能直接修改吗？",
+      "expected_title": "发票服务",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "发票服务",
+          "content": "订单完成后 45 天内可以申请电子普通发票或符合条件的增值税专用发票。发票抬头和税号提交前需要完成格式校验；已开具的增值税专用发票不能在系统中直接修改，需要先申请红冲并通过财务审核。退款后发票可能需要作废或红冲。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "b4a94638ea412e68",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.6975,
+          "lexical_rank": 1,
+          "lexical_score": 20.2955,
+          "lexical_overlap": 0.5333
+        },
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1278,
+          "dense_rank": 2,
+          "dense_relevance": 0.5067,
+          "lexical_rank": 2,
+          "lexical_score": 9.3741,
+          "lexical_overlap": 0.2667
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "b4a94638ea412e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 576.13
+    },
+    {
+      "index": 42,
+      "question": "申请发票最晚不能超过订单完成后多少天？",
+      "expected_title": "发票服务",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "发票服务",
+          "content": "订单完成后 45 天内可以申请电子普通发票或符合条件的增值税专用发票。发票抬头和税号提交前需要完成格式校验；已开具的增值税专用发票不能在系统中直接修改，需要先申请红冲并通过财务审核。退款后发票可能需要作废或红冲。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "b4a94638ea412e68",
+          "score": 0.1582,
+          "dense_rank": 2,
+          "dense_relevance": 0.6617,
+          "lexical_rank": 1,
+          "lexical_score": 14.245,
+          "lexical_overlap": 0.4118
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1301,
+          "dense_rank": 1,
+          "dense_relevance": 0.6879,
+          "lexical_rank": 2,
+          "lexical_score": 5.401,
+          "lexical_overlap": 0.2353
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "b4a94638ea412e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 584.65
+    },
+    {
+      "index": 43,
+      "question": "订单退款以后，已经开的发票怎么处理？",
+      "expected_title": "发票服务",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "发票服务",
+          "content": "订单完成后 45 天内可以申请电子普通发票或符合条件的增值税专用发票。发票抬头和税号提交前需要完成格式校验；已开具的增值税专用发票不能在系统中直接修改，需要先申请红冲并通过财务审核。退款后发票可能需要作废或红冲。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "b4a94638ea412e68",
+          "score": 0.1273,
+          "dense_rank": 1,
+          "dense_relevance": 0.6704,
+          "lexical_rank": 1,
+          "lexical_score": 5.9197,
+          "lexical_overlap": 0.2
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1141,
+          "dense_rank": 2,
+          "dense_relevance": 0.6268,
+          "lexical_rank": 3,
+          "lexical_score": 2.4777,
+          "lexical_overlap": 0.2
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "b4a94638ea412e68"
+      ],
+      "missing_information": "缺少退款后发票具体处理流程的详细说明，例如作废或红冲的触发条件、操作步骤、时限要求，以及电子普通发票与增值税专用发票的处理差异。",
+      "error_type": null,
+      "duration_ms": 996.15
+    },
+    {
+      "index": 44,
+      "question": "支付提示失败但银行卡已经扣钱了，先做什么？",
+      "expected_title": "支付与重复扣款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "支付与重复扣款",
+          "content": "支付失败但账户已扣款时，用户不应重复支付，应先等待支付渠道对账；通常会在 1 个工作日内自动恢复订单或原路退回。发现同一订单重复扣款时，应保留两笔支付流水并创建支付异常工单，客服不得要求用户提供完整银行卡号或支付密码。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "4ed40a5b5afc49b0",
+          "score": 0.1414,
+          "dense_rank": 1,
+          "dense_relevance": 0.7088,
+          "lexical_rank": 1,
+          "lexical_score": 9.59,
+          "lexical_overlap": 0.2778
+        },
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.1111,
+          "dense_rank": 2,
+          "dense_relevance": 0.5554,
+          "lexical_rank": 2,
+          "lexical_score": 4.2967,
+          "lexical_overlap": 0.1667
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "4ed40a5b5afc49b0"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 574.12
+    },
+    {
+      "index": 45,
+      "question": "同一个订单被扣了两次款怎么办？",
+      "expected_title": "支付与重复扣款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "支付与重复扣款",
+          "content": "支付失败但账户已扣款时，用户不应重复支付，应先等待支付渠道对账；通常会在 1 个工作日内自动恢复订单或原路退回。发现同一订单重复扣款时，应保留两笔支付流水并创建支付异常工单，客服不得要求用户提供完整银行卡号或支付密码。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "4ed40a5b5afc49b0",
+          "score": 0.1166,
+          "dense_rank": 1,
+          "dense_relevance": 0.6356,
+          "lexical_rank": 2,
+          "lexical_score": 2.0811,
+          "lexical_overlap": 0.1538
+        },
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.0952,
+          "dense_rank": 2,
+          "dense_relevance": 0.5997,
+          "lexical_rank": 3,
+          "lexical_score": 1.5831,
+          "lexical_overlap": 0.0769
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "4ed40a5b5afc49b0"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 654.17
+    },
+    {
+      "index": 46,
+      "question": "处理重复扣款需要保留哪些支付凭证？",
+      "expected_title": "支付与重复扣款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "支付与重复扣款",
+          "content": "支付失败但账户已扣款时，用户不应重复支付，应先等待支付渠道对账；通常会在 1 个工作日内自动恢复订单或原路退回。发现同一订单重复扣款时，应保留两笔支付流水并创建支付异常工单，客服不得要求用户提供完整银行卡号或支付密码。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "4ed40a5b5afc49b0",
+          "score": 0.1515,
+          "dense_rank": 1,
+          "dense_relevance": 0.6921,
+          "lexical_rank": 1,
+          "lexical_score": 14.2143,
+          "lexical_overlap": 0.3333
+        },
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1278,
+          "dense_rank": 2,
+          "dense_relevance": 0.5363,
+          "lexical_rank": 2,
+          "lexical_score": 4.4484,
+          "lexical_overlap": 0.2667
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "4ed40a5b5afc49b0"
+      ],
+      "missing_information": "政策片段仅说明发现同一订单重复扣款时应保留两笔支付流水，但未完整列出处理重复扣款需要保留的全部支付凭证类型或具体要求。",
+      "error_type": null,
+      "duration_ms": 1136.38
+    },
+    {
+      "index": 47,
+      "question": "客服核对支付异常会要求提供完整银行卡和密码吗？",
+      "expected_title": "支付与重复扣款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "支付与重复扣款",
+          "content": "支付失败但账户已扣款时，用户不应重复支付，应先等待支付渠道对账；通常会在 1 个工作日内自动恢复订单或原路退回。发现同一订单重复扣款时，应保留两笔支付流水并创建支付异常工单，客服不得要求用户提供完整银行卡号或支付密码。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "4ed40a5b5afc49b0",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.6417,
+          "lexical_rank": 1,
+          "lexical_score": 22.8158,
+          "lexical_overlap": 0.619
+        },
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.1389,
+          "dense_rank": 2,
+          "dense_relevance": 0.6322,
+          "lexical_rank": 2,
+          "lexical_score": 12.5755,
+          "lexical_overlap": 0.3333
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "4ed40a5b5afc49b0",
+        "88eebe63ee06d33e"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 868.59
+    },
+    {
+      "index": 48,
+      "question": "取消订单后使用的优惠券会退回来吗？",
+      "expected_title": "优惠券与促销",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "优惠券与促销",
+          "content": "优惠券需要满足有效期、适用商品、最低金额和用户范围等条件，不同活动是否叠加以结算页为准。订单取消后，未过期且未被活动规则排除的优惠券通常会在 24 小时内退回；因退款导致订单不再满足满减条件时，退款金额会扣除相应优惠分摊。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "735e1f921e6e8953",
+          "score": 0.1636,
+          "dense_rank": 1,
+          "dense_relevance": 0.7792,
+          "lexical_rank": 1,
+          "lexical_score": 14.6797,
+          "lexical_overlap": 0.4
+        },
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1167,
+          "dense_rank": 2,
+          "dense_relevance": 0.6528,
+          "lexical_rank": 2,
+          "lexical_score": 5.5308,
+          "lexical_overlap": 0.2
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "735e1f921e6e8953"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 676.64
+    },
+    {
+      "index": 49,
+      "question": "这张券为什么在结算页不能使用？",
+      "expected_title": "优惠券与促销",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "优惠券与促销",
+          "content": "优惠券需要满足有效期、适用商品、最低金额和用户范围等条件，不同活动是否叠加以结算页为准。订单取消后，未过期且未被活动规则排除的优惠券通常会在 24 小时内退回；因退款导致订单不再满足满减条件时，退款金额会扣除相应优惠分摊。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "735e1f921e6e8953",
+          "score": 0.1189,
+          "dense_rank": 1,
+          "dense_relevance": 0.6312,
+          "lexical_rank": 1,
+          "lexical_score": 4.7349,
+          "lexical_overlap": 0.1538
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.0833,
+          "dense_rank": 2,
+          "dense_relevance": 0.5213,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "735e1f921e6e8953"
+      ],
+      "missing_information": "缺少该券在结算页不可用的具体原因判定依据，例如该券的有效期、适用商品、最低金额、用户范围等条件是否满足，以及是否存在活动叠加限制。",
+      "error_type": null,
+      "duration_ms": 909.24
+    },
+    {
+      "index": 50,
+      "question": "两种满减活动可以同时叠加吗？",
+      "expected_title": "优惠券与促销",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "优惠券与促销",
+          "content": "优惠券需要满足有效期、适用商品、最低金额和用户范围等条件，不同活动是否叠加以结算页为准。订单取消后，未过期且未被活动规则排除的优惠券通常会在 24 小时内退回；因退款导致订单不再满足满减条件时，退款金额会扣除相应优惠分摊。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "735e1f921e6e8953",
+          "score": 0.1364,
+          "dense_rank": 1,
+          "dense_relevance": 0.5156,
+          "lexical_rank": 1,
+          "lexical_score": 8.1411,
+          "lexical_overlap": 0.25
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "735e1f921e6e8953"
+      ],
+      "missing_information": "政策片段仅说明不同活动是否叠加以结算页为准，未明确两种满减活动是否可以同时叠加。",
+      "error_type": null,
+      "duration_ms": 680.98
+    },
+    {
+      "index": 51,
+      "question": "部分退款后为什么要扣除优惠分摊？",
+      "expected_title": "优惠券与促销",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "优惠券与促销",
+          "content": "优惠券需要满足有效期、适用商品、最低金额和用户范围等条件，不同活动是否叠加以结算页为准。订单取消后，未过期且未被活动规则排除的优惠券通常会在 24 小时内退回；因退款导致订单不再满足满减条件时，退款金额会扣除相应优惠分摊。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "735e1f921e6e8953",
+          "score": 0.1558,
+          "dense_rank": 1,
+          "dense_relevance": 0.7144,
+          "lexical_rank": 1,
+          "lexical_score": 12.4384,
+          "lexical_overlap": 0.3571
+        },
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.0879,
+          "dense_rank": 3,
+          "dense_relevance": 0.5532,
+          "lexical_rank": 3,
+          "lexical_score": 1.3338,
+          "lexical_overlap": 0.0714
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "735e1f921e6e8953"
+      ],
+      "missing_information": "政策片段仅说明因退款导致订单不再满足满减条件时会扣除相应优惠分摊，未解释部分退款后扣除优惠分摊的原因或计算依据。",
+      "error_type": null,
+      "duration_ms": 725.95
+    },
+    {
+      "index": 52,
+      "question": "查订单之前为什么必须验证手机号后四位？",
+      "expected_title": "账户与隐私",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7802,
+          "lexical_rank": 1,
+          "lexical_score": 22.8984,
+          "lexical_overlap": 0.5294
+        },
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.0965,
+          "dense_rank": 3,
+          "dense_relevance": 0.5567,
+          "lexical_rank": 2,
+          "lexical_score": 2.0394,
+          "lexical_overlap": 0.1176
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "政策片段仅说明客服查询订单前必须验证订单号和手机号后四位，但未解释要求验证手机号后四位的原因或目的。",
+      "error_type": null,
+      "duration_ms": 883.7
+    },
+    {
+      "index": 53,
+      "question": "客服能向我要短信验证码吗？",
+      "expected_title": "账户与隐私",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.1736,
+          "dense_rank": 1,
+          "dense_relevance": 0.7119,
+          "lexical_rank": 1,
+          "lexical_score": 13.4238,
+          "lexical_overlap": 0.4545
+        },
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.0985,
+          "dense_rank": 2,
+          "dense_relevance": 0.5663,
+          "lexical_rank": 2,
+          "lexical_score": 1.9197,
+          "lexical_overlap": 0.0909
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "88eebe63ee06d33e"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 602.62
+    },
+    {
+      "index": 54,
+      "question": "我想申请删除账户中的个人资料。",
+      "expected_title": "账户与隐私",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.1469,
+          "dense_rank": 1,
+          "dense_relevance": 0.5423,
+          "lexical_rank": 1,
+          "lexical_score": 8.1658,
+          "lexical_overlap": 0.3077
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "88eebe63ee06d33e"
+      ],
+      "missing_information": "缺少删除账户个人资料的具体申请流程、身份验证方式及隐私工单处理步骤。",
+      "error_type": null,
+      "duration_ms": 805.92
+    },
+    {
+      "index": 55,
+      "question": "没有验证身份能不能查看别人的收货地址？",
+      "expected_title": "账户与隐私",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.1444,
+          "dense_rank": 1,
+          "dense_relevance": 0.6263,
+          "lexical_rank": 1,
+          "lexical_score": 12.0968,
+          "lexical_overlap": 0.2941
+        },
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1225,
+          "dense_rank": 2,
+          "dense_relevance": 0.571,
+          "lexical_rank": 2,
+          "lexical_score": 9.2662,
+          "lexical_overlap": 0.2353
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "88eebe63ee06d33e"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 921.4
+    },
+    {
+      "index": 56,
+      "question": "机器人解决不了，我想转真人客服。",
+      "expected_title": "客服升级与工单",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1189,
+          "dense_rank": 1,
+          "dense_relevance": 0.579,
+          "lexical_rank": 1,
+          "lexical_score": 4.3851,
+          "lexical_overlap": 0.1538
+        },
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.0897,
+          "dense_rank": 3,
+          "dense_relevance": 0.5209,
+          "lexical_rank": 2,
+          "lexical_score": 1.8768,
+          "lexical_overlap": 0.0769
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3d44a7eb3ef303db"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 574.33
+    },
+    {
+      "index": 57,
+      "question": "创建客服工单前为什么要让我确认？",
+      "expected_title": "客服升级与工单",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1688,
+          "dense_rank": 1,
+          "dense_relevance": 0.7137,
+          "lexical_rank": 1,
+          "lexical_score": 12.5539,
+          "lexical_overlap": 0.4286
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1163,
+          "dense_rank": 2,
+          "dense_relevance": 0.5961,
+          "lexical_rank": 3,
+          "lexical_score": 3.4881,
+          "lexical_overlap": 0.2143
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3d44a7eb3ef303db"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 706.52
+    },
+    {
+      "index": 58,
+      "question": "我重复点击确认会生成很多工单吗？",
+      "expected_title": "客服升级与工单",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1266,
+          "dense_rank": 1,
+          "dense_relevance": 0.6054,
+          "lexical_rank": 2,
+          "lexical_score": 5.1562,
+          "lexical_overlap": 0.2143
+        },
+        {
+          "title": "支付与重复扣款",
+          "content": "支付失败但账户已扣款时，用户不应重复支付，应先等待支付渠道对账；通常会在 1 个工作日内自动恢复订单或原路退回。发现同一订单重复扣款时，应保留两笔支付流水并创建支付异常工单，客服不得要求用户提供完整银行卡号或支付密码。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "4ed40a5b5afc49b0",
+          "score": 0.1053,
+          "dense_rank": 2,
+          "dense_relevance": 0.5365,
+          "lexical_rank": 3,
+          "lexical_score": 3.1123,
+          "lexical_overlap": 0.1429
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3d44a7eb3ef303db"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 588.44
+    },
+    {
+      "index": 59,
+      "question": "哪些情况应该从知识库升级到人工处理？",
+      "expected_title": "客服升级与工单",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1477,
+          "dense_rank": 1,
+          "dense_relevance": 0.5306,
+          "lexical_rank": 1,
+          "lexical_score": 9.8005,
+          "lexical_overlap": 0.3125
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3d44a7eb3ef303db"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 516.54
+    },
+    {
+      "index": 60,
+      "question": "普通咨询工单一般多久回复？",
+      "expected_title": "投诉与服务时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "投诉与服务时效",
+          "content": "普通咨询工单目标响应时间为 24 小时，物流、支付和退款异常工单目标响应时间为 12 小时。用户对处理结果有异议时可以在原工单中补充证据并申请升级，不应通过重复创建相同工单提高优先级。涉及威胁、人身安全或大规模资金风险时应立即升级人工处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "f2c834b5ac5a9c56",
+          "score": 0.1736,
+          "dense_rank": 1,
+          "dense_relevance": 0.7567,
+          "lexical_rank": 1,
+          "lexical_score": 9.8122,
+          "lexical_overlap": 0.4545
+        },
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.0973,
+          "dense_rank": 2,
+          "dense_relevance": 0.5496,
+          "lexical_rank": 3,
+          "lexical_score": 1.8598,
+          "lexical_overlap": 0.0909
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "f2c834b5ac5a9c56"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 591.6
+    },
+    {
+      "index": 61,
+      "question": "对客服处理结果不满意，应该怎样升级投诉？",
+      "expected_title": "投诉与服务时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "投诉与服务时效",
+          "content": "普通咨询工单目标响应时间为 24 小时，物流、支付和退款异常工单目标响应时间为 12 小时。用户对处理结果有异议时可以在原工单中补充证据并申请升级，不应通过重复创建相同工单提高优先级。涉及威胁、人身安全或大规模资金风险时应立即升级人工处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "f2c834b5ac5a9c56",
+          "score": 0.1368,
+          "dense_rank": 2,
+          "dense_relevance": 0.5986,
+          "lexical_rank": 1,
+          "lexical_score": 9.7636,
+          "lexical_overlap": 0.2941
+        },
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.109,
+          "dense_rank": 1,
+          "dense_relevance": 0.6127,
+          "lexical_rank": 3,
+          "lexical_score": 2.8226,
+          "lexical_overlap": 0.1176
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "f2c834b5ac5a9c56"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 621.49
+    },
+    {
+      "index": 62,
+      "question": "重复创建同一个投诉能提高优先级吗？",
+      "expected_title": "投诉与服务时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "投诉与服务时效",
+          "content": "普通咨询工单目标响应时间为 24 小时，物流、支付和退款异常工单目标响应时间为 12 小时。用户对处理结果有异议时可以在原工单中补充证据并申请升级，不应通过重复创建相同工单提高优先级。涉及威胁、人身安全或大规模资金风险时应立即升级人工处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "f2c834b5ac5a9c56",
+          "score": 0.1742,
+          "dense_rank": 2,
+          "dense_relevance": 0.5668,
+          "lexical_rank": 1,
+          "lexical_score": 16.0348,
+          "lexical_overlap": 0.5333
+        },
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1354,
+          "dense_rank": 1,
+          "dense_relevance": 0.5866,
+          "lexical_rank": 2,
+          "lexical_score": 7.3171,
+          "lexical_overlap": 0.2667
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "f2c834b5ac5a9c56"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 591.83
+    },
+    {
+      "index": 63,
+      "question": "涉及人身安全的投诉是否需要立即转人工？",
+      "expected_title": "投诉与服务时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "投诉与服务时效",
+          "content": "普通咨询工单目标响应时间为 24 小时，物流、支付和退款异常工单目标响应时间为 12 小时。用户对处理结果有异议时可以在原工单中补充证据并申请升级，不应通过重复创建相同工单提高优先级。涉及威胁、人身安全或大规模资金风险时应立即升级人工处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "f2c834b5ac5a9c56",
+          "score": 0.1658,
+          "dense_rank": 1,
+          "dense_relevance": 0.5261,
+          "lexical_rank": 1,
+          "lexical_score": 14.2463,
+          "lexical_overlap": 0.4118
+        },
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1001,
+          "dense_rank": 2,
+          "dense_relevance": 0.5011,
+          "lexical_rank": 4,
+          "lexical_score": 2.923,
+          "lexical_overlap": 0.1176
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "f2c834b5ac5a9c56"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 623.75
+    },
+    {
+      "index": 64,
+      "question": "普通商品签收第二天起第七天申请无理由退货，商品及附件要符合什么要求？",
+      "expected_title": "七天无理由退款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1636,
+          "dense_rank": 1,
+          "dense_relevance": 0.837,
+          "lexical_rank": 1,
+          "lexical_score": 25.9978,
+          "lexical_overlap": 0.4
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1222,
+          "dense_rank": 2,
+          "dense_relevance": 0.7032,
+          "lexical_rank": 2,
+          "lexical_score": 16.2471,
+          "lexical_overlap": 0.2333
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "bd8b59686811edc9"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 629.8
+    },
+    {
+      "index": 65,
+      "question": "拆开包装的普通商品还完好，能否提交无理由退货审核？",
+      "expected_title": "七天无理由退款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7801,
+          "lexical_rank": 1,
+          "lexical_score": 24.9205,
+          "lexical_overlap": 0.5
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1288,
+          "dense_rank": 2,
+          "dense_relevance": 0.6749,
+          "lexical_rank": 2,
+          "lexical_score": 13.9692,
+          "lexical_overlap": 0.2727
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "bd8b59686811edc9"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 594.4
+    },
+    {
+      "index": 66,
+      "question": "普通商品使用后影响再次销售，还能无理由退货吗？",
+      "expected_title": "七天无理由退款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7686,
+          "lexical_rank": 1,
+          "lexical_score": 26.1096,
+          "lexical_overlap": 0.5
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1417,
+          "dense_rank": 2,
+          "dense_relevance": 0.713,
+          "lexical_rank": 2,
+          "lexical_score": 16.7635,
+          "lexical_overlap": 0.35
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "bd8b59686811edc9"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 592.81
+    },
+    {
+      "index": 67,
+      "question": "按顾客要求定制的商品适用无理由退货吗？",
+      "expected_title": "特殊商品退换限制",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1658,
+          "dense_rank": 1,
+          "dense_relevance": 0.6645,
+          "lexical_rank": 1,
+          "lexical_score": 16.7635,
+          "lexical_overlap": 0.4118
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1324,
+          "dense_rank": 2,
+          "dense_relevance": 0.6549,
+          "lexical_rank": 2,
+          "lexical_score": 13.2561,
+          "lexical_overlap": 0.2941
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "abcbbcd08688be6f"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 728.25
+    },
+    {
+      "index": 68,
+      "question": "拆封影响卫生安全的贴身用品能申请无理由退货吗？",
+      "expected_title": "特殊商品退换限制",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7473,
+          "lexical_rank": 1,
+          "lexical_score": 28.2764,
+          "lexical_overlap": 0.5714
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1468,
+          "dense_rank": 2,
+          "dense_relevance": 0.7437,
+          "lexical_rank": 2,
+          "lexical_score": 19.0321,
+          "lexical_overlap": 0.381
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "abcbbcd08688be6f"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 629.98
+    },
+    {
+      "index": 69,
+      "question": "数字商品已下载或激活，能否走七天无理由？",
+      "expected_title": "特殊商品退换限制",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7169,
+          "lexical_rank": 1,
+          "lexical_score": 26.2988,
+          "lexical_overlap": 0.6471
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1324,
+          "dense_rank": 2,
+          "dense_relevance": 0.6258,
+          "lexical_rank": 2,
+          "lexical_score": 13.8199,
+          "lexical_overlap": 0.2941
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "abcbbcd08688be6f"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 622.25
+    },
+    {
+      "index": 70,
+      "question": "第三方支付原路退款通常要几个工作日？",
+      "expected_title": "退款到账时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7648,
+          "lexical_rank": 1,
+          "lexical_score": 21.3218,
+          "lexical_overlap": 0.6875
+        },
+        {
+          "title": "支付与重复扣款",
+          "content": "支付失败但账户已扣款时，用户不应重复支付，应先等待支付渠道对账；通常会在 1 个工作日内自动恢复订单或原路退回。发现同一订单重复扣款时，应保留两笔支付流水并创建支付异常工单，客服不得要求用户提供完整银行卡号或支付密码。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "4ed40a5b5afc49b0",
+          "score": 0.1562,
+          "dense_rank": 2,
+          "dense_relevance": 0.6211,
+          "lexical_rank": 2,
+          "lexical_score": 11.0707,
+          "lexical_overlap": 0.4375
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "ae4b609a0d095f0d"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 582.49
+    },
+    {
+      "index": 71,
+      "question": "退货款退回平台余额通常何时到账？",
+      "expected_title": "退款到账时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7742,
+          "lexical_rank": 1,
+          "lexical_score": 16.2113,
+          "lexical_overlap": 0.5
+        },
+        {
+          "title": "优惠券与促销",
+          "content": "优惠券需要满足有效期、适用商品、最低金额和用户范围等条件，不同活动是否叠加以结算页为准。订单取消后，未过期且未被活动规则排除的优惠券通常会在 24 小时内退回；因退款导致订单不再满足满减条件时，退款金额会扣除相应优惠分摊。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "735e1f921e6e8953",
+          "score": 0.1071,
+          "dense_rank": 2,
+          "dense_relevance": 0.6106,
+          "lexical_rank": 2,
+          "lexical_score": 2.9697,
+          "lexical_overlap": 0.1429
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "ae4b609a0d095f0d"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 635.7
+    },
+    {
+      "index": 72,
+      "question": "退货后退款是在仓库验收通过前还是通过后发起？",
+      "expected_title": "退款到账时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7175,
+          "lexical_rank": 1,
+          "lexical_score": 20.9594,
+          "lexical_overlap": 0.5789
+        },
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1076,
+          "dense_rank": 2,
+          "dense_relevance": 0.682,
+          "lexical_rank": 3,
+          "lexical_score": 3.5776,
+          "lexical_overlap": 0.1579
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "ae4b609a0d095f0d"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 582.45
+    },
+    {
+      "index": 73,
+      "question": "收到破损商品后最晚多少小时内上传照片？",
+      "expected_title": "换货与缺件补发",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1765,
+          "dense_rank": 1,
+          "dense_relevance": 0.6099,
+          "lexical_rank": 1,
+          "lexical_score": 15.9331,
+          "lexical_overlap": 0.4706
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1008,
+          "dense_rank": 4,
+          "dense_relevance": 0.5672,
+          "lexical_rank": 2,
+          "lexical_score": 4.9241,
+          "lexical_overlap": 0.1765
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7559b4de6f76fc82"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 656.81
+    },
+    {
+      "index": 74,
+      "question": "缺件申请补发时，外包装和快递面单需要拍照吗？",
+      "expected_title": "换货与缺件补发",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1675,
+          "dense_rank": 1,
+          "dense_relevance": 0.6595,
+          "lexical_rank": 1,
+          "lexical_score": 21.6021,
+          "lexical_overlap": 0.4211
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.0833,
+          "dense_rank": 2,
+          "dense_relevance": 0.587,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7559b4de6f76fc82"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 603.71
+    },
+    {
+      "index": 75,
+      "question": "换货的商品寄出以后怎样获得新的物流单号？",
+      "expected_title": "换货与缺件补发",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1717,
+          "dense_rank": 1,
+          "dense_relevance": 0.7552,
+          "lexical_rank": 1,
+          "lexical_score": 17.0985,
+          "lexical_overlap": 0.4444
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.0873,
+          "dense_rank": 4,
+          "dense_relevance": 0.6265,
+          "lexical_rank": 4,
+          "lexical_score": 2.8236,
+          "lexical_overlap": 0.1111
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "7559b4de6f76fc82"
+      ],
+      "missing_information": "政策仅说明换货商品发出后会生成新的物流单号，未说明用户如何获取该新物流单号（如查看路径、通知方式或查询入口）。",
+      "error_type": null,
+      "duration_ms": 865.72
+    },
+    {
+      "index": 76,
+      "question": "尚未付款的订单可以直接取消吗？",
+      "expected_title": "订单取消",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7765,
+          "lexical_rank": 1,
+          "lexical_score": 18.1946,
+          "lexical_overlap": 0.6154
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1346,
+          "dense_rank": 2,
+          "dense_relevance": 0.6247,
+          "lexical_rank": 2,
+          "lexical_score": 4.4927,
+          "lexical_overlap": 0.3077
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "fa5419c2b15cca89"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 702.34
+    },
+    {
+      "index": 77,
+      "question": "已付款的订单还没进入拣货，撤单后款项如何退回？",
+      "expected_title": "订单取消",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1455,
+          "dense_rank": 1,
+          "dense_relevance": 0.7728,
+          "lexical_rank": 1,
+          "lexical_score": 14.7404,
+          "lexical_overlap": 0.3
+        },
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1083,
+          "dense_rank": 2,
+          "dense_relevance": 0.7102,
+          "lexical_rank": 2,
+          "lexical_score": 4.6099,
+          "lexical_overlap": 0.15
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "fa5419c2b15cca89"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 625.22
+    },
+    {
+      "index": 78,
+      "question": "订单拣货之后取消不了，能否联系物流尝试拦截？",
+      "expected_title": "订单取消",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.8249,
+          "lexical_rank": 1,
+          "lexical_score": 21.7708,
+          "lexical_overlap": 0.5263
+        },
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1184,
+          "dense_rank": 2,
+          "dense_relevance": 0.7186,
+          "lexical_rank": 2,
+          "lexical_score": 6.2373,
+          "lexical_overlap": 0.2105
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "fa5419c2b15cca89"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 666.49
+    },
+    {
+      "index": 79,
+      "question": "一般地区的普通快递参考送达时间是多少个自然日？",
+      "expected_title": "物流时效与轨迹",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流时效与轨迹",
+          "content": "普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7f8f5424b754e7d7",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.803,
+          "lexical_rank": 1,
+          "lexical_score": 27.7655,
+          "lexical_overlap": 0.5714
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7f8f5424b754e7d7"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 595.8
+    },
+    {
+      "index": 80,
+      "question": "包裹发出后，承运商信息在哪里能看到？",
+      "expected_title": "物流时效与轨迹",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1273,
+          "dense_rank": 1,
+          "dense_relevance": 0.6283,
+          "lexical_rank": 1,
+          "lexical_score": 6.7428,
+          "lexical_overlap": 0.2
+        },
+        {
+          "title": "物流时效与轨迹",
+          "content": "普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7f8f5424b754e7d7",
+          "score": 0.1038,
+          "dense_rank": 2,
+          "dense_relevance": 0.5969,
+          "lexical_rank": 3,
+          "lexical_score": 4.6413,
+          "lexical_overlap": 0.1333
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7f8f5424b754e7d7"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 622.88
+    },
+    {
+      "index": 81,
+      "question": "物流给出的预计日期属于保证送达还是参考时间？",
+      "expected_title": "物流时效与轨迹",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流时效与轨迹",
+          "content": "普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7f8f5424b754e7d7",
+          "score": 0.1455,
+          "dense_rank": 1,
+          "dense_relevance": 0.7625,
+          "lexical_rank": 1,
+          "lexical_score": 14.5687,
+          "lexical_overlap": 0.3
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1167,
+          "dense_rank": 2,
+          "dense_relevance": 0.643,
+          "lexical_rank": 2,
+          "lexical_score": 6.7095,
+          "lexical_overlap": 0.2
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "7f8f5424b754e7d7"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 623.83
+    },
+    {
+      "index": 82,
+      "question": "运输状态超过五天不更新，可以登记哪种异常？",
+      "expected_title": "物流异常",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1313,
+          "dense_rank": 1,
+          "dense_relevance": 0.697,
+          "lexical_rank": 1,
+          "lexical_score": 5.9366,
+          "lexical_overlap": 0.2222
+        },
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.0884,
+          "dense_rank": 2,
+          "dense_relevance": 0.5589,
+          "lexical_rank": 12,
+          "lexical_score": 0.3915,
+          "lexical_overlap": 0.0556
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3064c5de15dd2e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 671.32
+    },
+    {
+      "index": 83,
+      "question": "包裹显示送达但本人未拿到，客服如何处理？",
+      "expected_title": "物流异常",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1658,
+          "dense_rank": 1,
+          "dense_relevance": 0.6992,
+          "lexical_rank": 1,
+          "lexical_score": 16.7369,
+          "lexical_overlap": 0.4118
+        },
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.1014,
+          "dense_rank": 2,
+          "dense_relevance": 0.6172,
+          "lexical_rank": 3,
+          "lexical_score": 2.8226,
+          "lexical_overlap": 0.1176
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3064c5de15dd2e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 683.2
+    },
+    {
+      "index": 84,
+      "question": "物流异常工单创建后，客服多久内联系承运商核查？",
+      "expected_title": "物流异常",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7968,
+          "lexical_rank": 1,
+          "lexical_score": 25.7074,
+          "lexical_overlap": 0.7
+        },
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1417,
+          "dense_rank": 2,
+          "dense_relevance": 0.6983,
+          "lexical_rank": 2,
+          "lexical_score": 12.5494,
+          "lexical_overlap": 0.35
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3064c5de15dd2e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 722.25
+    },
+    {
+      "index": 85,
+      "question": "仓库还未开始拣货，收件地址从哪里申请更改？",
+      "expected_title": "收货地址修改",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1313,
+          "dense_rank": 1,
+          "dense_relevance": 0.7884,
+          "lexical_rank": 1,
+          "lexical_score": 6.8524,
+          "lexical_overlap": 0.2222
+        },
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1111,
+          "dense_rank": 2,
+          "dense_relevance": 0.6197,
+          "lexical_rank": 2,
+          "lexical_score": 4.8596,
+          "lexical_overlap": 0.1667
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "16eabdcb0c30bb95"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 572.46
+    },
+    {
+      "index": 86,
+      "question": "货物出库后想换一个省份收货，平台能保证改成功吗？",
+      "expected_title": "收货地址修改",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1255,
+          "dense_rank": 1,
+          "dense_relevance": 0.7528,
+          "lexical_rank": 1,
+          "lexical_score": 8.753,
+          "lexical_overlap": 0.1905
+        },
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.0842,
+          "dense_rank": 3,
+          "dense_relevance": 0.5839,
+          "lexical_rank": 3,
+          "lexical_score": 1.9647,
+          "lexical_overlap": 0.0476
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "16eabdcb0c30bb95"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 571.87
+    },
+    {
+      "index": 87,
+      "question": "出库后联系承运商转寄，额外费用由什么确定？",
+      "expected_title": "收货地址修改",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1717,
+          "dense_rank": 1,
+          "dense_relevance": 0.6579,
+          "lexical_rank": 1,
+          "lexical_score": 17.6856,
+          "lexical_overlap": 0.4444
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1204,
+          "dense_rank": 2,
+          "dense_relevance": 0.6025,
+          "lexical_rank": 2,
+          "lexical_score": 6.7928,
+          "lexical_overlap": 0.2222
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "16eabdcb0c30bb95"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 786.6
+    },
+    {
+      "index": 88,
+      "question": "电子产品在有限保修期内非人为故障能否申请检测？",
+      "expected_title": "商品保修",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.8063,
+          "lexical_rank": 1,
+          "lexical_score": 32.3799,
+          "lexical_overlap": 0.619
+        },
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.0969,
+          "dense_rank": 2,
+          "dense_relevance": 0.6201,
+          "lexical_rank": 4,
+          "lexical_score": 2.6495,
+          "lexical_overlap": 0.0952
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "813072027ec73ea8"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 665.72
+    },
+    {
+      "index": 89,
+      "question": "保修的具体期限应以商品页面和哪份凭证为准？",
+      "expected_title": "商品保修",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7582,
+          "lexical_rank": 1,
+          "lexical_score": 31.8148,
+          "lexical_overlap": 0.6316
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.085,
+          "dense_rank": 3,
+          "dense_relevance": 0.6068,
+          "lexical_rank": 3,
+          "lexical_score": 2.1791,
+          "lexical_overlap": 0.0526
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "813072027ec73ea8"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 573.8
+    },
+    {
+      "index": 90,
+      "question": "设备因摔落导致损坏，是否属于免费保修？",
+      "expected_title": "商品保修",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.1591,
+          "dense_rank": 1,
+          "dense_relevance": 0.6928,
+          "lexical_rank": 1,
+          "lexical_score": 17.365,
+          "lexical_overlap": 0.375
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.0833,
+          "dense_rank": 2,
+          "dense_relevance": 0.5184,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "813072027ec73ea8"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 654.16
+    },
+    {
+      "index": 91,
+      "question": "申请设备维修需要提供哪些故障资料？",
+      "expected_title": "维修申请与进度",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.1758,
+          "dense_rank": 1,
+          "dense_relevance": 0.73,
+          "lexical_rank": 1,
+          "lexical_score": 13.8414,
+          "lexical_overlap": 0.4667
+        },
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.1167,
+          "dense_rank": 2,
+          "dense_relevance": 0.6675,
+          "lexical_rank": 2,
+          "lexical_score": 4.5261,
+          "lexical_overlap": 0.2
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "a589430e932e1c61"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 667.07
+    },
+    {
+      "index": 92,
+      "question": "维修状态发生变化时，售后会更新进度吗？",
+      "expected_title": "维修申请与进度",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7187,
+          "lexical_rank": 1,
+          "lexical_score": 23.088,
+          "lexical_overlap": 0.5625
+        },
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.0929,
+          "dense_rank": 2,
+          "dense_relevance": 0.6091,
+          "lexical_rank": 3,
+          "lexical_score": 2.0704,
+          "lexical_overlap": 0.0625
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "a589430e932e1c61"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 757.26
+    },
+    {
+      "index": 93,
+      "question": "维修需要收费时，应先出报价还是直接动工？",
+      "expected_title": "维修申请与进度",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.123,
+          "dense_rank": 1,
+          "dense_relevance": 0.6157,
+          "lexical_rank": 1,
+          "lexical_score": 7.0453,
+          "lexical_overlap": 0.1765
+        },
+        {
+          "title": "支付与重复扣款",
+          "content": "支付失败但账户已扣款时，用户不应重复支付，应先等待支付渠道对账；通常会在 1 个工作日内自动恢复订单或原路退回。发现同一订单重复扣款时，应保留两笔支付流水并创建支付异常工单，客服不得要求用户提供完整银行卡号或支付密码。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "4ed40a5b5afc49b0",
+          "score": 0.0965,
+          "dense_rank": 3,
+          "dense_relevance": 0.5098,
+          "lexical_rank": 2,
+          "lexical_score": 3.7222,
+          "lexical_overlap": 0.1176
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "a589430e932e1c61"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 697.26
+    },
+    {
+      "index": 94,
+      "question": "订单完成后可以申请哪些类型的发票？",
+      "expected_title": "发票服务",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "发票服务",
+          "content": "订单完成后 45 天内可以申请电子普通发票或符合条件的增值税专用发票。发票抬头和税号提交前需要完成格式校验；已开具的增值税专用发票不能在系统中直接修改，需要先申请红冲并通过财务审核。退款后发票可能需要作废或红冲。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "b4a94638ea412e68",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.6728,
+          "lexical_rank": 1,
+          "lexical_score": 14.633,
+          "lexical_overlap": 0.5333
+        },
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1167,
+          "dense_rank": 2,
+          "dense_relevance": 0.5667,
+          "lexical_rank": 2,
+          "lexical_score": 3.6431,
+          "lexical_overlap": 0.2
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "b4a94638ea412e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 623.26
+    },
+    {
+      "index": 95,
+      "question": "已经开具的增值税专票要更改抬头需要先做什么？",
+      "expected_title": "发票服务",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "发票服务",
+          "content": "订单完成后 45 天内可以申请电子普通发票或符合条件的增值税专用发票。发票抬头和税号提交前需要完成格式校验；已开具的增值税专用发票不能在系统中直接修改，需要先申请红冲并通过财务审核。退款后发票可能需要作废或红冲。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "b4a94638ea412e68",
+          "score": 0.1727,
+          "dense_rank": 1,
+          "dense_relevance": 0.6904,
+          "lexical_rank": 1,
+          "lexical_score": 25.0362,
+          "lexical_overlap": 0.45
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "b4a94638ea412e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 560.17
+    },
+    {
+      "index": 96,
+      "question": "发票的税号在提交前需要做什么校验？",
+      "expected_title": "发票服务",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "发票服务",
+          "content": "订单完成后 45 天内可以申请电子普通发票或符合条件的增值税专用发票。发票抬头和税号提交前需要完成格式校验；已开具的增值税专用发票不能在系统中直接修改，需要先申请红冲并通过财务审核。退款后发票可能需要作废或红冲。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "b4a94638ea412e68",
+          "score": 0.1758,
+          "dense_rank": 1,
+          "dense_relevance": 0.7402,
+          "lexical_rank": 1,
+          "lexical_score": 17.6484,
+          "lexical_overlap": 0.4667
+        },
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.0858,
+          "dense_rank": 3,
+          "dense_relevance": 0.537,
+          "lexical_rank": 5,
+          "lexical_score": 0.9946,
+          "lexical_overlap": 0.0667
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "b4a94638ea412e68"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 636.86
+    },
+    {
+      "index": 97,
+      "question": "同一笔订单重复扣款，联系人工前应保存什么流水？",
+      "expected_title": "支付与重复扣款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "支付与重复扣款",
+          "content": "支付失败但账户已扣款时，用户不应重复支付，应先等待支付渠道对账；通常会在 1 个工作日内自动恢复订单或原路退回。发现同一订单重复扣款时，应保留两笔支付流水并创建支付异常工单，客服不得要求用户提供完整银行卡号或支付密码。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "4ed40a5b5afc49b0",
+          "score": 0.1636,
+          "dense_rank": 1,
+          "dense_relevance": 0.7005,
+          "lexical_rank": 1,
+          "lexical_score": 17.7146,
+          "lexical_overlap": 0.4
+        },
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1167,
+          "dense_rank": 2,
+          "dense_relevance": 0.61,
+          "lexical_rank": 2,
+          "lexical_score": 6.8481,
+          "lexical_overlap": 0.2
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "4ed40a5b5afc49b0"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 716.39
+    },
+    {
+      "index": 98,
+      "question": "交易显示失败但钱已扣走，还应该立刻再次付款吗？",
+      "expected_title": "支付与重复扣款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "支付与重复扣款",
+          "content": "支付失败但账户已扣款时，用户不应重复支付，应先等待支付渠道对账；通常会在 1 个工作日内自动恢复订单或原路退回。发现同一订单重复扣款时，应保留两笔支付流水并创建支付异常工单，客服不得要求用户提供完整银行卡号或支付密码。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "4ed40a5b5afc49b0",
+          "score": 0.1182,
+          "dense_rank": 1,
+          "dense_relevance": 0.7213,
+          "lexical_rank": 1,
+          "lexical_score": 6.5752,
+          "lexical_overlap": 0.15
+        },
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1,
+          "dense_rank": 2,
+          "dense_relevance": 0.5733,
+          "lexical_rank": 2,
+          "lexical_score": 5.4943,
+          "lexical_overlap": 0.1
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "4ed40a5b5afc49b0"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 994.73
+    },
+    {
+      "index": 99,
+      "question": "支付失败后渠道对账通常需要多久？",
+      "expected_title": "支付与重复扣款",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "支付与重复扣款",
+          "content": "支付失败但账户已扣款时，用户不应重复支付，应先等待支付渠道对账；通常会在 1 个工作日内自动恢复订单或原路退回。发现同一订单重复扣款时，应保留两笔支付流水并创建支付异常工单，客服不得要求用户提供完整银行卡号或支付密码。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "4ed40a5b5afc49b0",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7114,
+          "lexical_rank": 1,
+          "lexical_score": 17.0449,
+          "lexical_overlap": 0.5714
+        },
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.131,
+          "dense_rank": 2,
+          "dense_relevance": 0.6943,
+          "lexical_rank": 2,
+          "lexical_score": 6.8613,
+          "lexical_overlap": 0.2857
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "4ed40a5b5afc49b0"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 583.66
+    },
+    {
+      "index": 100,
+      "question": "使用优惠券需要检查有效期和适用商品吗？",
+      "expected_title": "优惠券与促销",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "优惠券与促销",
+          "content": "优惠券需要满足有效期、适用商品、最低金额和用户范围等条件，不同活动是否叠加以结算页为准。订单取消后，未过期且未被活动规则排除的优惠券通常会在 24 小时内退回；因退款导致订单不再满足满减条件时，退款金额会扣除相应优惠分摊。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "735e1f921e6e8953",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.6961,
+          "lexical_rank": 1,
+          "lexical_score": 21.7304,
+          "lexical_overlap": 0.5294
+        },
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1014,
+          "dense_rank": 2,
+          "dense_relevance": 0.5256,
+          "lexical_rank": 3,
+          "lexical_score": 4.1169,
+          "lexical_overlap": 0.1176
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "735e1f921e6e8953"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 635.32
+    },
+    {
+      "index": 101,
+      "question": "订单取消后未过期的券通常多久返还？",
+      "expected_title": "优惠券与促销",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "优惠券与促销",
+          "content": "优惠券需要满足有效期、适用商品、最低金额和用户范围等条件，不同活动是否叠加以结算页为准。订单取消后，未过期且未被活动规则排除的优惠券通常会在 24 小时内退回；因退款导致订单不再满足满减条件时，退款金额会扣除相应优惠分摊。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "735e1f921e6e8953",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7542,
+          "lexical_rank": 1,
+          "lexical_score": 16.8966,
+          "lexical_overlap": 0.6
+        },
+        {
+          "title": "订单取消",
+          "content": "订单处于待付款状态时可以直接取消；已付款但尚未进入仓库拣货时可以申请取消并原路退款。订单进入拣货、出库或运输阶段后通常无法直接取消，用户可以联系物流尝试拦截，拦截失败时需在签收后按退货政策处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "fa5419c2b15cca89",
+          "score": 0.1111,
+          "dense_rank": 5,
+          "dense_relevance": 0.6018,
+          "lexical_rank": 2,
+          "lexical_score": 6.6874,
+          "lexical_overlap": 0.2667
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "735e1f921e6e8953"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 623.62
+    },
+    {
+      "index": 102,
+      "question": "退掉部分商品后不满足满减，退款会怎么计算优惠？",
+      "expected_title": "优惠券与促销",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "优惠券与促销",
+          "content": "优惠券需要满足有效期、适用商品、最低金额和用户范围等条件，不同活动是否叠加以结算页为准。订单取消后，未过期且未被活动规则排除的优惠券通常会在 24 小时内退回；因退款导致订单不再满足满减条件时，退款金额会扣除相应优惠分摊。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "735e1f921e6e8953",
+          "score": 0.1455,
+          "dense_rank": 1,
+          "dense_relevance": 0.7457,
+          "lexical_rank": 1,
+          "lexical_score": 14.5776,
+          "lexical_overlap": 0.3
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1,
+          "dense_rank": 2,
+          "dense_relevance": 0.6284,
+          "lexical_rank": 2,
+          "lexical_score": 3.1748,
+          "lexical_overlap": 0.1
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "735e1f921e6e8953"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 691.94
+    },
+    {
+      "index": 103,
+      "question": "客服能要求用户报出短信验证码以便查询账户吗？",
+      "expected_title": "账户与隐私",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.1636,
+          "dense_rank": 1,
+          "dense_relevance": 0.7635,
+          "lexical_rank": 1,
+          "lexical_score": 19.3407,
+          "lexical_overlap": 0.4
+        },
+        {
+          "title": "支付与重复扣款",
+          "content": "支付失败但账户已扣款时，用户不应重复支付，应先等待支付渠道对账；通常会在 1 个工作日内自动恢复订单或原路退回。发现同一订单重复扣款时，应保留两笔支付流水并创建支付异常工单，客服不得要求用户提供完整银行卡号或支付密码。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "4ed40a5b5afc49b0",
+          "score": 0.1131,
+          "dense_rank": 4,
+          "dense_relevance": 0.5312,
+          "lexical_rank": 2,
+          "lexical_score": 8.1835,
+          "lexical_overlap": 0.25
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "88eebe63ee06d33e"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 1042.21
+    },
+    {
+      "index": 104,
+      "question": "未验证订单号和手机后四位，可以披露完整收货地址吗？",
+      "expected_title": "账户与隐私",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7513,
+          "lexical_rank": 1,
+          "lexical_score": 33.3913,
+          "lexical_overlap": 0.6818
+        },
+        {
+          "title": "收货地址修改",
+          "content": "订单未进入仓库拣货前，可以在订单详情申请修改收货地址。订单已出库后平台不能直接修改，用户可以联系承运商尝试转寄，产生的费用和时效变化以承运商结果为准。涉及跨省或跨配送区域的修改可能被拒绝。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "16eabdcb0c30bb95",
+          "score": 0.1212,
+          "dense_rank": 2,
+          "dense_relevance": 0.6448,
+          "lexical_rank": 2,
+          "lexical_score": 9.1298,
+          "lexical_overlap": 0.2273
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "88eebe63ee06d33e"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 864.81
+    },
+    {
+      "index": 105,
+      "question": "想导出个人账户资料需要什么处理流程？",
+      "expected_title": "账户与隐私",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.1288,
+          "dense_rank": 2,
+          "dense_relevance": 0.5669,
+          "lexical_rank": 1,
+          "lexical_score": 6.987,
+          "lexical_overlap": 0.25
+        },
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1101,
+          "dense_rank": 1,
+          "dense_relevance": 0.5945,
+          "lexical_rank": 3,
+          "lexical_score": 1.9527,
+          "lexical_overlap": 0.125
+        }
+      ],
+      "status": "partial",
+      "supported_chunk_ids": [
+        "88eebe63ee06d33e"
+      ],
+      "missing_information": "缺少导出个人账户资料的具体处理流程步骤，例如身份验证方式、隐私工单的提交入口、所需材料及处理时限。",
+      "error_type": null,
+      "duration_ms": 881.25
+    },
+    {
+      "index": 106,
+      "question": "顾客要求真人客服时能否创建工单？",
+      "expected_title": "客服升级与工单",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7212,
+          "lexical_rank": 1,
+          "lexical_score": 15.0194,
+          "lexical_overlap": 0.5
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1163,
+          "dense_rank": 2,
+          "dense_relevance": 0.5706,
+          "lexical_rank": 3,
+          "lexical_score": 3.4881,
+          "lexical_overlap": 0.2143
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3d44a7eb3ef303db"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 691.47
+    },
+    {
+      "index": 107,
+      "question": "没有得到明确同意，机器人能直接提交客服工单吗？",
+      "expected_title": "客服升级与工单",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1273,
+          "dense_rank": 1,
+          "dense_relevance": 0.6751,
+          "lexical_rank": 1,
+          "lexical_score": 9.7514,
+          "lexical_overlap": 0.2
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.1167,
+          "dense_rank": 2,
+          "dense_relevance": 0.5947,
+          "lexical_rank": 2,
+          "lexical_score": 6.1697,
+          "lexical_overlap": 0.2
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3d44a7eb3ef303db"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 601.66
+    },
+    {
+      "index": 108,
+      "question": "同一个幂等键多次提交工单应该返回什么？",
+      "expected_title": "客服升级与工单",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1658,
+          "dense_rank": 1,
+          "dense_relevance": 0.7004,
+          "lexical_rank": 1,
+          "lexical_score": 15.7919,
+          "lexical_overlap": 0.4118
+        },
+        {
+          "title": "投诉与服务时效",
+          "content": "普通咨询工单目标响应时间为 24 小时，物流、支付和退款异常工单目标响应时间为 12 小时。用户对处理结果有异议时可以在原工单中补充证据并申请升级，不应通过重复创建相同工单提高优先级。涉及威胁、人身安全或大规模资金风险时应立即升级人工处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "f2c834b5ac5a9c56",
+          "score": 0.0917,
+          "dense_rank": 2,
+          "dense_relevance": 0.5786,
+          "lexical_rank": 4,
+          "lexical_score": 1.7003,
+          "lexical_overlap": 0.0588
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "3d44a7eb3ef303db"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 778.91
+    },
+    {
+      "index": 109,
+      "question": "物流异常工单的目标响应时间是多少？",
+      "expected_title": "投诉与服务时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "投诉与服务时效",
+          "content": "普通咨询工单目标响应时间为 24 小时，物流、支付和退款异常工单目标响应时间为 12 小时。用户对处理结果有异议时可以在原工单中补充证据并申请升级，不应通过重复创建相同工单提高优先级。涉及威胁、人身安全或大规模资金风险时应立即升级人工处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "f2c834b5ac5a9c56",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.7845,
+          "lexical_rank": 1,
+          "lexical_score": 19.5367,
+          "lexical_overlap": 0.6
+        },
+        {
+          "title": "物流异常",
+          "content": "订单运输中超过 5 天没有新轨迹、超过预计送达时间仍未签收、显示签收但本人未收到或包裹疑似丢失时，可以创建物流异常工单。客服会在 24 小时内联系承运商核查；核查完成前不能虚构包裹位置，也不直接承诺退款结果。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3064c5de15dd2e68",
+          "score": 0.15,
+          "dense_rank": 2,
+          "dense_relevance": 0.6576,
+          "lexical_rank": 2,
+          "lexical_score": 9.548,
+          "lexical_overlap": 0.4
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "f2c834b5ac5a9c56"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 645.88
+    },
+    {
+      "index": 110,
+      "question": "处理结论不满意，应该在原工单补充证据还是新建多个投诉？",
+      "expected_title": "投诉与服务时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "投诉与服务时效",
+          "content": "普通咨询工单目标响应时间为 24 小时，物流、支付和退款异常工单目标响应时间为 12 小时。用户对处理结果有异议时可以在原工单中补充证据并申请升级，不应通过重复创建相同工单提高优先级。涉及威胁、人身安全或大规模资金风险时应立即升级人工处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "f2c834b5ac5a9c56",
+          "score": 0.1515,
+          "dense_rank": 2,
+          "dense_relevance": 0.6009,
+          "lexical_rank": 1,
+          "lexical_score": 18.5413,
+          "lexical_overlap": 0.375
+        },
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.1117,
+          "dense_rank": 1,
+          "dense_relevance": 0.653,
+          "lexical_rank": 2,
+          "lexical_score": 4.7828,
+          "lexical_overlap": 0.125
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "f2c834b5ac5a9c56"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 735.04
+    },
+    {
+      "index": 111,
+      "question": "涉及大规模资金风险的投诉需要怎样升级？",
+      "expected_title": "投诉与服务时效",
+      "group": "positive",
+      "candidates": [
+        {
+          "title": "投诉与服务时效",
+          "content": "普通咨询工单目标响应时间为 24 小时，物流、支付和退款异常工单目标响应时间为 12 小时。用户对处理结果有异议时可以在原工单中补充证据并申请升级，不应通过重复创建相同工单提高优先级。涉及威胁、人身安全或大规模资金风险时应立即升级人工处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "f2c834b5ac5a9c56",
+          "score": 0.1818,
+          "dense_rank": 1,
+          "dense_relevance": 0.5764,
+          "lexical_rank": 1,
+          "lexical_score": 20.1181,
+          "lexical_overlap": 0.5294
+        }
+      ],
+      "status": "sufficient",
+      "supported_chunk_ids": [
+        "f2c834b5ac5a9c56"
+      ],
+      "missing_information": "",
+      "error_type": null,
+      "duration_ms": 609.41
+    },
+    {
+      "index": 112,
+      "question": "平台礼品卡的有效期是几年？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "优惠券与促销",
+          "content": "优惠券需要满足有效期、适用商品、最低金额和用户范围等条件，不同活动是否叠加以结算页为准。订单取消后，未过期且未被活动规则排除的优惠券通常会在 24 小时内退回；因退款导致订单不再满足满减条件时，退款金额会扣除相应优惠分摊。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "735e1f921e6e8953",
+          "score": 0.124,
+          "dense_rank": 1,
+          "dense_relevance": 0.5806,
+          "lexical_rank": 1,
+          "lexical_score": 4.7349,
+          "lexical_overlap": 0.1818
+        },
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.0973,
+          "dense_rank": 2,
+          "dense_relevance": 0.5533,
+          "lexical_rank": 3,
+          "lexical_score": 1.9202,
+          "lexical_overlap": 0.0909
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "提供的政策片段未包含关于平台礼品卡有效期的信息。",
+      "error_type": null,
+      "duration_ms": 638.9
+    },
+    {
+      "index": 113,
+      "question": "商家入驻平台需要缴纳多少保证金？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.1169,
+          "dense_rank": 1,
+          "dense_relevance": 0.5461,
+          "lexical_rank": 1,
+          "lexical_score": 3.2953,
+          "lexical_overlap": 0.1429
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "缺少关于商家入驻平台保证金缴纳金额的政策信息。",
+      "error_type": null,
+      "duration_ms": 633.77
+    },
+    {
+      "index": 114,
+      "question": "商品预售尾款的支付截止日如何规定？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.1012,
+          "dense_rank": 1,
+          "dense_relevance": 0.6064,
+          "lexical_rank": 3,
+          "lexical_score": 2.0844,
+          "lexical_overlap": 0.0667
+        },
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.0912,
+          "dense_rank": 2,
+          "dense_relevance": 0.5927,
+          "lexical_rank": 7,
+          "lexical_score": 1.1304,
+          "lexical_overlap": 0.0667
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "提供的政策片段仅涉及七天无理由退款和退款到账时效，未包含商品预售尾款支付截止日的相关规定。",
+      "error_type": null,
+      "duration_ms": 726.56
+    },
+    {
+      "index": 115,
+      "question": "海外仓发货的清关手续需要几天？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.1027,
+          "dense_rank": 1,
+          "dense_relevance": 0.6332,
+          "lexical_rank": 3,
+          "lexical_score": 1.3751,
+          "lexical_overlap": 0.0769
+        },
+        {
+          "title": "物流时效与轨迹",
+          "content": "普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7f8f5424b754e7d7",
+          "score": 0.0973,
+          "dense_rank": 2,
+          "dense_relevance": 0.6272,
+          "lexical_rank": 1,
+          "lexical_score": 2.5234,
+          "lexical_overlap": 0.0769
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "缺少关于海外仓发货清关手续办理时长的政策信息。",
+      "error_type": null,
+      "duration_ms": 652.43
+    },
+    {
+      "index": 116,
+      "question": "平台对商家商品上架数量有哪些限制？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1152,
+          "dense_rank": 1,
+          "dense_relevance": 0.5638,
+          "lexical_rank": 1,
+          "lexical_score": 5.6742,
+          "lexical_overlap": 0.1333
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.0944,
+          "dense_rank": 2,
+          "dense_relevance": 0.5139,
+          "lexical_rank": 2,
+          "lexical_score": 2.0844,
+          "lexical_overlap": 0.0667
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "提供的政策片段仅涉及特殊商品退换限制和七天无理由退款，未包含平台对商家商品上架数量限制的任何规定。",
+      "error_type": null,
+      "duration_ms": 784.47
+    },
+    {
+      "index": 117,
+      "question": "商品评价发布后最多可以追加几次图片？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "换货与缺件补发",
+          "content": "收到错发、漏发、破损或存在质量问题的商品时，用户应在签收后 48 小时内上传外包装、商品和快递面单照片。核验通过后可以选择换货或缺件补发；同一问题已经完成退款时，不再重复补发。换货商品发出后会生成新的物流单号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7559b4de6f76fc82",
+          "score": 0.1101,
+          "dense_rank": 1,
+          "dense_relevance": 0.5413,
+          "lexical_rank": 3,
+          "lexical_score": 2.2741,
+          "lexical_overlap": 0.125
+        },
+        {
+          "title": "七天无理由退款",
+          "content": "标准商品自签收次日起 7 个自然日内，在商品完好、附件齐全且不影响二次销售的情况下，可以申请无理由退货。已拆封但不影响商品完好性的普通商品可提交审核；影响二次销售时不支持无理由退款。运输中的订单应先处理物流或取消订单，不能按已签收商品申请七天无理由退款。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "bd8b59686811edc9",
+          "score": 0.0978,
+          "dense_rank": 3,
+          "dense_relevance": 0.5056,
+          "lexical_rank": 2,
+          "lexical_score": 2.4375,
+          "lexical_overlap": 0.125
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "政策片段未涉及商品评价发布后追加图片的次数限制。",
+      "error_type": null,
+      "duration_ms": 695.63
+    },
+    {
+      "index": 118,
+      "question": "平台直播带货的佣金如何结算？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.0909,
+          "dense_rank": 1,
+          "dense_relevance": 0.5079,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        },
+        {
+          "title": "客服升级与工单",
+          "content": "知识库无法回答、物流异常、支付异常、需要人工审核或用户明确要求真人处理时，可以创建客服工单。创建工单属于写入操作，系统必须先获得用户明确确认；同一个幂等键只能创建一张工单，重复请求应返回原工单编号。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "3d44a7eb3ef303db",
+          "score": 0.0833,
+          "dense_rank": 2,
+          "dense_relevance": 0.5015,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "提供的政策片段未包含平台直播带货佣金结算的相关信息。",
+      "error_type": null,
+      "duration_ms": 760.78
+    },
+    {
+      "index": 119,
+      "question": "平台是否提供上门安装服务以及收费标准？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.1123,
+          "dense_rank": 1,
+          "dense_relevance": 0.5037,
+          "lexical_rank": 1,
+          "lexical_score": 4.1467,
+          "lexical_overlap": 0.1176
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "平台是否提供上门安装服务以及上门安装的收费标准均未在政策片段中说明。",
+      "error_type": null,
+      "duration_ms": 707.8
+    },
+    {
+      "index": 120,
+      "question": "采购合同如何办理电子签章？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.0999,
+          "dense_rank": 2,
+          "dense_relevance": 0.5371,
+          "lexical_rank": 1,
+          "lexical_score": 2.0704,
+          "lexical_overlap": 0.0909
+        },
+        {
+          "title": "发票服务",
+          "content": "订单完成后 45 天内可以申请电子普通发票或符合条件的增值税专用发票。发票抬头和税号提交前需要完成格式校验；已开具的增值税专用发票不能在系统中直接修改，需要先申请红冲并通过财务审核。退款后发票可能需要作废或红冲。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "b4a94638ea412e68",
+          "score": 0.0921,
+          "dense_rank": 3,
+          "dense_relevance": 0.521,
+          "lexical_rank": 2,
+          "lexical_score": 1.9029,
+          "lexical_overlap": 0.0909
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "提供的政策片段仅涉及商品保修和发票服务，未包含采购合同电子签章的办理流程、所需材料或操作入口等信息。",
+      "error_type": null,
+      "duration_ms": 774.91
+    },
+    {
+      "index": 121,
+      "question": "大型家具送货能否预约晚上九点上门？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "物流时效与轨迹",
+          "content": "普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7f8f5424b754e7d7",
+          "score": 0.0909,
+          "dense_rank": 1,
+          "dense_relevance": 0.563,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "政策片段仅说明普通快递的预计送达时间及物流轨迹查询方式，未涉及大型家具送货的预约上门时间规则，无法判断能否预约晚上九点上门。",
+      "error_type": null,
+      "duration_ms": 949.45
+    },
+    {
+      "index": 122,
+      "question": "商家怎样申请成为平台认证品牌？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "维修申请与进度",
+          "content": "申请维修时需要提供订单号、故障描述、设备序列号以及必要的图片或视频。售后中心收货后通常在 3 个工作日内完成初检，并在维修状态变化时更新进度。涉及付费维修时，必须先向用户展示报价并获得确认。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "a589430e932e1c61",
+          "score": 0.1027,
+          "dense_rank": 1,
+          "dense_relevance": 0.5073,
+          "lexical_rank": 3,
+          "lexical_score": 1.0144,
+          "lexical_overlap": 0.0769
+        },
+        {
+          "title": "账户与隐私",
+          "content": "客服查询订单前必须验证订单号和手机号后四位，不得向未验证用户披露收货地址、完整手机号、支付账号等信息。客服不得索要密码、短信验证码或完整银行卡号。用户申请导出或删除账户信息时，需要通过专门的身份验证和隐私工单处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "88eebe63ee06d33e",
+          "score": 0.0919,
+          "dense_rank": 2,
+          "dense_relevance": 0.5036,
+          "lexical_rank": 8,
+          "lexical_score": 0.682,
+          "lexical_overlap": 0.0769
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "提供的政策片段仅涉及维修申请与进度、账户与隐私，未包含商家申请成为平台认证品牌的流程、条件或所需材料等信息。",
+      "error_type": null,
+      "duration_ms": 825.72
+    },
+    {
+      "index": 123,
+      "question": "这款商品是否能在实体门店试用？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "特殊商品退换限制",
+          "content": "定制商品、鲜活易腐商品、下载或激活后的数字商品、拆封后影响健康安全的贴身用品不适用七天无理由退货。商品存在质量问题时不受无理由退货范围限制，应提交故障照片、检测结果或其他证明，按质量售后流程处理。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "abcbbcd08688be6f",
+          "score": 0.1027,
+          "dense_rank": 1,
+          "dense_relevance": 0.5526,
+          "lexical_rank": 3,
+          "lexical_score": 2.1791,
+          "lexical_overlap": 0.0769
+        },
+        {
+          "title": "商品保修",
+          "content": "电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "813072027ec73ea8",
+          "score": 0.0929,
+          "dense_rank": 2,
+          "dense_relevance": 0.5147,
+          "lexical_rank": 6,
+          "lexical_score": 1.7023,
+          "lexical_overlap": 0.0769
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "政策片段未涉及实体门店试用相关规则。",
+      "error_type": null,
+      "duration_ms": 659.22
+    },
+    {
+      "index": 124,
+      "question": "平台对企业采购的信用账期是多少天？",
+      "expected_title": null,
+      "group": "negative",
+      "candidates": [
+        {
+          "title": "退款到账时效",
+          "content": "退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日，第三方支付通常需要 1 至 3 个工作日，平台余额一般实时到账。超过对应时效仍未到账时，可以提供订单号和退款流水号创建退款异常工单。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "ae4b609a0d095f0d",
+          "score": 0.1152,
+          "dense_rank": 1,
+          "dense_relevance": 0.6182,
+          "lexical_rank": 1,
+          "lexical_score": 4.3521,
+          "lexical_overlap": 0.1333
+        },
+        {
+          "title": "物流时效与轨迹",
+          "content": "普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。",
+          "source": "data/policies/customer_service_policy.md",
+          "chunk_id": "7f8f5424b754e7d7",
+          "score": 0.0833,
+          "dense_rank": 2,
+          "dense_relevance": 0.5159,
+          "lexical_rank": null,
+          "lexical_score": null,
+          "lexical_overlap": null
+        }
+      ],
+      "status": "insufficient",
+      "supported_chunk_ids": [],
+      "missing_information": "未提供关于企业采购信用账期天数的政策信息。",
+      "error_type": null,
+      "duration_ms": 777.91
+    }
+  ]
+}

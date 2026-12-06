@@ -19,7 +19,6 @@ from schema.models import (
     AWSModelName,
     AzureOpenAIModelName,
     DeepseekModelName,
-    FakeModelName,
     GoogleModelName,
     GroqModelName,
     OllamaModelName,
@@ -89,14 +88,12 @@ class Settings(BaseSettings):
     USE_AWS_BEDROCK: bool = False
     OLLAMA_MODEL: str | None = None
     OLLAMA_BASE_URL: str | None = None
-    USE_FAKE_MODEL: bool = False
     OPENROUTER_API_KEY: str | None = None
 
     # Alibaba Cloud Model Studio (OpenAI-compatible API)
     DASHSCOPE_API_KEY: SecretStr | None = None
     DASHSCOPE_BASE_URL: str | None = None
     DASHSCOPE_MODEL: str | None = None
-    CUSTOMER_SUPPORT_MODE: str = "auto"
 
     # If DEFAULT_MODEL is None, it will be set in model_post_init
     DEFAULT_MODEL: AllModelEnum | None = None  # type: ignore[assignment]
@@ -169,7 +166,6 @@ class Settings(BaseSettings):
             Provider.GROQ: self.GROQ_API_KEY,
             Provider.AWS: self.USE_AWS_BEDROCK,
             Provider.OLLAMA: self.OLLAMA_MODEL,
-            Provider.FAKE: self.USE_FAKE_MODEL,
             Provider.AZURE_OPENAI: self.AZURE_OPENAI_API_KEY,
             Provider.OPENROUTER: self.OPENROUTER_API_KEY,
         }
@@ -219,10 +215,6 @@ class Settings(BaseSettings):
                     if self.DEFAULT_MODEL is None:
                         self.DEFAULT_MODEL = OpenRouterModelName.GEMINI_25_FLASH
                     self.AVAILABLE_MODELS.update(set(OpenRouterModelName))
-                case Provider.FAKE:
-                    if self.DEFAULT_MODEL is None:
-                        self.DEFAULT_MODEL = FakeModelName.FAKE
-                    self.AVAILABLE_MODELS.update(set(FakeModelName))
                 case Provider.AZURE_OPENAI:
                     if self.DEFAULT_MODEL is None:
                         self.DEFAULT_MODEL = AzureOpenAIModelName.AZURE_GPT_4O_MINI

@@ -11,4 +11,4 @@ Write-Host "Evaluating lexical, dense, and hybrid RAG retrieval..." -ForegroundC
 uv run python scripts/evaluate_rag.py
 
 Write-Host ""
-Write-Host "Done. Detailed report: data\evaluation\rag_report.json" -ForegroundColor Green
+Write-Host "Done. Detailed report: evaluation\rag_report.json" -ForegroundColor Green

@@ -3,7 +3,6 @@ from unittest.mock import patch
 
 import pytest
 from langchain_anthropic import ChatAnthropic
-from langchain_core.language_models.fake_chat_models import FakeListChatModel
 from langchain_groq import ChatGroq
 from langchain_ollama import ChatOllama
 from langchain_openai import ChatOpenAI
@@ -11,7 +10,6 @@ from langchain_openai import ChatOpenAI
 from core.llm import get_model
 from schema.models import (
     AnthropicModelName,
-    FakeModelName,
     GroqModelName,
     OllamaModelName,
     OpenAIModelName,
@@ -57,12 +55,6 @@ def test_get_model_ollama():
         assert isinstance(model, ChatOllama)
         assert model.model == "llama3.3"
         assert model.temperature == 0.5
-
-
-def test_get_model_fake():
-    model = get_model(FakeModelName.FAKE)
-    assert isinstance(model, FakeListChatModel)
-    assert model.responses == ["This is a test response from the fake model."]
 
 
 def test_get_model_invalid():

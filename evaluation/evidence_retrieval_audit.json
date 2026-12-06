@@ -1,0 +1,222 @@
+{
+  "scope": "offline_retrieval_audit_not_evidence_judge",
+  "case_count": 18,
+  "positive_reference_hit_at_2": 1.0,
+  "negative_empty_retrieval": 0.0,
+  "details": [
+    {
+      "id": "s01",
+      "expected_status": "sufficient",
+      "reference_titles": [
+        "退款到账时效"
+      ],
+      "retrieved_titles": [
+        "退款到账时效",
+        "支付与重复扣款"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "s02",
+      "expected_status": "sufficient",
+      "reference_titles": [
+        "订单取消"
+      ],
+      "retrieved_titles": [
+        "订单取消",
+        "收货地址修改"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "s03",
+      "expected_status": "sufficient",
+      "reference_titles": [
+        "商品保修"
+      ],
+      "retrieved_titles": [
+        "商品保修",
+        "维修申请与进度"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "s04",
+      "expected_status": "sufficient",
+      "reference_titles": [
+        "维修申请与进度"
+      ],
+      "retrieved_titles": [
+        "维修申请与进度",
+        "商品保修"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "s05",
+      "expected_status": "sufficient",
+      "reference_titles": [
+        "账户与隐私"
+      ],
+      "retrieved_titles": [
+        "账户与隐私",
+        "支付与重复扣款"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "s06",
+      "expected_status": "sufficient",
+      "reference_titles": [
+        "客服升级与工单"
+      ],
+      "retrieved_titles": [
+        "客服升级与工单",
+        "账户与隐私"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "n01",
+      "expected_status": "insufficient",
+      "reference_titles": [
+        "优惠券与促销"
+      ],
+      "retrieved_titles": [
+        "优惠券与促销",
+        "退款到账时效"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "n02",
+      "expected_status": "insufficient",
+      "reference_titles": [
+        "退款到账时效"
+      ],
+      "retrieved_titles": [
+        "退款到账时效",
+        "七天无理由退款"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "n03",
+      "expected_status": "insufficient",
+      "reference_titles": [
+        "退款到账时效"
+      ],
+      "retrieved_titles": [
+        "退款到账时效",
+        "物流时效与轨迹"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "n04",
+      "expected_status": "insufficient",
+      "reference_titles": [
+        "维修申请与进度"
+      ],
+      "retrieved_titles": [
+        "账户与隐私"
+      ],
+      "reference_title_retrieved": false
+    },
+    {
+      "id": "n05",
+      "expected_status": "insufficient",
+      "reference_titles": [
+        "支付与重复扣款"
+      ],
+      "retrieved_titles": [
+        "退款到账时效"
+      ],
+      "reference_title_retrieved": false
+    },
+    {
+      "id": "n06",
+      "expected_status": "insufficient",
+      "reference_titles": [
+        "特殊商品退换限制"
+      ],
+      "retrieved_titles": [
+        "特殊商品退换限制",
+        "商品保修"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "p01",
+      "expected_status": "partial",
+      "reference_titles": [
+        "优惠券与促销"
+      ],
+      "retrieved_titles": [
+        "优惠券与促销",
+        "七天无理由退款"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "p02",
+      "expected_status": "partial",
+      "reference_titles": [
+        "物流时效与轨迹"
+      ],
+      "retrieved_titles": [
+        "物流时效与轨迹",
+        "物流异常"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "p03",
+      "expected_status": "partial",
+      "reference_titles": [
+        "退款到账时效"
+      ],
+      "retrieved_titles": [
+        "退款到账时效",
+        "支付与重复扣款"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "p04",
+      "expected_status": "partial",
+      "reference_titles": [
+        "商品保修"
+      ],
+      "retrieved_titles": [
+        "商品保修",
+        "维修申请与进度"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "p05",
+      "expected_status": "partial",
+      "reference_titles": [
+        "发票服务"
+      ],
+      "retrieved_titles": [
+        "发票服务",
+        "商品保修"
+      ],
+      "reference_title_retrieved": true
+    },
+    {
+      "id": "p06",
+      "expected_status": "partial",
+      "reference_titles": [
+        "账户与隐私"
+      ],
+      "retrieved_titles": [
+        "账户与隐私",
+        "物流异常"
+      ],
+      "reference_title_retrieved": true
+    }
+  ]
+}

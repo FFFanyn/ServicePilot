@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import json
 import re
 from datetime import UTC, datetime
 from typing import Any
@@ -15,7 +16,7 @@ from pymysql.cursors import DictCursor
 DISPLAY_TIMEZONE = ZoneInfo("Asia/Shanghai")
 TICKET_TABLES = {"support_tickets", "olist_support_tickets"}
 
-
+# 将 datetime 或可解析时间字符串转成北京时间字符串
 def _created_at_for_display(value: Any) -> Any:
     """Convert stored UTC ticket timestamps to a Beijing-time display string.
 
@@ -42,7 +43,7 @@ def _created_at_for_display(value: Any) -> Any:
 
 
 def _connect() -> pymysql.Connection:
-    """Open a short-lived connection using Docker-friendly environment variables."""
+    """Open a short-lived connection using local MySQL environment variables."""
     return pymysql.connect(
         host=os.getenv("MYSQL_HOST", "127.0.0.1"),
         port=int(os.getenv("MYSQL_PORT", "3306")),
@@ -308,6 +309,30 @@ def refund_eligibility(order_id: str, phone_last4: str) -> dict[str, Any]:
     }
 
 
+def _insert_support_ticket(cursor: Any, order_id: str, category: str, summary: str, idempotency_key: str) -> dict[str, Any]:
+    """Write a ticket with the caller's cursor; the caller owns the transaction."""
+    is_olist = _is_olist_order(order_id)
+    ticket_table = "olist_support_tickets" if is_olist else "support_tickets"
+    order_table = "olist_orders" if is_olist else "orders"
+    order_column = "order_alias" if is_olist else "id"
+    ticket_order_column = "order_alias" if is_olist else "order_id"
+    order_id = order_id.strip().upper()
+    cursor.execute(f"SELECT id, status FROM {ticket_table} WHERE idempotency_key = %s", (idempotency_key,))
+    existing = cursor.fetchone()
+    if existing:
+        return {"ok": True, "ticket_id": existing["id"], "status": existing["status"], "duplicate": True}
+    cursor.execute(f"SELECT {order_column} FROM {order_table} WHERE {order_column} = %s", (order_id,))
+    if cursor.fetchone() is None:
+        return {"ok": False, "error": "未找到该订单，无法创建工单。"}
+    ticket_id = f"{'OTK' if is_olist else 'TKT'}-{uuid4().hex[:8].upper()}"
+    cursor.execute(
+        f"""INSERT INTO {ticket_table} (id, {ticket_order_column}, category, summary,
+            status, idempotency_key, created_at) VALUES (%s, %s, %s, %s, '待处理', %s, %s)""",
+        (ticket_id, order_id, category, summary, idempotency_key, datetime.now(UTC).isoformat()),
+    )
+    return {"ok": True, "ticket_id": ticket_id, "status": "待处理", "duplicate": False}
+
+
 def create_support_ticket(
     order_id: str,
     category: str,
@@ -315,54 +340,12 @@ def create_support_ticket(
     idempotency_key: str,
 ) -> dict[str, Any]:
     """Create a ticket atomically; a repeated idempotency key returns the old ticket."""
-    is_olist = _is_olist_order(order_id)
-    ticket_table = "olist_support_tickets" if is_olist else "support_tickets"
-    order_table = "olist_orders" if is_olist else "orders"
-    order_column = "order_alias" if is_olist else "id"
-    ticket_order_column = "order_alias" if is_olist else "order_id"
-    order_id = order_id.strip().upper()
-
+    ticket_table = "olist_support_tickets" if _is_olist_order(order_id) else "support_tickets"
     with _connect() as connection, connection.cursor() as cursor:
-        cursor.execute(
-            f"SELECT id, status FROM {ticket_table} WHERE idempotency_key = %s",
-            (idempotency_key,),
-        )
-        existing = cursor.fetchone()
-        if existing:
-            return {
-                "ok": True,
-                "ticket_id": existing["id"],
-                "status": existing["status"],
-                "duplicate": True,
-            }
-
-        cursor.execute(
-            f"SELECT {order_column} FROM {order_table} WHERE {order_column} = %s",
-            (order_id,),
-        )
-        if cursor.fetchone() is None:
-            return {"ok": False, "error": "未找到该订单，无法创建工单。"}
-
-        prefix = "OTK" if is_olist else "TKT"
-        ticket_id = f"{prefix}-{uuid4().hex[:8].upper()}"
         try:
-            cursor.execute(
-                f"""
-                INSERT INTO {ticket_table}(
-                    id, {ticket_order_column}, category, summary,
-                    status, idempotency_key, created_at
-                ) VALUES (%s, %s, %s, %s, '待处理', %s, %s)
-                """,
-                (
-                    ticket_id,
-                    order_id,
-                    category,
-                    summary,
-                    idempotency_key,
-                    datetime.now(UTC).isoformat(),
-                ),
-            )
+            result = _insert_support_ticket(cursor, order_id, category, summary, idempotency_key)
             connection.commit()
+            return result
         except pymysql.err.IntegrityError:
             connection.rollback()
             cursor.execute(
@@ -379,9 +362,60 @@ def create_support_ticket(
                 }
             raise
 
-    return {
-        "ok": True,
-        "ticket_id": ticket_id,
-        "status": "待处理",
-        "duplicate": False,
-    }
+
+def execute_confirmed_ticket(
+    *, action_id: str, thread_id: str, user_id: str, arguments: dict[str, Any], approval_token: str
+) -> dict[str, Any]:
+    """Create the approved ticket and save its result in the same MySQL transaction."""
+    from customer_support.approval import verify_approval_token
+
+    claims = verify_approval_token(approval_token, action_id=action_id, thread_id=thread_id,
+                                   user_id=user_id, arguments=arguments)
+    with _connect() as connection, connection.cursor() as cursor:
+        try:
+            cursor.execute(
+                "SELECT thread_id, user_id, tool_name, arguments_json, status, result_json "
+                "FROM pending_actions WHERE id = %s FOR UPDATE",
+                (action_id,),
+            )
+            action = cursor.fetchone()
+            if (not action or action["thread_id"] != thread_id or action["user_id"] != user_id
+                or action["tool_name"] != "create_support_ticket"
+                or json.loads(action["arguments_json"]) != arguments):
+                raise ValueError("待确认动作与工单请求不一致")
+            try:
+                cursor.execute(
+                    "INSERT INTO consumed_approval_tokens (jti, action_id, expires_at, consumed_at) "
+                    "VALUES (%s, %s, %s, %s)",
+                    (claims["jti"], action_id, datetime.fromtimestamp(claims["exp"], UTC).replace(tzinfo=None),
+                     datetime.now(UTC).replace(tzinfo=None)),
+                )
+            except pymysql.err.IntegrityError as exc:
+                if exc.args and exc.args[0] == 1062:
+                    raise ValueError("审批令牌已使用") from exc
+                raise
+            if action["status"] == "executed":
+                result = json.loads(action["result_json"])
+                connection.commit()
+                return result
+            if action["status"] != "approved":
+                raise ValueError("工单动作尚未批准或无法执行")
+            result = _insert_support_ticket(
+                cursor, arguments["order_id"], arguments["category"], arguments["summary"],
+                f"action:{action_id}",
+            )
+            if not result.get("ok"):
+                connection.rollback()
+                return result
+            cursor.execute(
+                "UPDATE pending_actions SET status = 'executed', result_json = %s, updated_at = %s "
+                "WHERE id = %s AND status = 'approved'",
+                (json.dumps(result, ensure_ascii=False), datetime.now(UTC).replace(tzinfo=None), action_id),
+            )
+            if cursor.rowcount != 1:
+                raise RuntimeError("待确认动作状态更新失败")
+            connection.commit()
+            return result
+        except Exception:
+            connection.rollback()
+            raise

@@ -5,8 +5,9 @@ from __future__ import annotations
 import hashlib
 
 from langchain_core.tools import tool
+from langchain_core.runnables import RunnableConfig
 
-from customer_support.policy import search_policy
+from rag.policy import search_policy
 from customer_support.store import (
     create_support_ticket,
     get_order_status,
@@ -38,11 +39,28 @@ def create_support_ticket_tool(
     phone_last4: str,
     category: str,
     summary: str,
+    config: RunnableConfig,
 ) -> dict:
     """Create a support ticket after identity verification and human approval."""
     order = get_order_status(order_id, phone_last4)
     if not order["ok"]:
         return order
+    context = config.get("configurable") or {}
+    action_id = context.get("confirmed_action_id")
+    if context.get("require_ticket_approval") and (not action_id or not context.get("approval_token")):
+        raise ValueError("创建工单需要有效的审批令牌")
+    if action_id:
+        if not context.get("approval_token"):
+            raise ValueError("创建工单需要有效的审批令牌")
+        from customer_support.mysql_store import execute_confirmed_ticket
+
+        return execute_confirmed_ticket(
+            action_id=action_id,
+            thread_id=context["thread_id"],
+            user_id=context["user_id"],
+            approval_token=context["approval_token"],
+            arguments={"order_id": order_id, "phone_last4": phone_last4, "category": category, "summary": summary},
+        )
     fingerprint = hashlib.sha256(
         f"{order_id.upper()}:{category.strip()}:{summary.strip()}".encode()
     ).hexdigest()[:16]

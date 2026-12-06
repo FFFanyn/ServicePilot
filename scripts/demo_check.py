@@ -1,4 +1,4 @@
-"""Beginner-friendly end-to-end checks against the running FastAPI service."""
+"""Real DeepSeek end-to-end checks; sends API requests and creates a demo ticket."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ def ask(message: str, thread_id: str) -> str:
     response = httpx.post(
         f"{BASE_URL}/customer-support/invoke",
         json={"message": message, "thread_id": thread_id, "user_id": "demo-user"},
-        timeout=20,
+        timeout=180,
     )
     response.raise_for_status()
     return response.json()["content"]
@@ -46,7 +46,7 @@ def main() -> int:
         health = httpx.get(f"{BASE_URL}/health", timeout=5)
         health.raise_for_status()
     except Exception:
-        print("FastAPI 尚未启动。请先运行 .\\scripts\\start_demo.cmd")
+        print("FastAPI 尚未启动。请先运行 uv run python src/run_service.py")
         return 1
 
     results = [

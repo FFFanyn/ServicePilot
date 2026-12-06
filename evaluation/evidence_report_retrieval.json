@@ -1,0 +1,283 @@
+{
+  "mode": "retrieval",
+  "case_count": 18,
+  "available_count": 18,
+  "exact_match_including_unavailable": 1.0,
+  "exact_match_available_only": 1.0,
+  "confusion": [
+    {
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "count": 6
+    },
+    {
+      "expected": "partial",
+      "predicted": "partial",
+      "count": 6
+    },
+    {
+      "expected": "sufficient",
+      "predicted": "sufficient",
+      "count": 6
+    }
+  ],
+  "judge_p50_ms": 843.93,
+  "details": [
+    {
+      "id": "s01",
+      "question": "第三方支付退款通常需要几个工作日？",
+      "expected": "sufficient",
+      "predicted": "sufficient",
+      "candidate_titles": [
+        "退款到账时效",
+        "支付与重复扣款"
+      ],
+      "supported_chunk_ids": [
+        "ae4b609a0d095f0d"
+      ],
+      "duration_ms": 2703.34,
+      "error_type": null
+    },
+    {
+      "id": "s02",
+      "question": "待付款订单能直接取消吗？",
+      "expected": "sufficient",
+      "predicted": "sufficient",
+      "candidate_titles": [
+        "订单取消",
+        "收货地址修改"
+      ],
+      "supported_chunk_ids": [
+        "fa5419c2b15cca89"
+      ],
+      "duration_ms": 833.04,
+      "error_type": null
+    },
+    {
+      "id": "s03",
+      "question": "设备进水是否属于免费保修？",
+      "expected": "sufficient",
+      "predicted": "sufficient",
+      "candidate_titles": [
+        "商品保修",
+        "维修申请与进度"
+      ],
+      "supported_chunk_ids": [
+        "813072027ec73ea8"
+      ],
+      "duration_ms": 974.88,
+      "error_type": null
+    },
+    {
+      "id": "s04",
+      "question": "申请维修时需要提供设备序列号吗？",
+      "expected": "sufficient",
+      "predicted": "sufficient",
+      "candidate_titles": [
+        "维修申请与进度",
+        "商品保修"
+      ],
+      "supported_chunk_ids": [
+        "a589430e932e1c61"
+      ],
+      "duration_ms": 854.83,
+      "error_type": null
+    },
+    {
+      "id": "s05",
+      "question": "客服可以要求用户提供短信验证码吗？",
+      "expected": "sufficient",
+      "predicted": "sufficient",
+      "candidate_titles": [
+        "账户与隐私",
+        "支付与重复扣款"
+      ],
+      "supported_chunk_ids": [
+        "88eebe63ee06d33e"
+      ],
+      "duration_ms": 950.93,
+      "error_type": null
+    },
+    {
+      "id": "s06",
+      "question": "创建工单前必须获得用户确认吗？",
+      "expected": "sufficient",
+      "predicted": "sufficient",
+      "candidate_titles": [
+        "客服升级与工单",
+        "账户与隐私"
+      ],
+      "supported_chunk_ids": [
+        "3d44a7eb3ef303db"
+      ],
+      "duration_ms": 1431.01,
+      "error_type": null
+    },
+    {
+      "id": "n01",
+      "question": "平台礼品卡的有效期是几年？",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "candidate_titles": [
+        "优惠券与促销",
+        "退款到账时效"
+      ],
+      "supported_chunk_ids": [],
+      "duration_ms": 867.31,
+      "error_type": null
+    },
+    {
+      "id": "n02",
+      "question": "海外仓清关手续需要几天？",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "candidate_titles": [
+        "退款到账时效",
+        "七天无理由退款"
+      ],
+      "supported_chunk_ids": [],
+      "duration_ms": 809.44,
+      "error_type": null
+    },
+    {
+      "id": "n03",
+      "question": "企业采购的信用账期是多少天？",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "candidate_titles": [
+        "退款到账时效",
+        "物流时效与轨迹"
+      ],
+      "supported_chunk_ids": [],
+      "duration_ms": 762.77,
+      "error_type": null
+    },
+    {
+      "id": "n04",
+      "question": "平台上门安装服务如何收费？",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "candidate_titles": [
+        "账户与隐私"
+      ],
+      "supported_chunk_ids": [],
+      "duration_ms": 1040.72,
+      "error_type": null
+    },
+    {
+      "id": "n05",
+      "question": "商家入驻平台的保证金是多少？",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "candidate_titles": [
+        "退款到账时效"
+      ],
+      "supported_chunk_ids": [],
+      "duration_ms": 645.76,
+      "error_type": null
+    },
+    {
+      "id": "n06",
+      "question": "商品能否在实体门店试用？",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "candidate_titles": [
+        "特殊商品退换限制",
+        "商品保修"
+      ],
+      "supported_chunk_ids": [],
+      "duration_ms": 622.7,
+      "error_type": null
+    },
+    {
+      "id": "p01",
+      "question": "取消订单后优惠券多久退回，礼品卡有效期是几年？",
+      "expected": "partial",
+      "predicted": "partial",
+      "candidate_titles": [
+        "优惠券与促销",
+        "七天无理由退款"
+      ],
+      "supported_chunk_ids": [
+        "735e1f921e6e8953"
+      ],
+      "duration_ms": 704.45,
+      "error_type": null
+    },
+    {
+      "id": "p02",
+      "question": "普通快递预计几天送达，能否预约晚上九点上门？",
+      "expected": "partial",
+      "predicted": "partial",
+      "candidate_titles": [
+        "物流时效与轨迹",
+        "物流异常"
+      ],
+      "supported_chunk_ids": [
+        "7f8f5424b754e7d7"
+      ],
+      "duration_ms": 733.95,
+      "error_type": null
+    },
+    {
+      "id": "p03",
+      "question": "第三方支付退款多久能到账，平台支持哪几家银行分期？",
+      "expected": "partial",
+      "predicted": "partial",
+      "candidate_titles": [
+        "退款到账时效",
+        "支付与重复扣款"
+      ],
+      "supported_chunk_ids": [
+        "ae4b609a0d095f0d"
+      ],
+      "duration_ms": 690.81,
+      "error_type": null
+    },
+    {
+      "id": "p04",
+      "question": "电子产品保修通常多久，上门安装收费多少？",
+      "expected": "partial",
+      "predicted": "partial",
+      "candidate_titles": [
+        "商品保修",
+        "维修申请与进度"
+      ],
+      "supported_chunk_ids": [
+        "813072027ec73ea8"
+      ],
+      "duration_ms": 655.48,
+      "error_type": null
+    },
+    {
+      "id": "p05",
+      "question": "申请电子发票有多少天期限，采购合同如何电子签章？",
+      "expected": "partial",
+      "predicted": "partial",
+      "candidate_titles": [
+        "发票服务",
+        "商品保修"
+      ],
+      "supported_chunk_ids": [
+        "b4a94638ea412e68"
+      ],
+      "duration_ms": 975.36,
+      "error_type": null
+    },
+    {
+      "id": "p06",
+      "question": "客服查询订单需要验证什么，会员积分多久过期？",
+      "expected": "partial",
+      "predicted": "partial",
+      "candidate_titles": [
+        "账户与隐私",
+        "物流异常"
+      ],
+      "supported_chunk_ids": [
+        "88eebe63ee06d33e"
+      ],
+      "duration_ms": 1001.94,
+      "error_type": null
+    }
+  ]
+}

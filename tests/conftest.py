@@ -6,20 +6,26 @@ import pytest
 
 def pytest_addoption(parser):
     parser.addoption(
-        "--run-docker", action="store_true", default=False, help="run docker integration tests"
+        "--run-integration",
+        action="store_true",
+        default=False,
+        help="run integration tests against an already running local service",
     )
 
 
 def pytest_configure(config):
-    config.addinivalue_line("markers", "docker: mark test as requiring docker containers")
+    config.addinivalue_line(
+        "markers",
+        "integration: requires an already running local service and a real model key",
+    )
 
 
 def pytest_collection_modifyitems(config, items):
-    if not config.getoption("--run-docker"):
-        skip_docker = pytest.mark.skip(reason="need --run-docker option to run")
+    if not config.getoption("--run-integration"):
+        skip_integration = pytest.mark.skip(reason="need --run-integration option to run")
         for item in items:
-            if "docker" in item.keywords:
-                item.add_marker(skip_docker)
+            if "integration" in item.keywords:
+                item.add_marker(skip_integration)
 
 
 @pytest.fixture

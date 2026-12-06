@@ -2,7 +2,7 @@
     "python_version": "3.12",
     "dependencies": ["./src"],
     "graphs": {
-        "research_assistant": "./src/agents/research_assistant.py:research_assistant"
+        "customer_support": "./src/agents/customer_support_agent.py:create_deepseek_graph"
     },
     "env": "./.env"
 }

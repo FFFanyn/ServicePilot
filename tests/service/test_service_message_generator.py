@@ -46,7 +46,7 @@ async def test_three_layer_supervisor_hierarchy_agent_with_fake_model():
 
     agent = workflow(FakeToolModel(responses)).compile(checkpointer=MemorySaver())
 
-    with patch("service.service.get_agent", return_value=agent):
+    with patch("service.streaming.get_agent", return_value=agent):
         from service.service import message_generator
 
         messages = []

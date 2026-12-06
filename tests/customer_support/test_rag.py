@@ -5,8 +5,9 @@ from pathlib import Path
 
 from langchain_core.embeddings import Embeddings
 
-from customer_support.policy import load_policy_sections
-from customer_support.rag import PolicyKnowledgeBase, load_policy_chunks
+from rag.documents import load_policy_chunks, load_policy_sections
+from rag.lexical import _bm25_tokens
+from rag.retrieval import PolicyKnowledgeBase
 
 
 class HashEmbeddings(Embeddings):
@@ -93,3 +94,47 @@ def test_dense_search_can_reject_unrelated_question(tmp_path: Path):
     hits = knowledge_base.search("请解释快速排序的时间复杂度", top_k=2, method="dense")
 
     assert hits == []
+
+
+def test_bm25_tokenization_preserves_repeated_terms():
+    assert _bm25_tokens("订单订单 ORD123 ORD123").count("订单") == 2
+    assert _bm25_tokens("订单订单 ORD123 ORD123").count("ord123") == 2
+
+
+def test_bm25_ranks_distinctive_matching_document_first(tmp_path: Path):
+    policy = tmp_path / "policy.md"
+    policy.write_text(
+        "# 政策\n\n## 取消订单\n订单进入仓库拣货后无法直接取消。\n\n"
+        "## 发票服务\n订单完成后可以申请电子发票。\n\n"
+        "## 账户隐私\n订单查询需要验证用户身份。\n",
+        encoding="utf-8",
+    )
+    kb = PolicyKnowledgeBase(policy_path=policy, persist_directory=tmp_path / "chroma", embedding=HashEmbeddings())
+    hits = kb.search("仓库拣货后取消订单", top_k=3, method="lexical")
+    assert hits[0]["title"] == "取消订单"
+    assert hits[0]["lexical_score"] > 0
+    assert kb.search("XYZ789", method="lexical") == []
+
+
+def test_reranker_reorders_candidates_and_keeps_retrieval_metadata(tmp_path: Path):
+    class ReverseReranker:
+        def score(self, query, texts):
+            assert query == "订单取消"
+            return list(range(len(texts)))
+
+    kb = PolicyKnowledgeBase(persist_directory=tmp_path / "chroma", embedding=HashEmbeddings(), reranker=ReverseReranker())
+    baseline = kb.search("订单取消", top_k=3, apply_relevance_threshold=False)
+    result = kb.search("订单取消", top_k=3, apply_relevance_threshold=False, use_reranker=True, rerank_k=3)
+    assert [item["chunk_id"] for item in result] == [item["chunk_id"] for item in reversed(baseline)]
+    assert result[0]["rerank_rank"] == 1
+    assert "score" in result[0] and "dense_rank" in result[0]
+    assert "rerank_score" not in baseline[0]
+
+
+def test_reranker_does_not_bypass_relevance_filter(tmp_path: Path):
+    class UnusedReranker:
+        def score(self, query, texts):
+            raise AssertionError("不应对过滤后的空候选重排")
+
+    kb = PolicyKnowledgeBase(persist_directory=tmp_path / "chroma", embedding=HashEmbeddings(), relevance_threshold=2.0, reranker=UnusedReranker())
+    assert kb.search("xyz987", use_reranker=True) == []

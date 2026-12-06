@@ -7,7 +7,7 @@ $env:PATH = [Environment]::GetEnvironmentVariable("PATH", "User") + ";" +
     [Environment]::GetEnvironmentVariable("PATH", "Machine")
 $UvPath = (Get-Command uv -ErrorAction Stop).Source
 
-New-Item -ItemType Directory -Force -Path "data\logs" | Out-Null
+New-Item -ItemType Directory -Force -Path "logs" | Out-Null
 
 function Test-Url([string]$Url) {
     try {
@@ -24,23 +24,23 @@ if (-not (Test-Url "http://127.0.0.1:8080/health")) {
     $Service = Start-Process -FilePath $UvPath `
         -ArgumentList @("run", "python", "src/run_service.py") `
         -WorkingDirectory $ProjectRoot `
-        -RedirectStandardOutput "data\logs\service.out.log" `
-        -RedirectStandardError "data\logs\service.err.log" `
+        -RedirectStandardOutput "logs\service.out.log" `
+        -RedirectStandardError "logs\service.err.log" `
         -WindowStyle Hidden `
         -PassThru
-    Set-Content -LiteralPath "data\logs\service.pid" -Value $Service.Id
+    Set-Content -LiteralPath "logs\service.pid" -Value $Service.Id
 }
 
 $ServiceReady = $false
 for ($i = 0; $i -lt 30; $i++) {
-    if (Test-Url "http://127.0.0.1:8080/health") {
+    if (Test-Url "http://127.0.0.1:8080/ready") {
         $ServiceReady = $true
         break
     }
     Start-Sleep -Seconds 1
 }
 if (-not $ServiceReady) {
-    Get-Content -LiteralPath "data\logs\service.err.log" -Tail 50
+    Get-Content -LiteralPath "logs\service.err.log" -Tail 50
     throw "FastAPI failed to start. Send the log above to Codex."
 }
 
@@ -54,11 +54,11 @@ if (-not (Test-Url "http://127.0.0.1:8501/_stcore/health")) {
             "--server.headless", "true"
         ) `
         -WorkingDirectory $ProjectRoot `
-        -RedirectStandardOutput "data\logs\app.out.log" `
-        -RedirectStandardError "data\logs\app.err.log" `
+        -RedirectStandardOutput "logs\app.out.log" `
+        -RedirectStandardError "logs\app.err.log" `
         -WindowStyle Hidden `
         -PassThru
-    Set-Content -LiteralPath "data\logs\app.pid" -Value $App.Id
+    Set-Content -LiteralPath "logs\app.pid" -Value $App.Id
 }
 
 $AppReady = $false
@@ -70,11 +70,43 @@ for ($i = 0; $i -lt 30; $i++) {
     Start-Sleep -Seconds 1
 }
 if (-not $AppReady) {
-    Get-Content -LiteralPath "data\logs\app.err.log" -Tail 50
+    Get-Content -LiteralPath "logs\app.err.log" -Tail 50
     throw "Streamlit failed to start. Send the log above to Codex."
+}
+
+# Only the MySQL mode exposes the read-only database learning page.
+$Readiness = Invoke-RestMethod -Uri "http://127.0.0.1:8080/ready" -TimeoutSec 5
+if ($Readiness.backend -eq "mysql") {
+    if (-not (Test-Url "http://127.0.0.1:8081/_stcore/health")) {
+        $Browser = Start-Process -FilePath $UvPath `
+            -ArgumentList @(
+                "run", "streamlit", "run", "src/mysql_browser.py",
+                "--server.address", "127.0.0.1", "--server.port", "8081",
+                "--server.headless", "true"
+            ) `
+            -WorkingDirectory $ProjectRoot `
+            -RedirectStandardOutput "logs\browser.out.log" `
+            -RedirectStandardError "logs\browser.err.log" `
+            -WindowStyle Hidden `
+            -PassThru
+        Set-Content -LiteralPath "logs\browser.pid" -Value $Browser.Id
+    }
+    $BrowserReady = $false
+    for ($i = 0; $i -lt 30; $i++) {
+        if (Test-Url "http://127.0.0.1:8081/_stcore/health") {
+            $BrowserReady = $true
+            break
+        }
+        Start-Sleep -Seconds 1
+    }
+    if (-not $BrowserReady) {
+        Get-Content -LiteralPath "logs\browser.err.log" -Tail 50
+        throw "MySQL browser failed to start."
+    }
+    Write-Host "Database browser: http://127.0.0.1:8081"
 }
 
 Write-Host ""
 Write-Host "Demo started: http://127.0.0.1:8501" -ForegroundColor Green
-Write-Host "Stop it with: .\scripts\stop_demo.cmd"
+Write-Host "Stop it with: .\scripts\stop_demo.ps1"
 Start-Process "http://127.0.0.1:8501"

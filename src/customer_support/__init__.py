@@ -1,4 +1,4 @@
-"""Offline-first customer support demo used by the ecommerce agent."""
+"""Business tools for the DeepSeek ecommerce customer-support agent."""
 
 from customer_support.store import (
     create_support_ticket,

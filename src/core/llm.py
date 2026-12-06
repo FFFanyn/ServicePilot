@@ -2,7 +2,6 @@ from functools import cache
 
 from langchain_anthropic import ChatAnthropic
 from langchain_aws import ChatBedrock
-from langchain_core.language_models.fake_chat_models import FakeListChatModel
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_google_vertexai import ChatVertexAI
 from langchain_groq import ChatGroq
@@ -16,7 +15,6 @@ from schema.models import (
     AWSModelName,
     AzureOpenAIModelName,
     DeepseekModelName,
-    FakeModelName,
     GoogleModelName,
     GroqModelName,
     OllamaModelName,
@@ -38,16 +36,7 @@ _MODEL_TABLE = (
     | {m: m.value for m in AWSModelName}
     | {m: m.value for m in OllamaModelName}
     | {m: m.value for m in OpenRouterModelName}
-    | {m: m.value for m in FakeModelName}
 )
-
-
-class FakeToolModel(FakeListChatModel):
-    def __init__(self, responses: list[str]):
-        super().__init__(responses=responses)
-
-    def bind_tools(self, tools):
-        return self
 
 
 type ModelT = (
@@ -59,7 +48,6 @@ type ModelT = (
     | ChatGroq
     | ChatBedrock
     | ChatOllama
-    | FakeToolModel
 )
 
 
@@ -133,7 +121,5 @@ def get_model(model_name: AllModelEnum, /) -> ModelT:
             base_url="https://openrouter.ai/api/v1/",
             api_key=settings.OPENROUTER_API_KEY,
         )
-    if model_name in FakeModelName:
-        return FakeToolModel(responses=["This is a test response from the fake model."])
 
     raise ValueError(f"Unsupported model: {model_name}")

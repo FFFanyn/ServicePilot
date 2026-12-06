@@ -191,7 +191,7 @@ data/*.db
 *.db
 data/chroma/
 data/models/
-data/logs/
+logs/
 *.sqlite3
 *.bin
 

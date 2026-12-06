@@ -15,7 +15,8 @@ class TestAgentLoading:
     async def test_load_agent_static_agent(self):
         """Test loading a static agent (no-op)."""
         # Static agents don't need loading
-        await load_agent("chatbot")
+        with patch.dict(agents, {"test-static": Mock(graph_like=object())}):
+            await load_agent("test-static")
         # Should not raise any exceptions
 
     @pytest.mark.asyncio
@@ -38,8 +39,9 @@ class TestAgentLoading:
 
     def test_get_agent_static_agent(self):
         """Test getting a static agent."""
-        agent = get_agent("chatbot")
-        assert agent is not None
+        graph = object()
+        with patch.dict(agents, {"test-static": Mock(graph_like=graph)}):
+            assert get_agent("test-static") is graph
 
     def test_get_agent_lazy_agent_not_loaded(self):
         """Test getting a lazy agent that hasn't been loaded."""

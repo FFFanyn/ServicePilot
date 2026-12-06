@@ -1,7 +1,9 @@
 import json
 import os
 from collections.abc import AsyncGenerator, Generator
+from ipaddress import ip_address
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -14,6 +16,18 @@ from schema import (
     StreamInput,
     UserInput,
 )
+
+
+def use_environment_proxy(url: str) -> bool:
+    """Loopback services must not be routed through environment HTTP proxies."""
+    hostname = urlsplit(url).hostname or ""
+    if hostname.lower().rstrip(".") == "localhost":
+        return False
+    try:
+        address = ip_address(hostname)
+    except ValueError:
+        return True
+    return not (address.is_loopback or address.is_unspecified)
 
 
 class AgentClientError(Exception):
@@ -41,6 +55,7 @@ class AgentClient:
                 Default: True
         """
         self.base_url = base_url
+        self._trust_env = use_environment_proxy(base_url)
         self.auth_secret = os.getenv("AUTH_SECRET")
         self.timeout = timeout
         self.info: ServiceMetadata | None = None
@@ -63,6 +78,7 @@ class AgentClient:
                 f"{self.base_url}/info",
                 headers=self._headers,
                 timeout=self.timeout,
+                trust_env=self._trust_env,
             )
             response.raise_for_status()
         except httpx.HTTPError as e:
@@ -115,7 +131,7 @@ class AgentClient:
             request.agent_config = agent_config
         if user_id:
             request.user_id = user_id
-        async with httpx.AsyncClient() as client:
+        async with httpx.AsyncClient(trust_env=self._trust_env) as client:
             try:
                 response = await client.post(
                     f"{self.base_url}/{self.agent}/invoke",
@@ -167,6 +183,7 @@ class AgentClient:
                 json=request.model_dump(),
                 headers=self._headers,
                 timeout=self.timeout,
+                trust_env=self._trust_env,
             )
             response.raise_for_status()
         except httpx.HTTPError as e:
@@ -245,6 +262,7 @@ class AgentClient:
                 json=request.model_dump(),
                 headers=self._headers,
                 timeout=self.timeout,
+                trust_env=self._trust_env,
             ) as response:
                 response.raise_for_status()
                 for line in response.iter_lines():
@@ -295,7 +313,7 @@ class AgentClient:
             request.agent_config = agent_config
         if user_id:
             request.user_id = user_id
-        async with httpx.AsyncClient() as client:
+        async with httpx.AsyncClient(trust_env=self._trust_env) as client:
             try:
                 async with client.stream(
                     "POST",
@@ -327,7 +345,7 @@ class AgentClient:
         See: https://api.smith.langchain.com/redoc#tag/feedback/operation/create_feedback_api_v1_feedback_post
         """
         request = Feedback(run_id=run_id, key=key, score=score, kwargs=kwargs)
-        async with httpx.AsyncClient() as client:
+        async with httpx.AsyncClient(trust_env=self._trust_env) as client:
             try:
                 response = await client.post(
                     f"{self.base_url}/feedback",
@@ -354,6 +372,7 @@ class AgentClient:
                 json=request.model_dump(),
                 headers=self._headers,
                 timeout=self.timeout,
+                trust_env=self._trust_env,
             )
             response.raise_for_status()
         except httpx.HTTPError as e:
