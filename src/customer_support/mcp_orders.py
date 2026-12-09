@@ -1,4 +1,4 @@
-"""加载本机隔离的只读物流 MCP 工具。"""
+"""加载本机只读订单 MCP 服务的工具。"""
 
 import asyncio
 import os
@@ -9,17 +9,21 @@ from pathlib import Path
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
 ROOT = Path(__file__).resolve().parents[2]
+EXPECTED_TOOLS = {"get_order_status", "get_logistics_status", "check_refund_eligibility"}
 
 
-def logistics_enabled() -> bool:
-    return os.getenv("MCP_LOGISTICS_ENABLED", "false").strip().lower() == "true"
+def orders_enabled() -> bool:
+    value = os.getenv("MCP_ORDERS_ENABLED")
+    if value is None:
+        value = os.getenv("MCP_LOGISTICS_ENABLED", "false")
+    return value.strip().lower() == "true"
 
 
-async def load_logistics_tools():
-    client = MultiServerMCPClient({"logistics": {
+async def load_order_tools():
+    client = MultiServerMCPClient({"orders": {
         "transport": "stdio",
         "command": sys.executable,
-        "args": [str(ROOT / "src/mcp_services/logistics_server.py")],
+        "args": [str(ROOT / "src/mcp_services/order_server.py")],
         "cwd": str(ROOT),
         "env": {key: value for key, value in os.environ.items() if key in {
             "BUSINESS_DATABASE_TYPE", "CUSTOMER_SUPPORT_DB_PATH", "MYSQL_HOST", "MYSQL_PORT",
@@ -29,6 +33,7 @@ async def load_logistics_tools():
     }})
     async with asyncio.timeout(15):
         tools = await client.get_tools()
-    if len(tools) != 1 or tools[0].name != "get_logistics_status":
-        raise RuntimeError("物流 MCP 服务未提供预期工具")
+    names = [tool.name for tool in tools]
+    if len(names) != len(EXPECTED_TOOLS) or set(names) != EXPECTED_TOOLS:
+        raise RuntimeError("订单 MCP 服务未提供预期的三个工具")
     return tools

@@ -26,7 +26,8 @@ async def test_missing_key_fails_instead_of_loading_fallback(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_load_uses_deepseek_model():
+async def test_load_uses_deepseek_model(monkeypatch):
+    monkeypatch.setenv("MCP_ORDERS_ENABLED", "false")
     with patch("agents.customer_support_agent.build_customer_support_graph") as build:
         agent = CustomerSupportAgent()
         await agent.load()
@@ -38,20 +39,21 @@ async def test_load_uses_deepseek_model():
 
 @pytest.mark.asyncio
 async def test_enabled_logistics_is_loaded_into_customer_agent(monkeypatch):
-    monkeypatch.setenv("MCP_LOGISTICS_ENABLED", "true")
-    with (patch("agents.customer_support_agent.load_logistics_tools", new_callable=AsyncMock) as load,
+    monkeypatch.setenv("MCP_ORDERS_ENABLED", "true")
+    with (patch("agents.customer_support_agent.load_order_tools", new_callable=AsyncMock) as load,
           patch("agents.customer_support_agent.build_customer_support_graph") as build):
-        load.return_value = [SimpleNamespace(name="get_logistics_status")]
+        load.return_value = [SimpleNamespace(name=name) for name in ("get_order_status", "get_logistics_status", "check_refund_eligibility")]
         agent = CustomerSupportAgent()
         await agent.load()
-        assert build.call_args.kwargs["extra_tools"] == load.return_value
+        selected = build.call_args.kwargs["tools"]
+        assert [tool.name for tool in selected] == ["search_policy", "create_support_ticket", *[tool.name for tool in load.return_value]]
         assert agent.get_graph() is build.return_value
 
 
 @pytest.mark.asyncio
 async def test_enabled_logistics_discovery_failure_prevents_silent_fallback(monkeypatch):
-    monkeypatch.setenv("MCP_LOGISTICS_ENABLED", "true")
-    with patch("agents.customer_support_agent.load_logistics_tools", side_effect=TimeoutError("discovery")):
+    monkeypatch.setenv("MCP_ORDERS_ENABLED", "true")
+    with patch("agents.customer_support_agent.load_order_tools", side_effect=TimeoutError("discovery")):
         agent = CustomerSupportAgent()
         with pytest.raises(TimeoutError):
             await agent.load()

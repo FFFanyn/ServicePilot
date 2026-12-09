@@ -27,6 +27,7 @@ from customer_support.tool_result import classify_tool_result
         ({"evidence_status": "unknown", "ok": True}, "unknown"),
         ({"evidence_status": []}, "unknown"),
         ({"ok": False, "error_code": "LOGISTICS_UNAVAILABLE"}, "unavailable"),
+        ({"ok": False, "error_code": "ORDER_SERVICE_UNAVAILABLE"}, "unavailable"),
         ([{"type": "text", "text": '{"ok": false}'}], "business_error"),
         ([{"type": "text", "text": '{"ok": true}'}], "success"),
         ([{"type": "text", "text": '{"ok": true}'}, {"type": "text", "text": '{"ok": false}'}], "unknown"),

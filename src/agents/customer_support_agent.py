@@ -29,7 +29,7 @@ from agents.order_input_guard import order_input_guard
 from agents.tool_call_limit import PerRunToolCallLimit
 from core import settings
 from customer_support.question_router import QuestionRouter, RouteDecision
-from customer_support.mcp_logistics import logistics_enabled, load_logistics_tools
+from customer_support.mcp_orders import EXPECTED_TOOLS, orders_enabled, load_order_tools
 from customer_support.trace_service import record_route
 from customer_support.tools import CUSTOMER_SUPPORT_TOOLS
 
@@ -143,11 +143,15 @@ async def deterministic_tool_routing(
     )
 
 
-def build_customer_support_graph(model: BaseChatModel, extra_tools=None) -> CompiledStateGraph:
+def build_customer_support_graph(model: BaseChatModel, extra_tools=None, *, tools=None) -> CompiledStateGraph:
     """Build the tool-calling graph; injecting the model keeps it testable."""
+    selected_tools = list(CUSTOMER_SUPPORT_TOOLS if tools is None else tools) + list(extra_tools or [])
+    names = [tool.name for tool in selected_tools]
+    if len(names) != len(set(names)):
+        raise ValueError("客服工具名称重复")
     return create_agent(
         model=model,
-        tools=[*CUSTOMER_SUPPORT_TOOLS, *(extra_tools or [])],
+        tools=selected_tools,
         system_prompt=SYSTEM_PROMPT,
         middleware=[
             deterministic_tool_routing,
@@ -176,13 +180,11 @@ class CustomerSupportAgent(LazyLoadingAgent):
     """Run the customer-support graph exclusively through DeepSeek."""
 
     async def load(self) -> None:
-        if logistics_enabled():
+        if orders_enabled():
             model = _build_deepseek_model()
-            tools = await load_logistics_tools()
-            existing_names = {tool.name for tool in CUSTOMER_SUPPORT_TOOLS}
-            if any(tool.name in existing_names for tool in tools):
-                raise ValueError("物流 MCP 工具名称与现有工具冲突")
-            self._graph = build_customer_support_graph(model, extra_tools=tools)
+            mcp_tools = await load_order_tools()
+            local_tools = [tool for tool in CUSTOMER_SUPPORT_TOOLS if tool.name not in EXPECTED_TOOLS]
+            self._graph = build_customer_support_graph(model, tools=[*local_tools, *mcp_tools])
         else:
             self._graph = create_deepseek_graph()
         self._loaded = True

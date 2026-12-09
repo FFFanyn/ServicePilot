@@ -44,7 +44,7 @@ def classify_tool_result(content: Any) -> ToolOutcome:
             "insufficient": "insufficient_evidence",
             "unavailable": "unavailable",
         }.get(evidence_status, "unknown") if isinstance(evidence_status, str) else "unknown"
-    if content.get("error_code") == "LOGISTICS_UNAVAILABLE":
+    if content.get("error_code") == "LOGISTICS_UNAVAILABLE" or content.get("error_code") == "ORDER_SERVICE_UNAVAILABLE":
         return "unavailable"
     if content.get("ok") is False:
         return "business_error"
