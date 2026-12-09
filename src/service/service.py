@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, status
 from fastapi.responses import StreamingResponse
 from fastapi.routing import APIRoute
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from langchain.agents.middleware.tool_call_limit import ToolCallLimitExceededError
 from langchain_core._api import LangChainBetaWarning
 from langchain_core.messages import AIMessage, AnyMessage
 from langchain_core.runnables import RunnableConfig
@@ -44,6 +45,7 @@ from customer_support.trace_service import start_run, finish_run
 from customer_support.conversation_lock import (
     ConversationBusy, ConversationLockUnavailable, conversation_lock,
 )
+from agents.tool_call_limit import is_limit_message, limit_error
 
 warnings.filterwarnings("ignore", category=LangChainBetaWarning)
 logger = logging.getLogger(__name__)
@@ -197,6 +199,8 @@ async def _invoke_with_lock(user_input: UserInput, agent_id: str, thread_id: str
         if output is None:
             for response_type, response in reversed(response_events):
                 if response_type == "values":
+                    if is_limit_message(response["messages"][-1]):
+                        raise limit_error()
                     output = langchain_to_chat_message(response["messages"][-1])
                     break
         if output is None:
@@ -205,6 +209,14 @@ async def _invoke_with_lock(user_input: UserInput, agent_id: str, thread_id: str
 
         output.run_id = str(run_id)
         return output
+    except ToolCallLimitExceededError as error:
+        trace_status = "failed"
+        trace_error = type(error).__name__
+        logger.warning("Agent 工具调用达到本次运行上限：run_id=%s", run_id)
+        raise HTTPException(
+            status_code=429,
+            detail="本次请求的工具调用次数已达上限，请缩小问题范围后重试。",
+        ) from error
     except Exception as e:
         trace_status = "failed"
         trace_error = type(e).__name__

@@ -82,7 +82,7 @@ async def test_ticket_tool_is_interrupted_until_approved(isolated_business_db):
     config = {"configurable": {"thread_id": "ticket-thread"}}
 
     interrupted = await graph.ainvoke(
-        {"messages": [HumanMessage(content="帮我创建物流工单")]},
+        {"messages": [HumanMessage(content="帮我为订单 ORD1001 创建物流工单，手机号后四位 8821")]},
         config=config,
     )
     interrupt_value = interrupted["__interrupt__"][0].value
@@ -121,7 +121,7 @@ async def test_approved_ticket_receives_action_from_graph_config(monkeypatch):
     graph = build_customer_support_graph(model)
     graph.checkpointer = MemorySaver()
     config = {"configurable": {"thread_id": "thread", "user_id": "user"}}
-    await graph.ainvoke({"messages": [HumanMessage(content="创建工单")]}, config=config)
+    await graph.ainvoke({"messages": [HumanMessage(content="为订单 ORD1001 创建工单，手机号后四位 8821")]}, config=config)
     config["configurable"]["confirmed_action_id"] = "action-1"
     config["configurable"]["approval_token"] = "test-token"
     await graph.ainvoke(Command(resume={"decisions": [{"type": "approve"}]}), config=config)

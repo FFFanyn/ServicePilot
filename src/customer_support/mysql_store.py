@@ -1,5 +1,3 @@
-"""MySQL implementation of the customer-support business data store."""
-
 from __future__ import annotations
 
 import os
@@ -54,6 +52,8 @@ def _connect() -> pymysql.Connection:
         cursorclass=DictCursor,
         autocommit=False,
         connect_timeout=10,
+        read_timeout=10,
+        write_timeout=10
     )
 
 

@@ -64,6 +64,7 @@ dependencies = [
     "fastembed>=0.8.0",
     "langchain-deepseek>=1.1.1",
     "redis>=5,<8",
+    "mcp>=1.28,<2",
 ]
 
 [dependency-groups]

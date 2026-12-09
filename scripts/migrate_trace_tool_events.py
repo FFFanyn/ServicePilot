@@ -17,6 +17,7 @@ def main() -> None:
         "status": "VARCHAR(20) NULL",
         "duration_ms": "DECIMAL(12, 2) NULL",
         "error_type": "VARCHAR(100) NULL",
+        "outcome": "VARCHAR(32) NULL",
     }
     with _connect() as connection, connection.cursor() as cursor:
         cursor.execute("SHOW COLUMNS FROM agent_run_events")

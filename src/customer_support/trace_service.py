@@ -44,6 +44,7 @@ async def record_route(decision: RouteDecision) -> None:
 
 async def record_tool_call(
     *, tool_name: str, status: str, duration_ms: float, error_type: str | None = None,
+    outcome: str | None = None,
 ) -> None:
     """尽力记录当前运行的工具事件，不中断业务调用。"""
     run_id = _current_run.get()
@@ -52,7 +53,7 @@ async def record_tool_call(
     try:
         await run_in_threadpool(
             trace_store.create_tool_event, run_id=run_id, tool_name=tool_name,
-            status=status, duration_ms=duration_ms, error_type=error_type,
+            status=status, duration_ms=duration_ms, error_type=error_type, outcome=outcome,
         )
     except Exception as error:
         logger.warning("Agent 工具追踪写入失败：run_id=%s error_type=%s", run_id, type(error).__name__)

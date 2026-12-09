@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import sys
 from pathlib import Path
 
@@ -24,8 +25,11 @@ from langgraph.graph.state import CompiledStateGraph
 
 from agents.lazy_agent import LazyLoadingAgent
 from agents.tool_trace_middleware import tool_trace_middleware
+from agents.order_input_guard import order_input_guard
+from agents.tool_call_limit import PerRunToolCallLimit
 from core import settings
-from customer_support.question_router import QuestionRouter
+from customer_support.question_router import QuestionRouter, RouteDecision
+from customer_support.mcp_logistics import logistics_enabled, load_logistics_tools
 from customer_support.trace_service import record_route
 from customer_support.tools import CUSTOMER_SUPPORT_TOOLS
 
@@ -65,6 +69,7 @@ SYSTEM_PROMPT = """
    想查什么，不得让用户选择菜单，也不得在调用工具前复述需求。
 5. “物流是否延迟”属于订单查询，调用 get_order_status，并使用工具返回的
    is_delivery_late 和 delivery_delay_days 回答。
+   如已提供 get_logistics_status 工具，物流状态和延迟查询优先使用它，并提供订单号和手机号后四位。
 6. 工具返回是唯一可信的业务事实，禁止编造订单、退款资格或工单编号。
 7. 用户要求人工处理或创建工单时，调用 create_support_ticket；系统会在执行写操作前
    自动暂停并要求用户确认。
@@ -72,8 +77,8 @@ SYSTEM_PROMPT = """
 9. Olist工具可能返回英文商品类别；回答时翻译为中文，并在括号中保留英文原文。
 
 示例：
-用户：“查询订单 OL099422，手机号后四位 3623，并告诉我物流是否延迟。”
-动作：直接调用 get_order_status(order_id="OL099422", phone_last4="3623")。
+用户：“查询订单 <订单号>，手机号后四位 <后四位>，并告诉我物流是否延迟。”
+动作：只使用用户实际提供的订单号和手机号后四位查询，不得从示例推测参数。
 用户：“七天无理由退款需要满足什么条件？请标注政策来源。”
 动作：直接调用 search_policy(query="七天无理由退款需要满足什么条件")。
 """.strip()
@@ -108,6 +113,13 @@ async def deterministic_tool_routing(
     if not isinstance(content, str):
         return await handler(request)
     decision = question_router.route(content)
+    if (decision.tool_name == "get_order_status"
+        and re.search(r"物流|延迟|到哪", content)
+        and any(tool.name == "get_logistics_status" for tool in request.tools)):
+        decision = RouteDecision(
+            intent="order_query", tool_name="get_logistics_status",
+            reason="包含完整订单验证信息，且明确查询物流状态或延迟",
+        )
     await record_route(decision)
     tool_name = decision.tool_name
     logger.debug(
@@ -131,15 +143,17 @@ async def deterministic_tool_routing(
     )
 
 
-def build_customer_support_graph(model: BaseChatModel) -> CompiledStateGraph:
+def build_customer_support_graph(model: BaseChatModel, extra_tools=None) -> CompiledStateGraph:
     """Build the tool-calling graph; injecting the model keeps it testable."""
     return create_agent(
         model=model,
-        tools=CUSTOMER_SUPPORT_TOOLS,
+        tools=[*CUSTOMER_SUPPORT_TOOLS, *(extra_tools or [])],
         system_prompt=SYSTEM_PROMPT,
         middleware=[
             deterministic_tool_routing,
+            PerRunToolCallLimit(run_limit=5, exit_behavior="error"),
             tool_trace_middleware,
+            order_input_guard,
             HumanInTheLoopMiddleware(
                 interrupt_on={
                     "create_support_ticket": {
@@ -162,7 +176,15 @@ class CustomerSupportAgent(LazyLoadingAgent):
     """Run the customer-support graph exclusively through DeepSeek."""
 
     async def load(self) -> None:
-        self._graph = create_deepseek_graph()
+        if logistics_enabled():
+            model = _build_deepseek_model()
+            tools = await load_logistics_tools()
+            existing_names = {tool.name for tool in CUSTOMER_SUPPORT_TOOLS}
+            if any(tool.name in existing_names for tool in tools):
+                raise ValueError("物流 MCP 工具名称与现有工具冲突")
+            self._graph = build_customer_support_graph(model, extra_tools=tools)
+        else:
+            self._graph = create_deepseek_graph()
         self._loaded = True
         logger.info("Customer support mode: DeepSeek (deepseek-flash)")
 

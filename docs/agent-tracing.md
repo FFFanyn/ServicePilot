@@ -4,7 +4,7 @@
 
 `agent_runs` 保存运行编号、会话编号、Agent、状态和起止时间。状态为 `running`、`completed`、`interrupted`、`failed` 或 `cancelled`；异常只保存类型。进程突然退出时无法保证更新状态，可能留下 `running` 记录。
 
-`agent_run_events` 保存 `route_decision` 和 `tool_call`：前者包含规则判断的意图、候选工具和固定原因，候选工具不代表实际调用；后者记录工具名称、执行状态、耗时和异常类型。`completed` 仅代表工具正常返回，不代表业务操作成功；错误状态的工具消息和抛出的异常记录为 `error`，取消记录为 `cancelled`。人工确认前和拒绝后不会将工单工具记为成功执行。追踪不记录工具输入输出、检索结果、token 或用户消息，也不能据此完整回放会话。追踪写入失败会记录错误类型，业务请求继续执行；因此记录可能缺失。
+`agent_run_events` 保存 `route_decision` 和 `tool_call`：前者包含规则判断的意图、候选工具和固定原因，候选工具不代表实际调用；后者记录工具名称、执行状态、业务结果分类 `outcome`、耗时和异常类型。`completed` 仅代表工具正常返回，不代表业务操作成功；错误状态的工具消息和抛出的异常记录为 `error`，取消记录为 `cancelled`。`outcome` 可为 `success`、`business_error`、`partial`、`insufficient_evidence`、`unavailable` 或 `unknown`；异常和取消没有业务结果时为 NULL，旧记录也不会补填。人工确认前和拒绝后不会将工单工具记为成功执行。追踪不记录工具输入输出、检索结果、token 或用户消息，也不能据此完整回放会话。追踪写入失败会记录错误类型，业务请求继续执行；因此记录可能缺失。
 
 MySQL 业务模式默认启用追踪。可设置 `AGENT_TRACE_ENABLED=false` 关闭；其他业务模式默认关闭，显式设为 `true` 时仍须配置可用的 MySQL。初始化表：
 
@@ -24,7 +24,7 @@ python scripts/migrate_trace_tool_events.py
 SELECT run_id, thread_id, agent_id, status, started_at, finished_at, error_type
 FROM agent_runs ORDER BY started_at DESC LIMIT 20;
 
-SELECT event_id, run_id, event_type, intent, tool_name, status, duration_ms, error_type, reason, created_at
+SELECT event_id, run_id, event_type, intent, tool_name, status, outcome, duration_ms, error_type, reason, created_at
 FROM agent_run_events ORDER BY event_id DESC LIMIT 20;
 ```
 

@@ -179,7 +179,7 @@ async def test_real_graph_interrupt_releases_lock_before_confirmation(monkeypatc
     execute = Mock(return_value={"ok": True, "ticket_id": "test-ticket"})
     monkeypatch.setattr(mysql_store, "execute_confirmed_ticket", execute)
     thread = "test-" + uuid4().hex
-    first = await service.invoke(UserInput(message="创建工单", thread_id=thread, user_id="test-user"))
+    first = await service.invoke(UserInput(message="为订单 ORD1001 创建工单，手机号后四位 8821", thread_id=thread, user_id="test-user"))
     assert "确认" in first.content
     save.assert_awaited_once()
     second = await service.invoke(UserInput(message="确认", thread_id=thread, user_id="test-user"))

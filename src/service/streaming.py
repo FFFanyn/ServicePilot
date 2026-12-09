@@ -7,6 +7,7 @@ from typing import Any
 from uuid import uuid4
 
 from fastapi import HTTPException
+from langchain.agents.middleware.tool_call_limit import ToolCallLimitExceededError
 from langchain_core.messages import AIMessage, AIMessageChunk, ToolMessage
 from langgraph.types import Interrupt
 
@@ -15,6 +16,7 @@ from customer_support.trace_service import start_run, finish_run
 from customer_support.conversation_lock import (
     ConversationBusy, ConversationLockUnavailable, conversation_lock,
 )
+from agents.tool_call_limit import is_limit_message, limit_error
 from schema import ChatMessage, StreamInput
 from service.agent_input import _handle_input
 from service.confirmation import (
@@ -152,6 +154,8 @@ async def _message_generator_with_lock(
                 processed_messages.append(_create_ai_message(current_message))
 
             for message in processed_messages:
+                if is_limit_message(message):
+                    raise limit_error()
                 try:
                     chat_message = langchain_to_chat_message(message)
                     chat_message.run_id = str(run_id)
@@ -180,6 +184,11 @@ async def _message_generator_with_lock(
                     # that the model is asking for a tool to be invoked.
                     # So we only print non-empty content.
                     yield f"data: {json.dumps({'type': 'token', 'content': convert_message_content_to_string(content)})}\n\n"
+    except ToolCallLimitExceededError as error:
+        trace_status = "failed"
+        trace_error = type(error).__name__
+        logger.warning("Agent 工具调用达到本次运行上限：run_id=%s", run_id)
+        yield f"data: {json.dumps({'type': 'error', 'content': '本次请求的工具调用次数已达上限，请缩小问题范围后重试。'}, ensure_ascii=False)}\n\n"
     except Exception as e:
         trace_status = "failed"
         trace_error = type(e).__name__

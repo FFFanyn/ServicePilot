@@ -1,6 +1,7 @@
 """Ensure the service cannot silently switch to a canned response."""
 
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, patch
 
 import pytest
 
@@ -33,6 +34,28 @@ async def test_load_uses_deepseek_model():
         assert model.model_name == "deepseek-flash"
         assert model.extra_body == {"thinking": {"type": "disabled"}}
         assert agent.get_graph() is build.return_value
+
+
+@pytest.mark.asyncio
+async def test_enabled_logistics_is_loaded_into_customer_agent(monkeypatch):
+    monkeypatch.setenv("MCP_LOGISTICS_ENABLED", "true")
+    with (patch("agents.customer_support_agent.load_logistics_tools", new_callable=AsyncMock) as load,
+          patch("agents.customer_support_agent.build_customer_support_graph") as build):
+        load.return_value = [SimpleNamespace(name="get_logistics_status")]
+        agent = CustomerSupportAgent()
+        await agent.load()
+        assert build.call_args.kwargs["extra_tools"] == load.return_value
+        assert agent.get_graph() is build.return_value
+
+
+@pytest.mark.asyncio
+async def test_enabled_logistics_discovery_failure_prevents_silent_fallback(monkeypatch):
+    monkeypatch.setenv("MCP_LOGISTICS_ENABLED", "true")
+    with patch("agents.customer_support_agent.load_logistics_tools", side_effect=TimeoutError("discovery")):
+        agent = CustomerSupportAgent()
+        with pytest.raises(TimeoutError):
+            await agent.load()
+        assert not agent._loaded
 
 
 def test_connection_check_uses_same_model_configuration():

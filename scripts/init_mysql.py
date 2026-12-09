@@ -40,6 +40,7 @@ def schema_statements() -> list[str]:
             duration_ms DECIMAL(12, 2) NULL,
             error_type VARCHAR(100) NULL,
             created_at DATETIME(6) NOT NULL,
+            outcome VARCHAR(32) NULL,
             INDEX idx_agent_run_events_run (run_id, event_id),
             CONSTRAINT fk_agent_run_events_run FOREIGN KEY (run_id) REFERENCES agent_runs(run_id)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4

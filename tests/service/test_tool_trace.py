@@ -20,6 +20,42 @@ class FakeToolModel(FakeMessagesListChatModel):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("content", "message_status", "expected_status", "expected_outcome"),
+    [
+        ('{"ok": false, "error_code": "ORDER_NOT_FOUND_OR_VERIFICATION_FAILED"}', "success", "completed", "business_error"),
+        ('{"ok": true}', "success", "completed", "success"),
+        ('{"evidence_status": "unavailable"}', "success", "completed", "unavailable"),
+        ('{"evidence_status": "sufficient"}', "success", "completed", "success"),
+        ('{"evidence_status": "partial"}', "success", "completed", "partial"),
+        ('{"evidence_status": "insufficient"}', "success", "completed", "insufficient_evidence"),
+        ("普通文本", "success", "completed", "unknown"),
+        ('{"ok": true}', "error", "error", "unknown"),
+    ],
+)
+async def test_tool_outcome_logged_without_exposing_content(
+    monkeypatch, caplog, content, message_status, expected_status, expected_outcome
+):
+    recorded = AsyncMock()
+    monkeypatch.setattr("agents.tool_trace_middleware.record_tool_call", recorded)
+    request = SimpleNamespace(tool_call={"name": "get_order_status", "id": "call-1", "args": {}})
+    result = ToolMessage(content=content, tool_call_id="call-1", status=message_status)
+
+    async def handler(_request):
+        return result
+
+    with caplog.at_level("INFO", logger="agents.tool_trace_middleware"):
+        actual = await tool_trace_middleware.awrap_tool_call(request, handler)
+
+    assert actual is result
+    assert f"status={expected_status}" in caplog.text
+    assert f"outcome={expected_outcome}" in caplog.text
+    assert content not in caplog.text
+    assert recorded.await_args.kwargs["status"] == expected_status
+    assert recorded.await_args.kwargs["outcome"] == expected_outcome
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("outcome", ["completed", "tool_error", "exception", "cancelled"])
 async def test_tool_middleware_preserves_result_and_records_status(monkeypatch, outcome):
     recorded = AsyncMock()
@@ -49,6 +85,8 @@ async def test_tool_middleware_preserves_result_and_records_status(monkeypatch, 
     assert data["duration_ms"] >= 0
     assert "secret" not in str(data)
     assert data.get("error_type") == ("ValueError" if outcome == "exception" else None)
+    if outcome == "exception":
+        assert data["outcome"] == "internal_error"
 
 
 @pytest.mark.asyncio
@@ -73,7 +111,7 @@ async def test_hitl_does_not_record_execution_before_approval(monkeypatch, decis
     config = {"configurable": {"thread_id": "t"}}
 
     token = await trace_service.start_run(run_id="first-run", thread_id="t", agent_id="customer-support")
-    interrupted = await graph.ainvoke({"messages": [HumanMessage(content="创建工单")]}, config=config)
+    interrupted = await graph.ainvoke({"messages": [HumanMessage(content="为订单 ORD1001 创建工单，手机号后四位 8821")]}, config=config)
     await trace_service.finish_run(token, run_id="first-run", status="interrupted")
     assert interrupted.get("__interrupt__")
     assert writes == []
@@ -107,3 +145,18 @@ async def test_event_write_failure_does_not_block_tool(monkeypatch):
     )
     await trace_service.finish_run(token, run_id="run", status="completed")
     assert actual is result
+
+
+@pytest.mark.asyncio
+async def test_tool_timeout_records_classification_without_exception_message(monkeypatch):
+    recorded = AsyncMock()
+    monkeypatch.setattr("agents.tool_trace_middleware.record_tool_call", recorded)
+    async def handler(request):
+        raise TimeoutError("sensitive detail")
+    with pytest.raises(TimeoutError):
+        await tool_trace_middleware.awrap_tool_call(
+            SimpleNamespace(tool_call={"name": "get_logistics_status"}), handler
+        )
+    assert recorded.await_args.kwargs["outcome"] == "timeout"
+    assert recorded.await_args.kwargs["error_type"] == "TimeoutError"
+    assert "sensitive detail" not in str(recorded.await_args.kwargs)

@@ -54,7 +54,7 @@ def create_route_event(*, run_id: str, intent: str, tool_name: str | None, reaso
 
 def create_tool_event(
     *, run_id: str, tool_name: str, status: str, duration_ms: float,
-    error_type: str | None = None,
+    error_type: str | None = None, outcome: str | None = None,
 ) -> None:
     """只记录工具执行状态与耗时，不保存工具参数或结果。"""
     if status not in {"completed", "error", "cancelled"}:
@@ -66,9 +66,9 @@ def create_tool_event(
             with connection.cursor() as cursor:
                 cursor.execute(
                     "INSERT INTO agent_run_events "
-                    "(run_id, event_type, tool_name, status, duration_ms, error_type, created_at) "
-                    "VALUES (%s, 'tool_call', %s, %s, %s, %s, UTC_TIMESTAMP(6))",
-                    (run_id, tool_name, status, duration_ms, error_type),
+                    "(run_id, event_type, tool_name, status, duration_ms, error_type, outcome, created_at) "
+                    "VALUES (%s, 'tool_call', %s, %s, %s, %s, %s, UTC_TIMESTAMP(6))",
+                    (run_id, tool_name, status, duration_ms, error_type, outcome),
                 )
             connection.commit()
         except Exception:
