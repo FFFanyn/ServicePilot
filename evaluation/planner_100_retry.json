@@ -1,0 +1,315 @@
+{
+  "model": "deepseek-flash",
+  "concurrency": 4,
+  "sha256": {
+    "evaluation/multi_100.json": "65b5e9319e62c2c3f8210da5c587c5b682c308bfcc2156e5e7462b508521265c",
+    "evaluation/baselines/multi_v2.py": "ac9ad3120d78bbb5c49e06dd38ad4ab6de72506a4110d12b1411f3c1804a7083",
+    "src/customer_support/intent_planner.py": "59815e1c2482fc06874fb88d7fbebbf44dfa9370179020c5996e11689731ee01",
+    "src/agents/multi_intent.py": "cf13565b82559591510ee76df1eb874f190cd52f6010eed1bc1d8664c427312d",
+    "src/customer_support/fast_answers.py": "9a2796916b1ad4b404a5fc1ee416e813ffce15ae57a8124bec51a85d619d1153"
+  },
+  "cases": {
+    "58": {
+      "new": [
+        {
+          "usage": [],
+          "seconds": 0.087,
+          "tools": [
+            {
+              "tool": "get_order_status",
+              "status": "success",
+              "args": {
+                "order_id": "ORD1001",
+                "phone_last4": "8821"
+              },
+              "sources": [],
+              "ok": true
+            },
+            {
+              "tool": "get_order_status",
+              "status": "success",
+              "args": {
+                "order_id": "ORD1002",
+                "phone_last4": "8821"
+              },
+              "sources": [],
+              "ok": true
+            },
+            {
+              "tool": "get_order_status",
+              "status": "success",
+              "args": {
+                "order_id": "ORD1003",
+                "phone_last4": "8821"
+              },
+              "sources": [],
+              "ok": true
+            }
+          ],
+          "approval": [],
+          "answer": "1. 订单状态（ORD1001）\n\n无线耳机当前状态为「运输中」。\n\n2. 订单状态（ORD1002）\n\n机械键盘当前状态为「已签收」。签收距今 3 天。商品状态为未拆封。\n\n3. 订单状态（ORD1003）\n\n定制鼠标垫当前状态为「已签收」。签收距今 12 天。商品状态为已拆封。",
+          "pending": false
+        }
+      ],
+      "base": [
+        {
+          "usage": [
+            {
+              "stage": "Plan",
+              "seconds": 1.6071,
+              "input": 720,
+              "output": 193
+            }
+          ],
+          "seconds": 1.6397,
+          "tools": [
+            {
+              "tool": "get_order_status",
+              "status": "success",
+              "args": {
+                "order_id": "ORD1001",
+                "phone_last4": "8821"
+              },
+              "sources": [],
+              "ok": true
+            },
+            {
+              "tool": "get_order_status",
+              "status": "success",
+              "args": {
+                "order_id": "ORD1002",
+                "phone_last4": "8821"
+              },
+              "sources": [],
+              "ok": true
+            },
+            {
+              "tool": "get_order_status",
+              "status": "success",
+              "args": {
+                "order_id": "ORD1003",
+                "phone_last4": "8821"
+              },
+              "sources": [],
+              "ok": true
+            }
+          ],
+          "approval": [],
+          "answer": "1. 订单状态（ORD1001）\n\n无线耳机当前状态为「运输中」。\n\n2. 订单状态（ORD1002）\n\n机械键盘当前状态为「已签收」。签收距今 3 天。商品状态为未拆封。\n\n3. 订单状态（ORD1003）\n\n定制鼠标垫当前状态为「已签收」。签收距今 12 天。商品状态为已拆封。",
+          "pending": false
+        }
+      ]
+    },
+    "93": {
+      "base": [
+        {
+          "usage": [
+            {
+              "stage": "Plan",
+              "seconds": 1.4649,
+              "input": 701,
+              "output": 92
+            },
+            {
+              "stage": "evidence",
+              "seconds": 0.7142,
+              "input": 397,
+              "output": 34
+            }
+          ],
+          "seconds": 2.2322,
+          "tools": [
+            {
+              "tool": "search_policy",
+              "status": "success",
+              "args": {
+                "query": "普通咨询工单的处理时效是多久"
+              },
+              "sources": [
+                "投诉与服务时效"
+              ],
+              "title": "投诉与服务时效",
+              "evidence_status": "sufficient"
+            }
+          ],
+          "approval": [],
+          "answer": "1. 订单状态\n\n请补充对应订单号和手机号后四位。\n\n2. 普通咨询工单的处理时效是多久\n\n普通咨询工单目标响应时间为 24 小时，物流、支付和退款异常工单目标响应时间为 12 小时。用户对处理结果有异议时可以在原工单中补充证据并申请升级，不应通过重复创建相同工单提高优先级。涉及威胁、人身安全或大规模资金风险时应立即升级人工处理。\n\n来源：customer_service_policy.md《投诉与服务时效》",
+          "pending": true
+        },
+        {
+          "usage": [],
+          "seconds": 0.0146,
+          "tools": [],
+          "approval": [],
+          "answer": "1. 订单状态（ORD1001）\n\n请补充对应订单号和手机号后四位。",
+          "pending": true
+        },
+        {
+          "usage": [],
+          "seconds": 0.0339,
+          "tools": [
+            {
+              "tool": "get_order_status",
+              "status": "success",
+              "args": {
+                "order_id": "ORD1001",
+                "phone_last4": "8821"
+              },
+              "sources": [],
+              "ok": true
+            }
+          ],
+          "approval": [],
+          "answer": "1. 订单状态（ORD1001）\n\n无线耳机当前状态为「运输中」。",
+          "pending": false
+        }
+      ],
+      "new": [
+        {
+          "usage": [
+            {
+              "stage": "evidence",
+              "seconds": 0.7052,
+              "input": 399,
+              "output": 34
+            }
+          ],
+          "seconds": 0.7405,
+          "tools": [
+            {
+              "tool": "search_policy",
+              "status": "success",
+              "args": {
+                "query": "普通咨询工单的目标响应时间是多久？"
+              },
+              "sources": [
+                "投诉与服务时效"
+              ],
+              "title": "投诉与服务时效",
+              "evidence_status": "sufficient"
+            }
+          ],
+          "approval": [],
+          "answer": "1. 订单状态\n\n请补充对应订单号和手机号后四位。\n\n2. 普通咨询工单的目标响应时间是多久？\n\n普通咨询工单目标响应时间为 24 小时，物流、支付和退款异常工单目标响应时间为 12 小时。用户对处理结果有异议时可以在原工单中补充证据并申请升级，不应通过重复创建相同工单提高优先级。涉及威胁、人身安全或大规模资金风险时应立即升级人工处理。\n\n来源：customer_service_policy.md《投诉与服务时效》",
+          "pending": true
+        },
+        {
+          "usage": [],
+          "seconds": 0.0053,
+          "tools": [],
+          "approval": [],
+          "answer": "1. 订单状态（ORD1001）\n\n请补充对应订单号和手机号后四位。",
+          "pending": true
+        },
+        {
+          "usage": [],
+          "seconds": 0.0151,
+          "tools": [
+            {
+              "tool": "get_order_status",
+              "status": "success",
+              "args": {
+                "order_id": "ORD1001",
+                "phone_last4": "8821"
+              },
+              "sources": [],
+              "ok": true
+            }
+          ],
+          "approval": [],
+          "answer": "1. 订单状态（ORD1001）\n\n无线耳机当前状态为「运输中」。",
+          "pending": false
+        }
+      ]
+    },
+    "33": {
+      "base": [
+        {
+          "usage": [
+            {
+              "stage": "Plan",
+              "seconds": 1.1016,
+              "input": 709,
+              "output": 117
+            },
+            {
+              "stage": "evidence",
+              "seconds": 0.8641,
+              "input": 397,
+              "output": 34
+            }
+          ],
+          "seconds": 2.2297,
+          "tools": [
+            {
+              "tool": "get_order_status",
+              "status": "success",
+              "args": {
+                "order_id": "ORD1001",
+                "phone_last4": "8821"
+              },
+              "sources": [],
+              "ok": true
+            },
+            {
+              "tool": "search_policy",
+              "status": "success",
+              "args": {
+                "query": "普通快递的配送时效是怎样的？"
+              },
+              "sources": [
+                "物流时效与轨迹"
+              ],
+              "title": "物流时效与轨迹",
+              "evidence_status": "sufficient"
+            }
+          ],
+          "approval": [],
+          "answer": "1. 物流进度（ORD1001）\n\n无线耳机当前状态为「运输中」。暂无具体位置记录。\n\n2. 普通快递的配送时效是怎样的？\n\n普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。\n\n来源：customer_service_policy.md《物流时效与轨迹》",
+          "pending": false
+        }
+      ],
+      "new": [
+        {
+          "usage": [
+            {
+              "stage": "evidence",
+              "seconds": 0.8342,
+              "input": 387,
+              "output": 34
+            }
+          ],
+          "seconds": 0.8902,
+          "tools": [
+            {
+              "tool": "get_order_status",
+              "status": "success",
+              "args": {
+                "order_id": "ORD1001",
+                "phone_last4": "8821"
+              },
+              "sources": [],
+              "ok": true
+            },
+            {
+              "tool": "search_policy",
+              "status": "success",
+              "args": {
+                "query": "普通快递预计几天送达？"
+              },
+              "sources": [
+                "物流时效与轨迹"
+              ],
+              "title": "物流时效与轨迹",
+              "evidence_status": "sufficient"
+            }
+          ],
+          "approval": [],
+          "answer": "1. 物流进度（ORD1001）\n\n无线耳机当前状态为「运输中」。暂无具体位置记录。\n\n2. 普通快递预计几天送达？\n\n普通快递预计 3 至 5 个自然日送达，偏远地区可能增加 2 至 3 天。预计送达时间是基于仓库和承运商计算的参考时间，不等于承诺到达时间。订单发货后可以通过订单详情查看承运商、物流单号和最新轨迹。\n\n来源：customer_service_policy.md《物流时效与轨迹》",
+          "pending": false
+        }
+      ]
+    }
+  },
+  "tickets": 0
+}

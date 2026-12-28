@@ -97,6 +97,7 @@ target-version = "py312"
 extend-select = ["I", "U"]
 
 [tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
 pythonpath = ["src"]
 asyncio_default_fixture_loop_scope = "function"
 

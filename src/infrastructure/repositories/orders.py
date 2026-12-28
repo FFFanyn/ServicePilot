@@ -1,0 +1,243 @@
+"""Small SQLite business database for the first runnable demo.
+
+The production iteration will move the same schema behind SQLAlchemy/MySQL.
+Keeping this first version in the Python standard library makes the business
+flow testable before external services are introduced.
+"""
+
+from __future__ import annotations
+
+import os
+import sqlite3
+from contextlib import closing
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+from uuid import uuid4
+
+from domain.refund.rules import evaluate_refund
+
+# 设置数据库文件的路径
+# os.getenv(key, default=None)
+DEFAULT_DB_PATH = Path(os.getenv("CUSTOMER_SUPPORT_DB_PATH", "data/customer_support.db"))
+
+
+def _use_mysql(db_path: str | Path | None = None) -> bool:
+    """Use configured MySQL, while explicit test database paths stay on SQLite."""
+    return db_path is None and os.getenv("BUSINESS_DATABASE_TYPE", "sqlite").lower() == "mysql"
+
+
+# 负责建立 SQLite 数据库连接
+def _connect(db_path: str | Path | None = None) -> sqlite3.Connection:
+    path = Path(db_path or DEFAULT_DB_PATH)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(path)
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
+# SQLite 数据库初始化函数，负责创建客服系统所需的数据库表，并插入固定的演示数据
+def initialize_database(db_path: str | Path | None = None) -> Path:
+    """Create the demo schema and insert deterministic seed data."""
+    path = Path(db_path or DEFAULT_DB_PATH)
+    with closing(_connect(path)) as connection:
+        connection.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS customers (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                phone_last4 TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS orders (
+                id TEXT PRIMARY KEY,
+                customer_id TEXT NOT NULL REFERENCES customers(id),
+                status TEXT NOT NULL,
+                product_name TEXT NOT NULL,
+                delivered_days_ago INTEGER,
+                item_condition TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS support_tickets (
+                id TEXT PRIMARY KEY,
+                order_id TEXT NOT NULL REFERENCES orders(id),
+                category TEXT NOT NULL,
+                summary TEXT NOT NULL,
+                status TEXT NOT NULL,
+                idempotency_key TEXT NOT NULL UNIQUE,
+                created_at TEXT NOT NULL
+            );
+            """
+        )
+        connection.execute(
+            """
+            INSERT OR IGNORE INTO customers(id, name, phone_last4)
+            VALUES ('C001', '演示用户', '8821')
+            """
+        )
+        connection.executemany(
+            """
+            INSERT OR IGNORE INTO orders(
+                id, customer_id, status, product_name, delivered_days_ago, item_condition
+            ) VALUES (?, 'C001', ?, ?, ?, ?)
+            """,
+            [
+                ("ORD1001", "运输中", "无线耳机", None, "未签收"),
+                ("ORD1002", "已签收", "机械键盘", 3, "未拆封"),
+                ("ORD1003", "已签收", "定制鼠标垫", 12, "已拆封"),
+            ],
+        )
+        connection.commit()
+    return path
+
+
+# Agent tool：验证用户身份并查询订单信息
+def get_order_status(
+    order_id: str,
+    phone_last4: str,
+    db_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Return an order only after the simple demo identity check succeeds."""
+    if _use_mysql(db_path):
+        from infrastructure.repositories.mysql import get_order_status as get_mysql_order
+
+        return get_mysql_order(order_id, phone_last4)
+
+    from infrastructure.repositories.olist import (
+        get_olist_order_status,
+        is_olist_order_id,
+    )
+
+    if is_olist_order_id(order_id):
+        return get_olist_order_status(order_id, phone_last4)
+
+    initialize_database(db_path)
+    with closing(_connect(db_path)) as connection:
+        row = connection.execute(
+            """
+            SELECT o.*, c.phone_last4
+            FROM orders AS o
+            JOIN customers AS c ON c.id = o.customer_id
+            WHERE o.id = ? AND c.phone_last4 = ?
+            """,
+            (order_id.upper(), phone_last4),
+        ).fetchone()
+    if row is None:
+        return {
+            "ok": False,
+            "error": "未找到订单或验证信息不匹配。",
+            "error_code": "ORDER_NOT_FOUND_OR_VERIFICATION_FAILED",
+        }
+    return {
+        "ok": True,
+        "order_id": row["id"],
+        "status": row["status"],
+        "product_name": row["product_name"],
+        "delivered_days_ago": row["delivered_days_ago"],
+        "item_condition": row["item_condition"],
+    }
+
+
+# agent tool：判断订单是否符合退货退款条件
+def refund_eligibility(
+    order_id: str,
+    phone_last4: str,
+    db_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Evaluate the intentionally simple seven-day demo policy."""
+    if _use_mysql(db_path):
+        from infrastructure.repositories.mysql import refund_eligibility as mysql_refund_eligibility
+
+        return mysql_refund_eligibility(order_id, phone_last4)
+
+    from infrastructure.repositories.olist import (
+        is_olist_order_id,
+        olist_refund_eligibility,
+    )
+
+    if is_olist_order_id(order_id):
+        return olist_refund_eligibility(order_id, phone_last4)
+
+    order = get_order_status(order_id, phone_last4, db_path)
+    return evaluate_refund(order, source="demo")
+
+
+# agent tool：创建客服工单并防止重复创建（重点）
+def create_support_ticket(
+    order_id: str,
+    category: str,
+    summary: str,
+    idempotency_key: str,
+    db_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Create one ticket per idempotency key."""
+    if _use_mysql(db_path):
+        from infrastructure.repositories.mysql import create_support_ticket as create_mysql_ticket
+
+        return create_mysql_ticket(
+            order_id=order_id,
+            category=category,
+            summary=summary,
+            idempotency_key=idempotency_key,
+        )
+
+    from infrastructure.repositories.olist import (
+        create_olist_support_ticket,
+        is_olist_order_id,
+    )
+
+    if is_olist_order_id(order_id):
+        return create_olist_support_ticket(
+            order_id=order_id,
+            category=category,
+            summary=summary,
+            idempotency_key=idempotency_key,
+        )
+
+    initialize_database(db_path)
+    with closing(_connect(db_path)) as connection:
+        # 检查是否已经存在相同工单
+        existing = connection.execute(
+            "SELECT id, status FROM support_tickets WHERE idempotency_key = ?",
+            (idempotency_key,),
+        ).fetchone()
+        # 如果已经存在相同幂等键的工单，直接返回
+        if existing:
+            return {
+                "ok": True,
+                "ticket_id": existing["id"],
+                "status": existing["status"],
+                "duplicate": True,
+            }
+        # 检查关联订单是否存在
+        order = connection.execute(
+            "SELECT id FROM orders WHERE id = ?",
+            (order_id.upper(),),
+        ).fetchone()
+        if order is None:
+            return {"ok": False, "error": "未找到该订单，无法创建工单。"}
+
+        # 生成唯一工单编号
+        ticket_id = f"TKT-{uuid4().hex[:8].upper()}"
+        connection.execute(
+            """
+            INSERT INTO support_tickets(
+                id, order_id, category, summary, status, idempotency_key, created_at
+            ) VALUES (?, ?, ?, ?, '待处理', ?, ?)
+            """,
+            (
+                ticket_id,
+                order_id.upper(),
+                category,
+                summary,
+                idempotency_key,
+                datetime.now(UTC).isoformat(),
+            ),
+        )
+        connection.commit()
+    return {
+        "ok": True,
+        "ticket_id": ticket_id,
+        "status": "待处理",
+        "duplicate": False,
+    }

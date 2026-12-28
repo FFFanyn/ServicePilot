@@ -1,0 +1,988 @@
+{
+  "model": "deepseek-flash",
+  "database": "sqlite",
+  "mcp": false,
+  "cases": {
+    "2": {
+      "name": "两笔订单",
+      "turns": [
+        {
+          "input": "ORD1001 尾号8821，ORD1002 尾号8821，分别查一下物流。",
+          "seconds": 2.124,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "logistics",
+              "question": "查询订单 ORD1001 的物流信息",
+              "order_id": "ORD1001",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "logistics",
+              "question": "查询订单 ORD1002 的物流信息",
+              "order_id": "ORD1002",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            }
+          ],
+          "tools": [
+            {
+              "name": "get_order_status",
+              "status": "success",
+              "ok": true,
+              "order_id": "ORD1001"
+            },
+            {
+              "name": "get_order_status",
+              "status": "success",
+              "ok": true,
+              "order_id": "ORD1002"
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "get_order_status",
+                "args": {
+                  "order_id": "ORD1001",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_8ae420f86c1d42e082df_1",
+                "type": "tool_call"
+              },
+              {
+                "name": "get_order_status",
+                "args": {
+                  "order_id": "ORD1002",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_14182cabf2fb4bdc8ddf_2",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 物流进度（ORD1001）\n\n订单 ORD1001 的商品为无线耳机，当前物流状态为「运输中」，尚未签收，暂无签收时间信息。\n\n2. 物流进度（ORD1002）\n\n订单 ORD1002 的商品为机械键盘，当前物流状态为「已签收」，签收时间为 3 天前，商品状态为「未拆封」。"
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    },
+    "1": {
+      "name": "单据双查",
+      "turns": [
+        {
+          "input": "ORD1001 手机尾号8821，物流到哪了？还能退款吗？",
+          "seconds": 2.188,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "logistics",
+              "question": "订单 ORD1001 的物流到哪了？",
+              "order_id": "ORD1001",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "refund",
+              "question": "订单 ORD1001 还能退款吗？",
+              "order_id": "ORD1001",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            }
+          ],
+          "tools": [
+            {
+              "name": "get_order_status",
+              "status": "success",
+              "ok": true,
+              "order_id": "ORD1001"
+            },
+            {
+              "name": "check_refund_eligibility",
+              "status": "success",
+              "ok": true,
+              "eligible": false
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "get_order_status",
+                "args": {
+                  "order_id": "ORD1001",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_f7639693e422416d81ad_1",
+                "type": "tool_call"
+              },
+              {
+                "name": "check_refund_eligibility",
+                "args": {
+                  "order_id": "ORD1001",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_94a3526194fa46868aff_2",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 物流进度（ORD1001）\n\n订单 ORD1001（无线耳机）当前状态为「运输中」，尚未签收，暂无签收时间信息。\n\n2. 退款资格（ORD1001）\n\n暂不能退款。原因是订单尚未签收，需先处理物流问题，之后才能发起退货退款。"
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    },
+    "4": {
+      "name": "条件成立",
+      "turns": [
+        {
+          "input": "ORD1003 尾号8821，能退款吗？如果不能退就转人工。",
+          "seconds": 1.338,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "refund",
+              "question": "订单 ORD1003（尾号8821）是否具备退款资格？",
+              "order_id": "ORD1003",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "ticket",
+              "question": "订单 ORD1003 若不能退款，请转人工客服处理。",
+              "order_id": "ORD1003",
+              "phone_last4": "8821",
+              "depends_on": [
+                1
+              ],
+              "when": "ineligible"
+            }
+          ],
+          "tools": [
+            {
+              "name": "check_refund_eligibility",
+              "status": "success",
+              "ok": true,
+              "eligible": false
+            }
+          ],
+          "interrupt": true,
+          "batches": [
+            [
+              {
+                "name": "check_refund_eligibility",
+                "args": {
+                  "order_id": "ORD1003",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_794de340fa394a5c849c_1",
+                "type": "tool_call"
+              }
+            ],
+            [
+              {
+                "name": "create_support_ticket",
+                "args": {
+                  "order_id": "ORD1003",
+                  "phone_last4": "8821",
+                  "category": "人工服务",
+                  "summary": "订单 ORD1003 若不能退款，请转人工客服处理。"
+                },
+                "id": "call_multi_e2bf6d3cff7a4fdb8ff6_2",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": ""
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    },
+    "3": {
+      "name": "两笔退款",
+      "turns": [
+        {
+          "input": "ORD1002 尾号8821，ORD1003 尾号8821，分别看能否退款。",
+          "seconds": 2.561,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "refund",
+              "question": "订单 ORD1002 是否具备退款资格？",
+              "order_id": "ORD1002",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "refund",
+              "question": "订单 ORD1003 是否具备退款资格？",
+              "order_id": "ORD1003",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            }
+          ],
+          "tools": [
+            {
+              "name": "check_refund_eligibility",
+              "status": "success",
+              "ok": true,
+              "eligible": true
+            },
+            {
+              "name": "check_refund_eligibility",
+              "status": "success",
+              "ok": true,
+              "eligible": false
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "check_refund_eligibility",
+                "args": {
+                  "order_id": "ORD1002",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_5e7c85945e164b769ba9_1",
+                "type": "tool_call"
+              },
+              {
+                "name": "check_refund_eligibility",
+                "args": {
+                  "order_id": "ORD1003",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_5726557d79474519ab4f_2",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 退款资格（ORD1002）\n\n具备退款资格。订单 ORD1002（机械键盘）状态为已签收，签收后 3 天，商品未拆封，符合签收后 7 天内且商品未拆封的演示退款规则。\n\n2. 退款资格（ORD1003）\n\n不具备退款资格。订单 ORD1003（定制鼠标垫）状态为已签收，签收后已 12 天，超过签收后 7 天的无理由退货期限；此外商品已拆封。"
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    },
+    "6": {
+      "name": "核验失败",
+      "turns": [
+        {
+          "input": "ORD1002 尾号0000，能退款吗？如果不能退就转人工。",
+          "seconds": 1.316,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "refund",
+              "question": "ORD1002（尾号0000）是否具备退款资格？",
+              "order_id": "ORD1002",
+              "phone_last4": "0000",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "ticket",
+              "question": "ORD1002（尾号0000）若不符合退款资格，请转人工客服处理。",
+              "order_id": "ORD1002",
+              "phone_last4": "0000",
+              "depends_on": [
+                1
+              ],
+              "when": "ineligible"
+            }
+          ],
+          "tools": [
+            {
+              "name": "check_refund_eligibility",
+              "status": "success",
+              "ok": false,
+              "error_code": "ORDER_NOT_FOUND_OR_VERIFICATION_FAILED"
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "check_refund_eligibility",
+                "args": {
+                  "order_id": "ORD1002",
+                  "phone_last4": "0000"
+                },
+                "id": "call_multi_119c9092b3e44d8b9538_1",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 退款资格（ORD1002）\n\n未找到订单或验证信息不匹配。\n\n2. 人工客服处理（ORD1002）\n\n前置任务未完成，未执行。"
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    },
+    "5": {
+      "name": "条件不成立",
+      "turns": [
+        {
+          "input": "ORD1002 尾号8821，能退款吗？如果不能退就转人工。",
+          "seconds": 2.955,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "refund",
+              "question": "订单 ORD1002（尾号8821）是否具备退款资格？",
+              "order_id": "ORD1002",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "ticket",
+              "question": "订单 ORD1002 若不符合退款资格，请转人工客服处理。",
+              "order_id": "ORD1002",
+              "phone_last4": "8821",
+              "depends_on": [
+                1
+              ],
+              "when": "ineligible"
+            }
+          ],
+          "tools": [
+            {
+              "name": "check_refund_eligibility",
+              "status": "success",
+              "ok": true,
+              "eligible": true
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "check_refund_eligibility",
+                "args": {
+                  "order_id": "ORD1002",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_baecd7a3196243cb83a9_1",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 退款资格（ORD1002）\n\n具备退款资格。该订单状态为已签收，签收至今 3 天，商品为机械键盘且未拆封，符合演示退款规则中“签收后 7 天内且商品未拆封”的条件。\n\n2. 人工客服处理（ORD1002）\n\n订单符合退款条件，未执行此操作。"
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    },
+    "7": {
+      "name": "签收后判断",
+      "turns": [
+        {
+          "input": "ORD1001 尾号8821，查订单状态，如果已签收再判断退款资格。",
+          "seconds": 2.442,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "order",
+              "question": "查询订单 ORD1001 的订单状态",
+              "order_id": "ORD1001",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "refund",
+              "question": "若订单 ORD1001 已签收，判断该订单的退款资格",
+              "order_id": "ORD1001",
+              "phone_last4": "8821",
+              "depends_on": [
+                1
+              ],
+              "when": "delivered"
+            }
+          ],
+          "tools": [
+            {
+              "name": "get_order_status",
+              "status": "success",
+              "ok": true,
+              "order_id": "ORD1001"
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "get_order_status",
+                "args": {
+                  "order_id": "ORD1001",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_774d276b0e7b4c00878e_1",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 订单状态（ORD1001）\n\n订单 ORD1001 的订单状态为「运输中」，商品为无线耳机，目前尚未签收。\n\n2. 退款资格（ORD1001）\n\n未确认已签收，未执行"
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    },
+    "9": {
+      "name": "双政策",
+      "turns": [
+        {
+          "input": "电子产品保修多久？发票最晚多少天能申请？",
+          "seconds": 4.258,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "policy",
+              "question": "电子产品保修多久？",
+              "order_id": "",
+              "phone_last4": "",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "policy",
+              "question": "发票最晚多少天能申请？",
+              "order_id": "",
+              "phone_last4": "",
+              "depends_on": [],
+              "when": "success"
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_policy",
+              "status": "success",
+              "title": "商品保修",
+              "evidence_status": "sufficient"
+            },
+            {
+              "name": "search_policy",
+              "status": "success",
+              "title": "发票服务",
+              "evidence_status": "sufficient"
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "search_policy",
+                "args": {
+                  "query": "电子产品保修多久？"
+                },
+                "id": "call_multi_3539c36359ad4d29b836_1",
+                "type": "tool_call"
+              },
+              {
+                "name": "search_policy",
+                "args": {
+                  "query": "发票最晚多少天能申请？"
+                },
+                "id": "call_multi_bb144a14fecd4a308b05_2",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 电子产品保修多久？\n\n电子产品自签收之日起享受 12 个月有限保修，具体期限以商品页面和保修凭证为准。非人为性能故障可以申请检测和维修；摔落、进水、挤压、私自拆机、错误使用或超过保修期不属于免费保修范围。（来源：data/policies/customer_service_policy.md，商品保修）\n\n2. 发票最晚多少天能申请？\n\n订单完成后 45 天内可以申请电子普通发票或符合条件的增值税专用发票。发票抬头和税号提交前需要完成格式校验；已开具的增值税专用发票不能在系统中直接修改，需要先申请红冲并通过财务审核。退款后发票可能需要作废或红冲。（来源：data/policies/customer_service_policy.md，发票服务）"
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    },
+    "8": {
+      "name": "缺参恢复",
+      "turns": [
+        {
+          "input": "查订单状态，另外发票最晚多少天可以开？",
+          "seconds": 5.452,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "order",
+              "question": "查询我的订单当前状态",
+              "order_id": "",
+              "phone_last4": "",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "policy",
+              "question": "发票最晚多少天可以开具？",
+              "order_id": "",
+              "phone_last4": "",
+              "depends_on": [],
+              "when": "success"
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_policy",
+              "status": "success",
+              "title": "发票服务",
+              "evidence_status": "sufficient"
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "search_policy",
+                "args": {
+                  "query": "发票最晚多少天可以开具？"
+                },
+                "id": "call_multi_a0b1f605dbe146678f95_2",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 订单状态\n\n请补充对应订单号和手机号后四位。\n\n2. 发票最晚多少天可以开具？\n\n订单完成后 45 天内可以申请开具电子普通发票或符合条件的增值税专用发票。依据：《发票服务》（data/policies/customer_service_policy.md）。"
+        },
+        {
+          "input": "ORD1002 尾号8821",
+          "seconds": 0.88,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "order",
+              "question": "查询我的订单当前状态",
+              "order_id": "ORD1002",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            }
+          ],
+          "tools": [
+            {
+              "name": "get_order_status",
+              "status": "success",
+              "ok": true,
+              "order_id": "ORD1002"
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "get_order_status",
+                "args": {
+                  "order_id": "ORD1002",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_1095bd1d53354a9f9fd0_1",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 订单状态（ORD1002）\n\n您的订单 ORD1002（机械键盘）当前状态为「已签收」，签收时间为 3 天前，商品状态为「未拆封」。"
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    },
+    "11": {
+      "name": "同主题双问",
+      "turns": [
+        {
+          "input": "银行卡退款多久到账，第三方支付退款又要等多久？",
+          "seconds": 2.697,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "policy",
+              "question": "银行卡退款多久到账？",
+              "order_id": "",
+              "phone_last4": "",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "policy",
+              "question": "第三方支付退款需要等多久？",
+              "order_id": "",
+              "phone_last4": "",
+              "depends_on": [],
+              "when": "success"
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_policy",
+              "status": "success",
+              "title": "退款到账时效",
+              "evidence_status": "sufficient"
+            },
+            {
+              "name": "search_policy",
+              "status": "success",
+              "title": "退款到账时效",
+              "evidence_status": "sufficient"
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "search_policy",
+                "args": {
+                  "query": "银行卡退款多久到账？"
+                },
+                "id": "call_multi_4812952ba8794d32b47a_1",
+                "type": "tool_call"
+              },
+              {
+                "name": "search_policy",
+                "args": {
+                  "query": "第三方支付退款需要等多久？"
+                },
+                "id": "call_multi_c7e48d59ff174a38a802_2",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 银行卡退款多久到账？\n\n退货退款在仓库验收通过后发起原路退款。银行卡和信用卡通常需要 3 至 7 个工作日到账。若超过该时效仍未到账，可提供订单号和退款流水号创建退款异常工单。（来源：data/policies/customer_service_policy.md，退款到账时效）\n\n2. 第三方支付退款需要等多久？\n\n第三方支付退款通常需要 1 至 3 个工作日到账（平台余额一般实时到账）。若超过该时效仍未到账，可提供订单号和退款流水号创建退款异常工单。（来源：data/policies/customer_service_policy.md，退款到账时效）"
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    },
+    "10": {
+      "name": "混合三问",
+      "turns": [
+        {
+          "input": "ORD1002 手机尾号8821，物流到哪了，还能退款吗？另外发票最晚多少天能申请？",
+          "seconds": 3.235,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "logistics",
+              "question": "订单 ORD1002 的物流到哪了？",
+              "order_id": "ORD1002",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "refund",
+              "question": "订单 ORD1002 还能退款吗？",
+              "order_id": "ORD1002",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 3,
+              "intent": "policy",
+              "question": "发票最晚多少天能申请？",
+              "order_id": "",
+              "phone_last4": "",
+              "depends_on": [],
+              "when": "success"
+            }
+          ],
+          "tools": [
+            {
+              "name": "get_order_status",
+              "status": "success",
+              "ok": true,
+              "order_id": "ORD1002"
+            },
+            {
+              "name": "check_refund_eligibility",
+              "status": "success",
+              "ok": true,
+              "eligible": true
+            },
+            {
+              "name": "search_policy",
+              "status": "success",
+              "title": "发票服务",
+              "evidence_status": "sufficient"
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "get_order_status",
+                "args": {
+                  "order_id": "ORD1002",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_9d076745f9b34d1f83f9_1",
+                "type": "tool_call"
+              },
+              {
+                "name": "check_refund_eligibility",
+                "args": {
+                  "order_id": "ORD1002",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_5b2b17aba5a2423c9f38_2",
+                "type": "tool_call"
+              },
+              {
+                "name": "search_policy",
+                "args": {
+                  "query": "发票最晚多少天能申请？"
+                },
+                "id": "call_multi_28c0063229ef44b284c5_3",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 物流进度（ORD1002）\n\n订单 ORD1002（机械键盘）的物流状态为已签收，签收时间为 3 天前，商品未拆封。\n\n2. 退款资格（ORD1002）\n\n可以退款。该订单已签收 3 天，仍在签收后 7 天内，且商品未拆封，符合演示退款规则。\n\n3. 发票最晚多少天能申请？\n\n订单完成后 45 天内可以申请电子普通发票或符合条件的增值税专用发票。依据：data/policies/customer_service_policy.md《发票服务》。"
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    },
+    "12": {
+      "name": "跨单核验",
+      "turns": [
+        {
+          "input": "ORD1001 尾号8821，ORD1002 尾号0000，分别查一下物流。",
+          "seconds": 1.808,
+          "plan": [
+            {
+              "id": 1,
+              "intent": "logistics",
+              "question": "查询订单 ORD1001 的物流信息。",
+              "order_id": "ORD1001",
+              "phone_last4": "8821",
+              "depends_on": [],
+              "when": "success"
+            },
+            {
+              "id": 2,
+              "intent": "logistics",
+              "question": "查询订单 ORD1002 的物流信息。",
+              "order_id": "ORD1002",
+              "phone_last4": "0000",
+              "depends_on": [],
+              "when": "success"
+            }
+          ],
+          "tools": [
+            {
+              "name": "get_order_status",
+              "status": "success",
+              "ok": true,
+              "order_id": "ORD1001"
+            },
+            {
+              "name": "get_order_status",
+              "status": "success",
+              "ok": false,
+              "error_code": "ORDER_NOT_FOUND_OR_VERIFICATION_FAILED"
+            }
+          ],
+          "interrupt": false,
+          "batches": [
+            [
+              {
+                "name": "get_order_status",
+                "args": {
+                  "order_id": "ORD1001",
+                  "phone_last4": "8821"
+                },
+                "id": "call_multi_8175af6d41414b229b42_1",
+                "type": "tool_call"
+              },
+              {
+                "name": "get_order_status",
+                "args": {
+                  "order_id": "ORD1002",
+                  "phone_last4": "0000"
+                },
+                "id": "call_multi_c2df6352f36a41d5bac2_2",
+                "type": "tool_call"
+              }
+            ]
+          ],
+          "answer": "1. 物流进度（ORD1001）\n\n订单 ORD1001 的物流信息：商品为无线耳机，当前状态为运输中，尚未签收。\n\n2. 物流进度（ORD1002）\n\n未找到订单或验证信息不匹配。"
+        }
+      ],
+      "intent_match": true,
+      "tools_match": true,
+      "approval_match": true
+    }
+  },
+  "tickets": 0,
+  "benchmark": [
+    {
+      "pair": 1,
+      "mode": "serial",
+      "queries": [
+        "电子产品保修多久？",
+        "发票最晚多少天能申请？"
+      ],
+      "seconds": 1.19,
+      "evidence": [
+        "sufficient",
+        "sufficient"
+      ],
+      "titles": [
+        "商品保修",
+        "发票服务"
+      ]
+    },
+    {
+      "pair": 1,
+      "mode": "parallel",
+      "queries": [
+        "电子产品保修多久？",
+        "发票最晚多少天能申请？"
+      ],
+      "seconds": 0.71,
+      "evidence": [
+        "sufficient",
+        "sufficient"
+      ],
+      "titles": [
+        "商品保修",
+        "发票服务"
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "parallel",
+      "queries": [
+        "电子产品保修多久？",
+        "发票最晚多少天能申请？"
+      ],
+      "seconds": 0.522,
+      "evidence": [
+        "sufficient",
+        "sufficient"
+      ],
+      "titles": [
+        "商品保修",
+        "发票服务"
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "serial",
+      "queries": [
+        "电子产品保修多久？",
+        "发票最晚多少天能申请？"
+      ],
+      "seconds": 1.241,
+      "evidence": [
+        "sufficient",
+        "sufficient"
+      ],
+      "titles": [
+        "商品保修",
+        "发票服务"
+      ]
+    },
+    {
+      "pair": 3,
+      "mode": "serial",
+      "queries": [
+        "电子产品保修多久？",
+        "发票最晚多少天能申请？"
+      ],
+      "seconds": 1.216,
+      "evidence": [
+        "sufficient",
+        "sufficient"
+      ],
+      "titles": [
+        "商品保修",
+        "发票服务"
+      ]
+    },
+    {
+      "pair": 3,
+      "mode": "parallel",
+      "queries": [
+        "电子产品保修多久？",
+        "发票最晚多少天能申请？"
+      ],
+      "seconds": 0.818,
+      "evidence": [
+        "sufficient",
+        "sufficient"
+      ],
+      "titles": [
+        "商品保修",
+        "发票服务"
+      ]
+    },
+    {
+      "pair": 4,
+      "mode": "parallel",
+      "queries": [
+        "电子产品保修多久？",
+        "发票最晚多少天能申请？"
+      ],
+      "seconds": 0.646,
+      "evidence": [
+        "sufficient",
+        "sufficient"
+      ],
+      "titles": [
+        "商品保修",
+        "发票服务"
+      ]
+    },
+    {
+      "pair": 4,
+      "mode": "serial",
+      "queries": [
+        "电子产品保修多久？",
+        "发票最晚多少天能申请？"
+      ],
+      "seconds": 1.707,
+      "evidence": [
+        "sufficient",
+        "sufficient"
+      ],
+      "titles": [
+        "商品保修",
+        "发票服务"
+      ]
+    }
+  ]
+}

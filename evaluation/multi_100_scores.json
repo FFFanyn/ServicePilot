@@ -1,0 +1,2303 @@
+{
+  "base": {
+    "total": {
+      "n": 100,
+      "mean": 3.024,
+      "median": 3.0211,
+      "p95": 4.7255,
+      "success": 95,
+      "input": 196245,
+      "output": 33060,
+      "tokens": 229305,
+      "calls": 307
+    },
+    "per_turn": {
+      "n": 114,
+      "mean": 2.6526,
+      "median": 2.8201,
+      "p95": 4.0494
+    },
+    "stages": {
+      "Plan": {
+        "calls": 99,
+        "input": 70270,
+        "output": 13428
+      },
+      "Answers": {
+        "calls": 101,
+        "input": 81043,
+        "output": 15694
+      },
+      "evidence": {
+        "calls": 103,
+        "input": 40200,
+        "output": 3491
+      },
+      "search_policy": {
+        "calls": 1,
+        "input": 795,
+        "output": 44
+      },
+      "agent": {
+        "calls": 3,
+        "input": 3937,
+        "output": 403
+      }
+    },
+    "groups": {
+      "复合": {
+        "n": 6,
+        "mean": 4.4727,
+        "median": 4.308,
+        "p95": 6.3871,
+        "success": 6,
+        "input": 18551,
+        "output": 3356,
+        "tokens": 21907,
+        "calls": 28
+      },
+      "多单": {
+        "n": 12,
+        "mean": 2.2851,
+        "median": 2.2676,
+        "p95": 2.9084,
+        "success": 12,
+        "input": 16210,
+        "output": 3751,
+        "tokens": 19961,
+        "calls": 24
+      },
+      "政策": {
+        "n": 22,
+        "mean": 3.318,
+        "median": 3.2844,
+        "p95": 3.9,
+        "success": 19,
+        "input": 57041,
+        "output": 7852,
+        "tokens": 64893,
+        "calls": 89
+      },
+      "条件": {
+        "n": 15,
+        "mean": 2.4353,
+        "median": 2.2796,
+        "p95": 3.8784,
+        "success": 15,
+        "input": 19194,
+        "output": 3946,
+        "tokens": 23140,
+        "calls": 30
+      },
+      "核验": {
+        "n": 10,
+        "mean": 2.2132,
+        "median": 2.4581,
+        "p95": 3.179,
+        "success": 9,
+        "input": 13699,
+        "output": 2430,
+        "tokens": 16129,
+        "calls": 20
+      },
+      "混合": {
+        "n": 21,
+        "mean": 3.1723,
+        "median": 3.0073,
+        "p95": 3.5671,
+        "success": 20,
+        "input": 42302,
+        "output": 7255,
+        "tokens": 49557,
+        "calls": 66
+      },
+      "补参": {
+        "n": 13,
+        "mean": 3.6912,
+        "median": 3.7935,
+        "p95": 5.7695,
+        "success": 13,
+        "input": 27957,
+        "output": 4228,
+        "tokens": 32185,
+        "calls": 48
+      },
+      "订单": {
+        "n": 1,
+        "mean": 1.8834,
+        "median": 1.8834,
+        "p95": 1.8834,
+        "success": 1,
+        "input": 1291,
+        "output": 242,
+        "tokens": 1533,
+        "calls": 2
+      }
+    },
+    "rows": [
+      {
+        "id": 1,
+        "group": "订单",
+        "errors": [],
+        "seconds": 1.8834,
+        "calls": 2,
+        "input": 1291,
+        "output": 242,
+        "tokens": 1533
+      },
+      {
+        "id": 2,
+        "group": "多单",
+        "errors": [],
+        "seconds": 2.1521,
+        "calls": 2,
+        "input": 1261,
+        "output": 254,
+        "tokens": 1515
+      },
+      {
+        "id": 3,
+        "group": "多单",
+        "errors": [],
+        "seconds": 2.9084,
+        "calls": 2,
+        "input": 1337,
+        "output": 264,
+        "tokens": 1601
+      },
+      {
+        "id": 4,
+        "group": "条件",
+        "errors": [],
+        "seconds": 2.409,
+        "calls": 1,
+        "input": 708,
+        "output": 165,
+        "tokens": 873
+      },
+      {
+        "id": 5,
+        "group": "条件",
+        "errors": [],
+        "seconds": 2.6617,
+        "calls": 2,
+        "input": 1222,
+        "output": 257,
+        "tokens": 1479
+      },
+      {
+        "id": 6,
+        "group": "核验",
+        "errors": [],
+        "seconds": 1.2015,
+        "calls": 1,
+        "input": 708,
+        "output": 166,
+        "tokens": 874
+      },
+      {
+        "id": 7,
+        "group": "条件",
+        "errors": [],
+        "seconds": 2.2796,
+        "calls": 2,
+        "input": 1180,
+        "output": 220,
+        "tokens": 1400
+      },
+      {
+        "id": 8,
+        "group": "补参",
+        "errors": [],
+        "seconds": 5.7695,
+        "calls": 4,
+        "input": 2256,
+        "output": 279,
+        "tokens": 2535
+      },
+      {
+        "id": 9,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.2136,
+        "calls": 4,
+        "input": 2443,
+        "output": 351,
+        "tokens": 2794
+      },
+      {
+        "id": 10,
+        "group": "混合",
+        "errors": [],
+        "seconds": 3.4728,
+        "calls": 3,
+        "input": 2002,
+        "output": 359,
+        "tokens": 2361
+      },
+      {
+        "id": 11,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.0285,
+        "calls": 4,
+        "input": 2548,
+        "output": 337,
+        "tokens": 2885
+      },
+      {
+        "id": 12,
+        "group": "核验",
+        "errors": [],
+        "seconds": 1.7862,
+        "calls": 2,
+        "input": 1180,
+        "output": 212,
+        "tokens": 1392
+      },
+      {
+        "id": 13,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.2796,
+        "calls": 4,
+        "input": 2508,
+        "output": 343,
+        "tokens": 2851
+      },
+      {
+        "id": 14,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.3786,
+        "calls": 4,
+        "input": 2549,
+        "output": 400,
+        "tokens": 2949
+      },
+      {
+        "id": 15,
+        "group": "政策",
+        "errors": [],
+        "seconds": 2.8098,
+        "calls": 4,
+        "input": 2527,
+        "output": 319,
+        "tokens": 2846
+      },
+      {
+        "id": 16,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.2893,
+        "calls": 4,
+        "input": 2444,
+        "output": 357,
+        "tokens": 2801
+      },
+      {
+        "id": 17,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.5229,
+        "calls": 4,
+        "input": 2565,
+        "output": 326,
+        "tokens": 2891
+      },
+      {
+        "id": 18,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.0469,
+        "calls": 4,
+        "input": 2566,
+        "output": 406,
+        "tokens": 2972
+      },
+      {
+        "id": 19,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.0137,
+        "calls": 4,
+        "input": 2519,
+        "output": 383,
+        "tokens": 2902
+      },
+      {
+        "id": 20,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.0835,
+        "calls": 4,
+        "input": 2469,
+        "output": 376,
+        "tokens": 2845
+      },
+      {
+        "id": 21,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.9,
+        "calls": 4,
+        "input": 3274,
+        "output": 281,
+        "tokens": 3555
+      },
+      {
+        "id": 22,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.1865,
+        "calls": 4,
+        "input": 2572,
+        "output": 293,
+        "tokens": 2865
+      },
+      {
+        "id": 23,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.4501,
+        "calls": 4,
+        "input": 2534,
+        "output": 272,
+        "tokens": 2806
+      },
+      {
+        "id": 24,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.6912,
+        "calls": 4,
+        "input": 2399,
+        "output": 285,
+        "tokens": 2684
+      },
+      {
+        "id": 25,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.7361,
+        "calls": 5,
+        "input": 3174,
+        "output": 406,
+        "tokens": 3580
+      },
+      {
+        "id": 26,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.3548,
+        "calls": 4,
+        "input": 2505,
+        "output": 390,
+        "tokens": 2895
+      },
+      {
+        "id": 27,
+        "group": "政策",
+        "errors": [],
+        "seconds": 2.8774,
+        "calls": 4,
+        "input": 2488,
+        "output": 376,
+        "tokens": 2864
+      },
+      {
+        "id": 28,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.0414,
+        "calls": 4,
+        "input": 2581,
+        "output": 342,
+        "tokens": 2923
+      },
+      {
+        "id": 29,
+        "group": "政策",
+        "errors": [
+          "证据"
+        ],
+        "seconds": 3.4827,
+        "calls": 4,
+        "input": 2597,
+        "output": 471,
+        "tokens": 3068
+      },
+      {
+        "id": 30,
+        "group": "政策",
+        "errors": [
+          "证据"
+        ],
+        "seconds": 3.4847,
+        "calls": 4,
+        "input": 2464,
+        "output": 328,
+        "tokens": 2792
+      },
+      {
+        "id": 31,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.0751,
+        "calls": 4,
+        "input": 2741,
+        "output": 334,
+        "tokens": 3075
+      },
+      {
+        "id": 32,
+        "group": "政策",
+        "errors": [
+          "证据"
+        ],
+        "seconds": 4.0494,
+        "calls": 4,
+        "input": 2574,
+        "output": 476,
+        "tokens": 3050
+      },
+      {
+        "id": 33,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.8678,
+        "calls": 3,
+        "input": 1887,
+        "output": 311,
+        "tokens": 2198
+      },
+      {
+        "id": 34,
+        "group": "混合",
+        "errors": [],
+        "seconds": 4.7255,
+        "calls": 3,
+        "input": 1961,
+        "output": 348,
+        "tokens": 2309
+      },
+      {
+        "id": 35,
+        "group": "混合",
+        "errors": [],
+        "seconds": 3.1167,
+        "calls": 3,
+        "input": 1887,
+        "output": 319,
+        "tokens": 2206
+      },
+      {
+        "id": 36,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.7957,
+        "calls": 3,
+        "input": 1936,
+        "output": 330,
+        "tokens": 2266
+      },
+      {
+        "id": 37,
+        "group": "混合",
+        "errors": [],
+        "seconds": 3.4324,
+        "calls": 3,
+        "input": 1832,
+        "output": 295,
+        "tokens": 2127
+      },
+      {
+        "id": 38,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.72,
+        "calls": 3,
+        "input": 1913,
+        "output": 331,
+        "tokens": 2244
+      },
+      {
+        "id": 39,
+        "group": "混合",
+        "errors": [],
+        "seconds": 3.5482,
+        "calls": 3,
+        "input": 1870,
+        "output": 305,
+        "tokens": 2175
+      },
+      {
+        "id": 40,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.6654,
+        "calls": 3,
+        "input": 1948,
+        "output": 352,
+        "tokens": 2300
+      },
+      {
+        "id": 41,
+        "group": "混合",
+        "errors": [
+          "政策检索",
+          "额外调用"
+        ],
+        "seconds": 2.7751,
+        "calls": 3,
+        "input": 1582,
+        "output": 241,
+        "tokens": 1823
+      },
+      {
+        "id": 42,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.8305,
+        "calls": 3,
+        "input": 1910,
+        "output": 319,
+        "tokens": 2229
+      },
+      {
+        "id": 43,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.9741,
+        "calls": 3,
+        "input": 1924,
+        "output": 286,
+        "tokens": 2210
+      },
+      {
+        "id": 44,
+        "group": "混合",
+        "errors": [],
+        "seconds": 3.0073,
+        "calls": 3,
+        "input": 1968,
+        "output": 362,
+        "tokens": 2330
+      },
+      {
+        "id": 45,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.7604,
+        "calls": 3,
+        "input": 1958,
+        "output": 344,
+        "tokens": 2302
+      },
+      {
+        "id": 46,
+        "group": "混合",
+        "errors": [],
+        "seconds": 3.5671,
+        "calls": 3,
+        "input": 1890,
+        "output": 306,
+        "tokens": 2196
+      },
+      {
+        "id": 47,
+        "group": "混合",
+        "errors": [],
+        "seconds": 3.4174,
+        "calls": 3,
+        "input": 1840,
+        "output": 315,
+        "tokens": 2155
+      },
+      {
+        "id": 48,
+        "group": "混合",
+        "errors": [],
+        "seconds": 3.211,
+        "calls": 3,
+        "input": 2011,
+        "output": 400,
+        "tokens": 2411
+      },
+      {
+        "id": 49,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.9303,
+        "calls": 3,
+        "input": 2004,
+        "output": 428,
+        "tokens": 2432
+      },
+      {
+        "id": 50,
+        "group": "混合",
+        "errors": [],
+        "seconds": 3.2756,
+        "calls": 4,
+        "input": 2680,
+        "output": 458,
+        "tokens": 3138
+      },
+      {
+        "id": 51,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.9658,
+        "calls": 4,
+        "input": 2598,
+        "output": 378,
+        "tokens": 2976
+      },
+      {
+        "id": 52,
+        "group": "混合",
+        "errors": [],
+        "seconds": 3.5586,
+        "calls": 4,
+        "input": 2701,
+        "output": 468,
+        "tokens": 3169
+      },
+      {
+        "id": 53,
+        "group": "多单",
+        "errors": [],
+        "seconds": 1.9229,
+        "calls": 2,
+        "input": 1295,
+        "output": 258,
+        "tokens": 1553
+      },
+      {
+        "id": 54,
+        "group": "多单",
+        "errors": [],
+        "seconds": 2.1797,
+        "calls": 2,
+        "input": 1268,
+        "output": 255,
+        "tokens": 1523
+      },
+      {
+        "id": 55,
+        "group": "多单",
+        "errors": [],
+        "seconds": 2.3117,
+        "calls": 2,
+        "input": 1302,
+        "output": 273,
+        "tokens": 1575
+      },
+      {
+        "id": 56,
+        "group": "多单",
+        "errors": [],
+        "seconds": 2.252,
+        "calls": 2,
+        "input": 1340,
+        "output": 270,
+        "tokens": 1610
+      },
+      {
+        "id": 57,
+        "group": "多单",
+        "errors": [],
+        "seconds": 2.2912,
+        "calls": 2,
+        "input": 1305,
+        "output": 296,
+        "tokens": 1601
+      },
+      {
+        "id": 58,
+        "group": "多单",
+        "errors": [],
+        "seconds": 2.3166,
+        "calls": 2,
+        "input": 1350,
+        "output": 344,
+        "tokens": 1694
+      },
+      {
+        "id": 59,
+        "group": "多单",
+        "errors": [],
+        "seconds": 2.2832,
+        "calls": 2,
+        "input": 1462,
+        "output": 400,
+        "tokens": 1862
+      },
+      {
+        "id": 60,
+        "group": "多单",
+        "errors": [],
+        "seconds": 2.1729,
+        "calls": 2,
+        "input": 1379,
+        "output": 343,
+        "tokens": 1722
+      },
+      {
+        "id": 61,
+        "group": "多单",
+        "errors": [],
+        "seconds": 2.424,
+        "calls": 2,
+        "input": 1418,
+        "output": 358,
+        "tokens": 1776
+      },
+      {
+        "id": 62,
+        "group": "多单",
+        "errors": [],
+        "seconds": 2.2063,
+        "calls": 2,
+        "input": 1493,
+        "output": 436,
+        "tokens": 1929
+      },
+      {
+        "id": 63,
+        "group": "核验",
+        "errors": [],
+        "seconds": 2.0059,
+        "calls": 2,
+        "input": 1220,
+        "output": 216,
+        "tokens": 1436
+      },
+      {
+        "id": 64,
+        "group": "核验",
+        "errors": [],
+        "seconds": 3.0297,
+        "calls": 2,
+        "input": 1222,
+        "output": 269,
+        "tokens": 1491
+      },
+      {
+        "id": 65,
+        "group": "核验",
+        "errors": [],
+        "seconds": 1.1031,
+        "calls": 1,
+        "input": 707,
+        "output": 138,
+        "tokens": 845
+      },
+      {
+        "id": 66,
+        "group": "核验",
+        "errors": [],
+        "seconds": 3.179,
+        "calls": 3,
+        "input": 1751,
+        "output": 258,
+        "tokens": 2009
+      },
+      {
+        "id": 67,
+        "group": "核验",
+        "errors": [
+          "展示"
+        ],
+        "seconds": 2.9953,
+        "calls": 3,
+        "input": 2957,
+        "output": 302,
+        "tokens": 3259
+      },
+      {
+        "id": 68,
+        "group": "核验",
+        "errors": [],
+        "seconds": 2.9522,
+        "calls": 2,
+        "input": 1275,
+        "output": 309,
+        "tokens": 1584
+      },
+      {
+        "id": 69,
+        "group": "核验",
+        "errors": [],
+        "seconds": 2.9102,
+        "calls": 3,
+        "input": 1967,
+        "output": 398,
+        "tokens": 2365
+      },
+      {
+        "id": 70,
+        "group": "核验",
+        "errors": [],
+        "seconds": 0.9685,
+        "calls": 1,
+        "input": 712,
+        "output": 162,
+        "tokens": 874
+      },
+      {
+        "id": 71,
+        "group": "条件",
+        "errors": [],
+        "seconds": 2.0797,
+        "calls": 2,
+        "input": 1301,
+        "output": 274,
+        "tokens": 1575
+      },
+      {
+        "id": 72,
+        "group": "条件",
+        "errors": [],
+        "seconds": 2.2239,
+        "calls": 2,
+        "input": 1307,
+        "output": 279,
+        "tokens": 1586
+      },
+      {
+        "id": 73,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.4071,
+        "calls": 1,
+        "input": 709,
+        "output": 159,
+        "tokens": 868
+      },
+      {
+        "id": 74,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.1666,
+        "calls": 1,
+        "input": 708,
+        "output": 165,
+        "tokens": 873
+      },
+      {
+        "id": 75,
+        "group": "条件",
+        "errors": [],
+        "seconds": 2.4677,
+        "calls": 2,
+        "input": 1215,
+        "output": 256,
+        "tokens": 1471
+      },
+      {
+        "id": 76,
+        "group": "条件",
+        "errors": [],
+        "seconds": 2.1754,
+        "calls": 2,
+        "input": 1218,
+        "output": 225,
+        "tokens": 1443
+      },
+      {
+        "id": 77,
+        "group": "条件",
+        "errors": [],
+        "seconds": 3.2643,
+        "calls": 3,
+        "input": 1963,
+        "output": 350,
+        "tokens": 2313
+      },
+      {
+        "id": 78,
+        "group": "条件",
+        "errors": [],
+        "seconds": 3.8784,
+        "calls": 3,
+        "input": 1953,
+        "output": 317,
+        "tokens": 2270
+      },
+      {
+        "id": 79,
+        "group": "条件",
+        "errors": [],
+        "seconds": 3.1168,
+        "calls": 3,
+        "input": 1880,
+        "output": 363,
+        "tokens": 2243
+      },
+      {
+        "id": 80,
+        "group": "条件",
+        "errors": [],
+        "seconds": 2.2004,
+        "calls": 2,
+        "input": 1310,
+        "output": 347,
+        "tokens": 1657
+      },
+      {
+        "id": 81,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.684,
+        "calls": 1,
+        "input": 717,
+        "output": 219,
+        "tokens": 936
+      },
+      {
+        "id": 82,
+        "group": "条件",
+        "errors": [],
+        "seconds": 3.5147,
+        "calls": 3,
+        "input": 1803,
+        "output": 350,
+        "tokens": 2153
+      },
+      {
+        "id": 83,
+        "group": "补参",
+        "errors": [],
+        "seconds": 3.9239,
+        "calls": 4,
+        "input": 2207,
+        "output": 302,
+        "tokens": 2509
+      },
+      {
+        "id": 84,
+        "group": "补参",
+        "errors": [],
+        "seconds": 3.9533,
+        "calls": 4,
+        "input": 2321,
+        "output": 362,
+        "tokens": 2683
+      },
+      {
+        "id": 85,
+        "group": "补参",
+        "errors": [],
+        "seconds": 3.5014,
+        "calls": 4,
+        "input": 2228,
+        "output": 321,
+        "tokens": 2549
+      },
+      {
+        "id": 86,
+        "group": "补参",
+        "errors": [],
+        "seconds": 3.652,
+        "calls": 4,
+        "input": 2292,
+        "output": 284,
+        "tokens": 2576
+      },
+      {
+        "id": 87,
+        "group": "补参",
+        "errors": [],
+        "seconds": 3.6478,
+        "calls": 4,
+        "input": 2276,
+        "output": 363,
+        "tokens": 2639
+      },
+      {
+        "id": 88,
+        "group": "补参",
+        "errors": [],
+        "seconds": 3.8366,
+        "calls": 4,
+        "input": 2327,
+        "output": 338,
+        "tokens": 2665
+      },
+      {
+        "id": 89,
+        "group": "补参",
+        "errors": [],
+        "seconds": 1.93,
+        "calls": 2,
+        "input": 1270,
+        "output": 195,
+        "tokens": 1465
+      },
+      {
+        "id": 90,
+        "group": "补参",
+        "errors": [],
+        "seconds": 1.9438,
+        "calls": 2,
+        "input": 1290,
+        "output": 249,
+        "tokens": 1539
+      },
+      {
+        "id": 91,
+        "group": "补参",
+        "errors": [],
+        "seconds": 4.9842,
+        "calls": 5,
+        "input": 2872,
+        "output": 457,
+        "tokens": 3329
+      },
+      {
+        "id": 92,
+        "group": "补参",
+        "errors": [],
+        "seconds": 2.8874,
+        "calls": 3,
+        "input": 2011,
+        "output": 349,
+        "tokens": 2360
+      },
+      {
+        "id": 93,
+        "group": "补参",
+        "errors": [],
+        "seconds": 3.7935,
+        "calls": 4,
+        "input": 2283,
+        "output": 324,
+        "tokens": 2607
+      },
+      {
+        "id": 94,
+        "group": "补参",
+        "errors": [],
+        "seconds": 4.1626,
+        "calls": 4,
+        "input": 2324,
+        "output": 405,
+        "tokens": 2729
+      },
+      {
+        "id": 95,
+        "group": "复合",
+        "errors": [],
+        "seconds": 2.9519,
+        "calls": 3,
+        "input": 1961,
+        "output": 394,
+        "tokens": 2355
+      },
+      {
+        "id": 96,
+        "group": "复合",
+        "errors": [],
+        "seconds": 3.5807,
+        "calls": 6,
+        "input": 4039,
+        "output": 555,
+        "tokens": 4594
+      },
+      {
+        "id": 97,
+        "group": "复合",
+        "errors": [],
+        "seconds": 5.547,
+        "calls": 4,
+        "input": 2687,
+        "output": 554,
+        "tokens": 3241
+      },
+      {
+        "id": 98,
+        "group": "复合",
+        "errors": [],
+        "seconds": 6.3871,
+        "calls": 7,
+        "input": 4551,
+        "output": 810,
+        "tokens": 5361
+      },
+      {
+        "id": 99,
+        "group": "复合",
+        "errors": [],
+        "seconds": 3.3342,
+        "calls": 3,
+        "input": 2040,
+        "output": 429,
+        "tokens": 2469
+      },
+      {
+        "id": 100,
+        "group": "复合",
+        "errors": [],
+        "seconds": 5.0353,
+        "calls": 5,
+        "input": 3273,
+        "output": 614,
+        "tokens": 3887
+      }
+    ],
+    "strict_success": 92
+  },
+  "new": {
+    "total": {
+      "n": 100,
+      "mean": 1.7113,
+      "median": 1.6433,
+      "p95": 2.7826,
+      "success": 95,
+      "input": 116376,
+      "output": 17820,
+      "tokens": 134196,
+      "calls": 207
+    },
+    "per_turn": {
+      "n": 114,
+      "mean": 1.5012,
+      "median": 1.576,
+      "p95": 2.7826
+    },
+    "stages": {
+      "Plan": {
+        "calls": 99,
+        "input": 70279,
+        "output": 13476
+      },
+      "evidence": {
+        "calls": 101,
+        "input": 39454,
+        "output": 3366
+      },
+      "search_policy": {
+        "calls": 1,
+        "input": 795,
+        "output": 44
+      },
+      "agent": {
+        "calls": 1,
+        "input": 1386,
+        "output": 142
+      },
+      "Answers": {
+        "calls": 5,
+        "input": 4462,
+        "output": 792
+      }
+    },
+    "groups": {
+      "复合": {
+        "n": 6,
+        "mean": 2.1103,
+        "median": 2.0713,
+        "p95": 2.5439,
+        "success": 5,
+        "input": 10155,
+        "output": 1567,
+        "tokens": 11722,
+        "calls": 21
+      },
+      "多单": {
+        "n": 12,
+        "mean": 1.1178,
+        "median": 1.0804,
+        "p95": 1.3598,
+        "success": 12,
+        "input": 8592,
+        "output": 2008,
+        "tokens": 10600,
+        "calls": 12
+      },
+      "政策": {
+        "n": 22,
+        "mean": 2.0588,
+        "median": 1.7947,
+        "p95": 3.9146,
+        "success": 20,
+        "input": 36848,
+        "output": 4218,
+        "tokens": 41066,
+        "calls": 70
+      },
+      "条件": {
+        "n": 15,
+        "mean": 1.4281,
+        "median": 1.3297,
+        "p95": 1.898,
+        "success": 15,
+        "input": 12266,
+        "output": 2643,
+        "tokens": 14909,
+        "calls": 19
+      },
+      "核验": {
+        "n": 10,
+        "mean": 1.373,
+        "median": 1.2717,
+        "p95": 2.0119,
+        "success": 10,
+        "input": 8301,
+        "output": 1579,
+        "tokens": 9880,
+        "calls": 13
+      },
+      "混合": {
+        "n": 21,
+        "mean": 1.9,
+        "median": 1.7985,
+        "p95": 2.4166,
+        "success": 20,
+        "input": 25239,
+        "output": 3761,
+        "tokens": 29000,
+        "calls": 46
+      },
+      "补参": {
+        "n": 13,
+        "mean": 1.8129,
+        "median": 1.767,
+        "p95": 3.1982,
+        "success": 12,
+        "input": 14267,
+        "output": 1903,
+        "tokens": 16170,
+        "calls": 25
+      },
+      "订单": {
+        "n": 1,
+        "mean": 1.1427,
+        "median": 1.1427,
+        "p95": 1.1427,
+        "success": 1,
+        "input": 708,
+        "output": 141,
+        "tokens": 849,
+        "calls": 1
+      }
+    },
+    "rows": [
+      {
+        "id": 1,
+        "group": "订单",
+        "errors": [],
+        "seconds": 1.1427,
+        "calls": 1,
+        "input": 708,
+        "output": 141,
+        "tokens": 849
+      },
+      {
+        "id": 2,
+        "group": "多单",
+        "errors": [],
+        "seconds": 0.9687,
+        "calls": 1,
+        "input": 712,
+        "output": 141,
+        "tokens": 853
+      },
+      {
+        "id": 3,
+        "group": "多单",
+        "errors": [],
+        "seconds": 1.2227,
+        "calls": 1,
+        "input": 712,
+        "output": 137,
+        "tokens": 849
+      },
+      {
+        "id": 4,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.0505,
+        "calls": 1,
+        "input": 708,
+        "output": 166,
+        "tokens": 874
+      },
+      {
+        "id": 5,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.1606,
+        "calls": 1,
+        "input": 708,
+        "output": 165,
+        "tokens": 873
+      },
+      {
+        "id": 6,
+        "group": "核验",
+        "errors": [],
+        "seconds": 1.2585,
+        "calls": 1,
+        "input": 708,
+        "output": 159,
+        "tokens": 867
+      },
+      {
+        "id": 7,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.1337,
+        "calls": 1,
+        "input": 711,
+        "output": 156,
+        "tokens": 867
+      },
+      {
+        "id": 8,
+        "group": "补参",
+        "errors": [],
+        "seconds": 1.8923,
+        "calls": 2,
+        "input": 1097,
+        "output": 125,
+        "tokens": 1222
+      },
+      {
+        "id": 9,
+        "group": "政策",
+        "errors": [],
+        "seconds": 0.6704,
+        "calls": 2,
+        "input": 758,
+        "output": 60,
+        "tokens": 818
+      },
+      {
+        "id": 10,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.4009,
+        "calls": 2,
+        "input": 1112,
+        "output": 217,
+        "tokens": 1329
+      },
+      {
+        "id": 11,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.5751,
+        "calls": 3,
+        "input": 1504,
+        "output": 162,
+        "tokens": 1666
+      },
+      {
+        "id": 12,
+        "group": "核验",
+        "errors": [],
+        "seconds": 0.9624,
+        "calls": 1,
+        "input": 712,
+        "output": 139,
+        "tokens": 851
+      },
+      {
+        "id": 13,
+        "group": "政策",
+        "errors": [],
+        "seconds": 2.0339,
+        "calls": 3,
+        "input": 1491,
+        "output": 163,
+        "tokens": 1654
+      },
+      {
+        "id": 14,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.6178,
+        "calls": 3,
+        "input": 1502,
+        "output": 165,
+        "tokens": 1667
+      },
+      {
+        "id": 15,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.7272,
+        "calls": 3,
+        "input": 1500,
+        "output": 163,
+        "tokens": 1663
+      },
+      {
+        "id": 16,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.8005,
+        "calls": 3,
+        "input": 1458,
+        "output": 159,
+        "tokens": 1617
+      },
+      {
+        "id": 17,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.5038,
+        "calls": 3,
+        "input": 1520,
+        "output": 168,
+        "tokens": 1688
+      },
+      {
+        "id": 18,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.8597,
+        "calls": 3,
+        "input": 1511,
+        "output": 172,
+        "tokens": 1683
+      },
+      {
+        "id": 19,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.6815,
+        "calls": 3,
+        "input": 1494,
+        "output": 163,
+        "tokens": 1657
+      },
+      {
+        "id": 20,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.7112,
+        "calls": 3,
+        "input": 1465,
+        "output": 164,
+        "tokens": 1629
+      },
+      {
+        "id": 21,
+        "group": "政策",
+        "errors": [],
+        "seconds": 3.9146,
+        "calls": 4,
+        "input": 3274,
+        "output": 289,
+        "tokens": 3563
+      },
+      {
+        "id": 22,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.5229,
+        "calls": 3,
+        "input": 1508,
+        "output": 169,
+        "tokens": 1677
+      },
+      {
+        "id": 23,
+        "group": "政策",
+        "errors": [],
+        "seconds": 2.2827,
+        "calls": 3,
+        "input": 1498,
+        "output": 163,
+        "tokens": 1661
+      },
+      {
+        "id": 24,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.9145,
+        "calls": 3,
+        "input": 1427,
+        "output": 150,
+        "tokens": 1577
+      },
+      {
+        "id": 25,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.7889,
+        "calls": 4,
+        "input": 1857,
+        "output": 217,
+        "tokens": 2074
+      },
+      {
+        "id": 26,
+        "group": "政策",
+        "errors": [],
+        "seconds": 2.059,
+        "calls": 3,
+        "input": 1483,
+        "output": 163,
+        "tokens": 1646
+      },
+      {
+        "id": 27,
+        "group": "政策",
+        "errors": [],
+        "seconds": 2.0547,
+        "calls": 3,
+        "input": 1463,
+        "output": 161,
+        "tokens": 1624
+      },
+      {
+        "id": 28,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.7016,
+        "calls": 3,
+        "input": 1518,
+        "output": 167,
+        "tokens": 1685
+      },
+      {
+        "id": 29,
+        "group": "政策",
+        "errors": [
+          "证据"
+        ],
+        "seconds": 3.2009,
+        "calls": 4,
+        "input": 2581,
+        "output": 477,
+        "tokens": 3058
+      },
+      {
+        "id": 30,
+        "group": "政策",
+        "errors": [
+          "证据"
+        ],
+        "seconds": 4.2845,
+        "calls": 4,
+        "input": 2137,
+        "output": 291,
+        "tokens": 2428
+      },
+      {
+        "id": 31,
+        "group": "政策",
+        "errors": [],
+        "seconds": 2.7826,
+        "calls": 4,
+        "input": 2404,
+        "output": 273,
+        "tokens": 2677
+      },
+      {
+        "id": 32,
+        "group": "政策",
+        "errors": [],
+        "seconds": 1.6065,
+        "calls": 3,
+        "input": 1495,
+        "output": 159,
+        "tokens": 1654
+      },
+      {
+        "id": 33,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.8423,
+        "calls": 2,
+        "input": 1106,
+        "output": 151,
+        "tokens": 1257
+      },
+      {
+        "id": 34,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.6143,
+        "calls": 2,
+        "input": 1116,
+        "output": 172,
+        "tokens": 1288
+      },
+      {
+        "id": 35,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.1379,
+        "calls": 2,
+        "input": 1106,
+        "output": 153,
+        "tokens": 1259
+      },
+      {
+        "id": 36,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.8095,
+        "calls": 2,
+        "input": 1107,
+        "output": 159,
+        "tokens": 1266
+      },
+      {
+        "id": 37,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.5769,
+        "calls": 2,
+        "input": 1074,
+        "output": 144,
+        "tokens": 1218
+      },
+      {
+        "id": 38,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.5244,
+        "calls": 2,
+        "input": 1101,
+        "output": 165,
+        "tokens": 1266
+      },
+      {
+        "id": 39,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.4545,
+        "calls": 2,
+        "input": 1094,
+        "output": 154,
+        "tokens": 1248
+      },
+      {
+        "id": 40,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.6052,
+        "calls": 2,
+        "input": 1109,
+        "output": 153,
+        "tokens": 1262
+      },
+      {
+        "id": 41,
+        "group": "混合",
+        "errors": [
+          "政策检索",
+          "额外调用"
+        ],
+        "seconds": 1.5564,
+        "calls": 2,
+        "input": 1109,
+        "output": 169,
+        "tokens": 1278
+      },
+      {
+        "id": 42,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.4789,
+        "calls": 2,
+        "input": 1100,
+        "output": 153,
+        "tokens": 1253
+      },
+      {
+        "id": 43,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.4166,
+        "calls": 2,
+        "input": 1119,
+        "output": 156,
+        "tokens": 1275
+      },
+      {
+        "id": 44,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.1262,
+        "calls": 2,
+        "input": 1111,
+        "output": 159,
+        "tokens": 1270
+      },
+      {
+        "id": 45,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.6886,
+        "calls": 2,
+        "input": 1117,
+        "output": 158,
+        "tokens": 1275
+      },
+      {
+        "id": 46,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.7097,
+        "calls": 2,
+        "input": 1103,
+        "output": 151,
+        "tokens": 1254
+      },
+      {
+        "id": 47,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.1516,
+        "calls": 2,
+        "input": 1074,
+        "output": 145,
+        "tokens": 1219
+      },
+      {
+        "id": 48,
+        "group": "混合",
+        "errors": [],
+        "seconds": 3.2083,
+        "calls": 3,
+        "input": 1932,
+        "output": 323,
+        "tokens": 2255
+      },
+      {
+        "id": 49,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.7985,
+        "calls": 2,
+        "input": 1108,
+        "output": 205,
+        "tokens": 1313
+      },
+      {
+        "id": 50,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.8981,
+        "calls": 3,
+        "input": 1520,
+        "output": 221,
+        "tokens": 1741
+      },
+      {
+        "id": 51,
+        "group": "混合",
+        "errors": [],
+        "seconds": 1.7313,
+        "calls": 3,
+        "input": 1500,
+        "output": 212,
+        "tokens": 1712
+      },
+      {
+        "id": 52,
+        "group": "混合",
+        "errors": [],
+        "seconds": 2.1708,
+        "calls": 3,
+        "input": 1521,
+        "output": 241,
+        "tokens": 1762
+      },
+      {
+        "id": 53,
+        "group": "多单",
+        "errors": [],
+        "seconds": 1.2643,
+        "calls": 1,
+        "input": 712,
+        "output": 140,
+        "tokens": 852
+      },
+      {
+        "id": 54,
+        "group": "多单",
+        "errors": [],
+        "seconds": 1.0225,
+        "calls": 1,
+        "input": 716,
+        "output": 139,
+        "tokens": 855
+      },
+      {
+        "id": 55,
+        "group": "多单",
+        "errors": [],
+        "seconds": 0.9453,
+        "calls": 1,
+        "input": 715,
+        "output": 145,
+        "tokens": 860
+      },
+      {
+        "id": 56,
+        "group": "多单",
+        "errors": [],
+        "seconds": 1.0425,
+        "calls": 1,
+        "input": 716,
+        "output": 139,
+        "tokens": 855
+      },
+      {
+        "id": 57,
+        "group": "多单",
+        "errors": [],
+        "seconds": 1.0191,
+        "calls": 1,
+        "input": 714,
+        "output": 139,
+        "tokens": 853
+      },
+      {
+        "id": 58,
+        "group": "多单",
+        "errors": [],
+        "seconds": 1.0748,
+        "calls": 1,
+        "input": 720,
+        "output": 193,
+        "tokens": 913
+      },
+      {
+        "id": 59,
+        "group": "多单",
+        "errors": [],
+        "seconds": 1.1396,
+        "calls": 1,
+        "input": 723,
+        "output": 196,
+        "tokens": 919
+      },
+      {
+        "id": 60,
+        "group": "多单",
+        "errors": [],
+        "seconds": 1.086,
+        "calls": 1,
+        "input": 719,
+        "output": 192,
+        "tokens": 911
+      },
+      {
+        "id": 61,
+        "group": "多单",
+        "errors": [],
+        "seconds": 1.3598,
+        "calls": 1,
+        "input": 717,
+        "output": 198,
+        "tokens": 915
+      },
+      {
+        "id": 62,
+        "group": "多单",
+        "errors": [],
+        "seconds": 1.2681,
+        "calls": 1,
+        "input": 716,
+        "output": 249,
+        "tokens": 965
+      },
+      {
+        "id": 63,
+        "group": "核验",
+        "errors": [],
+        "seconds": 1.1937,
+        "calls": 1,
+        "input": 716,
+        "output": 139,
+        "tokens": 855
+      },
+      {
+        "id": 64,
+        "group": "核验",
+        "errors": [],
+        "seconds": 1.0913,
+        "calls": 1,
+        "input": 714,
+        "output": 147,
+        "tokens": 861
+      },
+      {
+        "id": 65,
+        "group": "核验",
+        "errors": [],
+        "seconds": 1.5136,
+        "calls": 1,
+        "input": 707,
+        "output": 138,
+        "tokens": 845
+      },
+      {
+        "id": 66,
+        "group": "核验",
+        "errors": [],
+        "seconds": 1.8035,
+        "calls": 2,
+        "input": 1070,
+        "output": 144,
+        "tokens": 1214
+      },
+      {
+        "id": 67,
+        "group": "核验",
+        "errors": [],
+        "seconds": 1.446,
+        "calls": 2,
+        "input": 1114,
+        "output": 151,
+        "tokens": 1265
+      },
+      {
+        "id": 68,
+        "group": "核验",
+        "errors": [],
+        "seconds": 1.285,
+        "calls": 1,
+        "input": 725,
+        "output": 195,
+        "tokens": 920
+      },
+      {
+        "id": 69,
+        "group": "核验",
+        "errors": [],
+        "seconds": 2.0119,
+        "calls": 2,
+        "input": 1123,
+        "output": 213,
+        "tokens": 1336
+      },
+      {
+        "id": 70,
+        "group": "核验",
+        "errors": [],
+        "seconds": 1.1639,
+        "calls": 1,
+        "input": 712,
+        "output": 154,
+        "tokens": 866
+      },
+      {
+        "id": 71,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.4717,
+        "calls": 1,
+        "input": 710,
+        "output": 150,
+        "tokens": 860
+      },
+      {
+        "id": 72,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.0181,
+        "calls": 1,
+        "input": 713,
+        "output": 155,
+        "tokens": 868
+      },
+      {
+        "id": 73,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.6276,
+        "calls": 1,
+        "input": 709,
+        "output": 165,
+        "tokens": 874
+      },
+      {
+        "id": 74,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.3297,
+        "calls": 1,
+        "input": 708,
+        "output": 164,
+        "tokens": 872
+      },
+      {
+        "id": 75,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.1774,
+        "calls": 1,
+        "input": 709,
+        "output": 164,
+        "tokens": 873
+      },
+      {
+        "id": 76,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.2958,
+        "calls": 1,
+        "input": 714,
+        "output": 130,
+        "tokens": 844
+      },
+      {
+        "id": 77,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.838,
+        "calls": 2,
+        "input": 1119,
+        "output": 182,
+        "tokens": 1301
+      },
+      {
+        "id": 78,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.8357,
+        "calls": 2,
+        "input": 1114,
+        "output": 167,
+        "tokens": 1281
+      },
+      {
+        "id": 79,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.7053,
+        "calls": 2,
+        "input": 1111,
+        "output": 213,
+        "tokens": 1324
+      },
+      {
+        "id": 80,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.2344,
+        "calls": 1,
+        "input": 715,
+        "output": 219,
+        "tokens": 934
+      },
+      {
+        "id": 81,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.898,
+        "calls": 1,
+        "input": 717,
+        "output": 221,
+        "tokens": 938
+      },
+      {
+        "id": 82,
+        "group": "条件",
+        "errors": [],
+        "seconds": 1.6456,
+        "calls": 2,
+        "input": 1100,
+        "output": 226,
+        "tokens": 1326
+      },
+      {
+        "id": 83,
+        "group": "补参",
+        "errors": [],
+        "seconds": 2.0007,
+        "calls": 2,
+        "input": 1064,
+        "output": 121,
+        "tokens": 1185
+      },
+      {
+        "id": 84,
+        "group": "补参",
+        "errors": [],
+        "seconds": 1.9973,
+        "calls": 2,
+        "input": 1102,
+        "output": 125,
+        "tokens": 1227
+      },
+      {
+        "id": 85,
+        "group": "补参",
+        "errors": [
+          "政策检索"
+        ],
+        "seconds": 1.0972,
+        "calls": 1,
+        "input": 705,
+        "output": 109,
+        "tokens": 814
+      },
+      {
+        "id": 86,
+        "group": "补参",
+        "errors": [],
+        "seconds": 1.7471,
+        "calls": 2,
+        "input": 1097,
+        "output": 137,
+        "tokens": 1234
+      },
+      {
+        "id": 87,
+        "group": "补参",
+        "errors": [],
+        "seconds": 1.5848,
+        "calls": 2,
+        "input": 1098,
+        "output": 128,
+        "tokens": 1226
+      },
+      {
+        "id": 88,
+        "group": "补参",
+        "errors": [],
+        "seconds": 1.8603,
+        "calls": 2,
+        "input": 1105,
+        "output": 128,
+        "tokens": 1233
+      },
+      {
+        "id": 89,
+        "group": "补参",
+        "errors": [],
+        "seconds": 1.1885,
+        "calls": 1,
+        "input": 695,
+        "output": 97,
+        "tokens": 792
+      },
+      {
+        "id": 90,
+        "group": "补参",
+        "errors": [],
+        "seconds": 1.3641,
+        "calls": 1,
+        "input": 702,
+        "output": 122,
+        "tokens": 824
+      },
+      {
+        "id": 91,
+        "group": "补参",
+        "errors": [],
+        "seconds": 1.767,
+        "calls": 3,
+        "input": 1431,
+        "output": 181,
+        "tokens": 1612
+      },
+      {
+        "id": 92,
+        "group": "补参",
+        "errors": [],
+        "seconds": 3.1982,
+        "calls": 3,
+        "input": 2007,
+        "output": 350,
+        "tokens": 2357
+      },
+      {
+        "id": 93,
+        "group": "补参",
+        "errors": [],
+        "seconds": 1.5904,
+        "calls": 2,
+        "input": 1098,
+        "output": 126,
+        "tokens": 1224
+      },
+      {
+        "id": 94,
+        "group": "补参",
+        "errors": [],
+        "seconds": 2.2794,
+        "calls": 2,
+        "input": 1066,
+        "output": 154,
+        "tokens": 1220
+      },
+      {
+        "id": 95,
+        "group": "复合",
+        "errors": [],
+        "seconds": 2.5439,
+        "calls": 2,
+        "input": 1113,
+        "output": 201,
+        "tokens": 1314
+      },
+      {
+        "id": 96,
+        "group": "复合",
+        "errors": [],
+        "seconds": 2.0582,
+        "calls": 5,
+        "input": 2338,
+        "output": 296,
+        "tokens": 2634
+      },
+      {
+        "id": 97,
+        "group": "复合",
+        "errors": [],
+        "seconds": 2.2762,
+        "calls": 3,
+        "input": 1483,
+        "output": 266,
+        "tokens": 1749
+      },
+      {
+        "id": 98,
+        "group": "复合",
+        "errors": [
+          "政策检索",
+          "未完成"
+        ],
+        "seconds": 2.0674,
+        "calls": 5,
+        "input": 2227,
+        "output": 313,
+        "tokens": 2540
+      },
+      {
+        "id": 99,
+        "group": "复合",
+        "errors": [],
+        "seconds": 1.6409,
+        "calls": 2,
+        "input": 1117,
+        "output": 217,
+        "tokens": 1334
+      },
+      {
+        "id": 100,
+        "group": "复合",
+        "errors": [],
+        "seconds": 2.0751,
+        "calls": 4,
+        "input": 1877,
+        "output": 274,
+        "tokens": 2151
+      }
+    ],
+    "strict_success": 92
+  }
+}

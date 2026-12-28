@@ -165,6 +165,8 @@ class FeedbackResponse(BaseModel):
 class ChatHistoryInput(BaseModel):
     """Input for retrieving chat history."""
 
+    memory_key: str | None = Field(default=None, repr=False)
+
     thread_id: str = Field(
         description="Thread ID to persist and continue a multi-turn conversation.",
         examples=["847c6285-8fc9-4560-a83f-4e6285809254"],

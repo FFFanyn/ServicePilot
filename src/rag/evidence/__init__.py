@@ -38,7 +38,9 @@ missing_information 只描述缺失的信息，不要生成最终客服回答。
 
 
 def validate_decision(value: Any, candidates: list[dict[str, Any]]) -> EvidenceDecision:
-    decision = value if isinstance(value, EvidenceDecision) else EvidenceDecision.model_validate(value)
+    decision = (
+        value if isinstance(value, EvidenceDecision) else EvidenceDecision.model_validate(value)
+    )
     allowed = {item["chunk_id"] for item in candidates}
     if not set(decision.supported_chunk_ids).issubset(allowed):
         raise ValueError("证据编号不属于本次候选")
@@ -58,19 +60,29 @@ class DeepSeekEvidenceJudge:
             key = os.getenv("DEEPSEEK_API_KEY")
             if not key:
                 raise ValueError("未配置证据判断模型密钥")
-            self._model = ChatDeepSeek(api_key=key, model="deepseek-flash", temperature=0,
-                                       timeout=20, max_retries=0,
-                                       extra_body={"thinking": {"type": "disabled"}})
+            self._model = ChatDeepSeek(
+                api_key=key,
+                model="deepseek-flash",
+                temperature=0,
+                timeout=20,
+                max_retries=0,
+                extra_body={"thinking": {"type": "disabled"}},
+            )
         from langchain_core.messages import HumanMessage, SystemMessage
 
-        payload = {"question": question, "candidates": [
-            {key: item[key] for key in ("chunk_id", "title", "content", "source")}
-            for item in candidates
-        ]}
-        response = self._model.bind(response_format={"type": "json_object"}).invoke([
-            SystemMessage(content=SYSTEM_PROMPT),
-            HumanMessage(content=json.dumps(payload, ensure_ascii=False)),
-        ])
+        payload = {
+            "question": question,
+            "candidates": [
+                {key: item[key] for key in ("chunk_id", "title", "content", "source")}
+                for item in candidates
+            ],
+        }
+        response = self._model.bind(response_format={"type": "json_object"}).invoke(
+            [
+                SystemMessage(content=SYSTEM_PROMPT),
+                HumanMessage(content=json.dumps(payload, ensure_ascii=False)),
+            ]
+        )
         return validate_decision(json.loads(response.content), candidates)
 
 

@@ -1,0 +1,721 @@
+{
+  "all": {
+    "base": {
+      "total": {
+        "n": 100,
+        "mean": 3.3567,
+        "median": 2.0377,
+        "p95": 4.6018,
+        "success": 93,
+        "input": 119772,
+        "output": 18013,
+        "tokens": 137785,
+        "calls": 210
+      },
+      "per_turn": {
+        "n": 114,
+        "mean": 2.9445,
+        "median": 1.9947,
+        "p95": 4.6018
+      },
+      "stages": {
+        "Plan": {
+          "calls": 97,
+          "input": 68858,
+          "output": 13163
+        },
+        "evidence": {
+          "calls": 102,
+          "input": 39788,
+          "output": 3465
+        },
+        "search_policy": {
+          "calls": 1,
+          "input": 795,
+          "output": 44
+        },
+        "agent": {
+          "calls": 4,
+          "input": 5089,
+          "output": 352
+        },
+        "Answers": {
+          "calls": 6,
+          "input": 5242,
+          "output": 989
+        }
+      },
+      "groups": {
+        "复合": {
+          "n": 6,
+          "mean": 2.9108,
+          "median": 2.6326,
+          "p95": 4.1415,
+          "success": 6,
+          "input": 10552,
+          "output": 1613,
+          "tokens": 12165,
+          "calls": 22
+        },
+        "多单": {
+          "n": 12,
+          "mean": 4.9472,
+          "median": 1.3098,
+          "p95": 45.027,
+          "success": 11,
+          "input": 7872,
+          "output": 1812,
+          "tokens": 9684,
+          "calls": 11
+        },
+        "政策": {
+          "n": 22,
+          "mean": 2.9139,
+          "median": 2.223,
+          "p95": 4.6392,
+          "success": 19,
+          "input": 37614,
+          "output": 4486,
+          "tokens": 42100,
+          "calls": 71
+        },
+        "条件": {
+          "n": 15,
+          "mean": 1.9126,
+          "median": 1.6661,
+          "p95": 3.6355,
+          "success": 15,
+          "input": 12266,
+          "output": 2640,
+          "tokens": 14906,
+          "calls": 19
+        },
+        "核验": {
+          "n": 10,
+          "mean": 2.2002,
+          "median": 1.7713,
+          "p95": 4.6018,
+          "success": 10,
+          "input": 8301,
+          "output": 1586,
+          "tokens": 9887,
+          "calls": 13
+        },
+        "混合": {
+          "n": 21,
+          "mean": 3.1486,
+          "median": 2.0385,
+          "p95": 3.0668,
+          "success": 19,
+          "input": 24828,
+          "output": 3667,
+          "tokens": 28495,
+          "calls": 45
+        },
+        "补参": {
+          "n": 13,
+          "mean": 5.8627,
+          "median": 2.1882,
+          "p95": 49.6221,
+          "success": 12,
+          "input": 17631,
+          "output": 2068,
+          "tokens": 19699,
+          "calls": 28
+        },
+        "订单": {
+          "n": 1,
+          "mean": 1.7052,
+          "median": 1.7052,
+          "p95": 1.7052,
+          "success": 1,
+          "input": 708,
+          "output": 141,
+          "tokens": 849,
+          "calls": 1
+        }
+      },
+      "zero_calls": [],
+      "failed": [
+        29,
+        30,
+        32,
+        33,
+        41,
+        58,
+        93
+      ],
+      "approval_count": 4,
+      "evidence_only_turns": 1
+    },
+    "new": {
+      "total": {
+        "n": 100,
+        "mean": 1.5086,
+        "median": 1.2644,
+        "p95": 3.7886,
+        "success": 98,
+        "input": 85341,
+        "output": 11839,
+        "tokens": 97180,
+        "calls": 161
+      },
+      "per_turn": {
+        "n": 114,
+        "mean": 1.3233,
+        "median": 1.1322,
+        "p95": 3.7886
+      },
+      "stages": {
+        "Plan": {
+          "calls": 53,
+          "input": 41956,
+          "output": 7855
+        },
+        "evidence": {
+          "calls": 105,
+          "input": 40648,
+          "output": 3496
+        },
+        "Answers": {
+          "calls": 3,
+          "input": 2737,
+          "output": 488
+        }
+      },
+      "groups": {
+        "复合": {
+          "n": 6,
+          "mean": 2.0303,
+          "median": 2.3045,
+          "p95": 2.6521,
+          "success": 6,
+          "input": 9437,
+          "output": 1192,
+          "tokens": 10629,
+          "calls": 20
+        },
+        "多单": {
+          "n": 12,
+          "mean": 0.9496,
+          "median": 1.0667,
+          "p95": 1.7495,
+          "success": 12,
+          "input": 7168,
+          "output": 1569,
+          "tokens": 8737,
+          "calls": 9
+        },
+        "政策": {
+          "n": 22,
+          "mean": 1.8317,
+          "median": 1.3526,
+          "p95": 3.9091,
+          "success": 20,
+          "input": 26269,
+          "output": 2854,
+          "tokens": 29123,
+          "calls": 56
+        },
+        "条件": {
+          "n": 15,
+          "mean": 2.3385,
+          "median": 1.6405,
+          "p95": 4.8804,
+          "success": 15,
+          "input": 13473,
+          "output": 2625,
+          "tokens": 16098,
+          "calls": 19
+        },
+        "核验": {
+          "n": 10,
+          "mean": 1.073,
+          "median": 1.1426,
+          "p95": 2.3278,
+          "success": 10,
+          "input": 5941,
+          "output": 1077,
+          "tokens": 7018,
+          "calls": 9
+        },
+        "混合": {
+          "n": 21,
+          "mean": 1.2487,
+          "median": 0.9181,
+          "p95": 2.3336,
+          "success": 21,
+          "input": 15320,
+          "output": 1732,
+          "tokens": 17052,
+          "calls": 32
+        },
+        "补参": {
+          "n": 13,
+          "mean": 1.1485,
+          "median": 1.1952,
+          "p95": 2.0574,
+          "success": 13,
+          "input": 7733,
+          "output": 790,
+          "tokens": 8523,
+          "calls": 16
+        },
+        "订单": {
+          "n": 1,
+          "mean": 0.022,
+          "median": 0.022,
+          "p95": 0.022,
+          "success": 1,
+          "input": 0,
+          "output": 0,
+          "tokens": 0,
+          "calls": 0
+        }
+      },
+      "zero_calls": [
+        1,
+        2,
+        3,
+        12,
+        58,
+        64,
+        89,
+        90
+      ],
+      "failed": [
+        29,
+        32
+      ],
+      "approval_count": 4,
+      "evidence_only_turns": 37
+    }
+  },
+  "without_incidents": {
+    "base": {
+      "total": {
+        "n": 97,
+        "mean": 2.2366,
+        "median": 2.0329,
+        "p95": 4.3252,
+        "success": 93,
+        "input": 114965,
+        "output": 17655,
+        "tokens": 132620,
+        "calls": 205
+      },
+      "per_turn": {
+        "n": 114,
+        "mean": 2.9445,
+        "median": 1.9947,
+        "p95": 4.6018
+      },
+      "stages": {
+        "Plan": {
+          "calls": 96,
+          "input": 68149,
+          "output": 13046
+        },
+        "evidence": {
+          "calls": 101,
+          "input": 39393,
+          "output": 3431
+        },
+        "search_policy": {
+          "calls": 1,
+          "input": 795,
+          "output": 44
+        },
+        "agent": {
+          "calls": 1,
+          "input": 1386,
+          "output": 145
+        },
+        "Answers": {
+          "calls": 6,
+          "input": 5242,
+          "output": 989
+        }
+      },
+      "groups": {
+        "复合": {
+          "n": 6,
+          "mean": 2.9108,
+          "median": 2.6326,
+          "p95": 4.1415,
+          "success": 6,
+          "input": 10552,
+          "output": 1613,
+          "tokens": 12165,
+          "calls": 22
+        },
+        "多单": {
+          "n": 11,
+          "mean": 1.3036,
+          "median": 1.2735,
+          "p95": 2.0218,
+          "success": 11,
+          "input": 7872,
+          "output": 1812,
+          "tokens": 9684,
+          "calls": 11
+        },
+        "政策": {
+          "n": 22,
+          "mean": 2.9139,
+          "median": 2.223,
+          "p95": 4.6392,
+          "success": 19,
+          "input": 37614,
+          "output": 4486,
+          "tokens": 42100,
+          "calls": 71
+        },
+        "条件": {
+          "n": 15,
+          "mean": 1.9126,
+          "median": 1.6661,
+          "p95": 3.6355,
+          "success": 15,
+          "input": 12266,
+          "output": 2640,
+          "tokens": 14906,
+          "calls": 19
+        },
+        "核验": {
+          "n": 10,
+          "mean": 2.2002,
+          "median": 1.7713,
+          "p95": 4.6018,
+          "success": 10,
+          "input": 8301,
+          "output": 1586,
+          "tokens": 9887,
+          "calls": 13
+        },
+        "混合": {
+          "n": 20,
+          "mean": 2.1025,
+          "median": 2.0357,
+          "p95": 2.7439,
+          "success": 19,
+          "input": 24119,
+          "output": 3550,
+          "tokens": 27669,
+          "calls": 44
+        },
+        "补参": {
+          "n": 12,
+          "mean": 2.2161,
+          "median": 2.1512,
+          "p95": 3.4424,
+          "success": 12,
+          "input": 13533,
+          "output": 1827,
+          "tokens": 15360,
+          "calls": 24
+        },
+        "订单": {
+          "n": 1,
+          "mean": 1.7052,
+          "median": 1.7052,
+          "p95": 1.7052,
+          "success": 1,
+          "input": 708,
+          "output": 141,
+          "tokens": 849,
+          "calls": 1
+        }
+      },
+      "zero_calls": [],
+      "failed": [
+        29,
+        30,
+        32,
+        41
+      ],
+      "approval_count": 4,
+      "evidence_only_turns": 1
+    },
+    "new": {
+      "total": {
+        "n": 97,
+        "mean": 1.5292,
+        "median": 1.2817,
+        "p95": 3.9091,
+        "success": 95,
+        "input": 84555,
+        "output": 11771,
+        "tokens": 96326,
+        "calls": 159
+      },
+      "per_turn": {
+        "n": 114,
+        "mean": 1.3233,
+        "median": 1.1322,
+        "p95": 3.7886
+      },
+      "stages": {
+        "Plan": {
+          "calls": 53,
+          "input": 41956,
+          "output": 7855
+        },
+        "evidence": {
+          "calls": 103,
+          "input": 39862,
+          "output": 3428
+        },
+        "Answers": {
+          "calls": 3,
+          "input": 2737,
+          "output": 488
+        }
+      },
+      "groups": {
+        "复合": {
+          "n": 6,
+          "mean": 2.0303,
+          "median": 2.3045,
+          "p95": 2.6521,
+          "success": 6,
+          "input": 9437,
+          "output": 1192,
+          "tokens": 10629,
+          "calls": 20
+        },
+        "多单": {
+          "n": 11,
+          "mean": 1.0332,
+          "median": 1.1265,
+          "p95": 1.7495,
+          "success": 11,
+          "input": 7168,
+          "output": 1569,
+          "tokens": 8737,
+          "calls": 9
+        },
+        "政策": {
+          "n": 22,
+          "mean": 1.8317,
+          "median": 1.3526,
+          "p95": 3.9091,
+          "success": 20,
+          "input": 26269,
+          "output": 2854,
+          "tokens": 29123,
+          "calls": 56
+        },
+        "条件": {
+          "n": 15,
+          "mean": 2.3385,
+          "median": 1.6405,
+          "p95": 4.8804,
+          "success": 15,
+          "input": 13473,
+          "output": 2625,
+          "tokens": 16098,
+          "calls": 19
+        },
+        "核验": {
+          "n": 10,
+          "mean": 1.073,
+          "median": 1.1426,
+          "p95": 2.3278,
+          "success": 10,
+          "input": 5941,
+          "output": 1077,
+          "tokens": 7018,
+          "calls": 9
+        },
+        "混合": {
+          "n": 20,
+          "mean": 1.2686,
+          "median": 1.0112,
+          "p95": 2.3336,
+          "success": 20,
+          "input": 14933,
+          "output": 1698,
+          "tokens": 16631,
+          "calls": 31
+        },
+        "补参": {
+          "n": 12,
+          "mean": 1.1072,
+          "median": 1.1654,
+          "p95": 2.0574,
+          "success": 12,
+          "input": 7334,
+          "output": 756,
+          "tokens": 8090,
+          "calls": 15
+        },
+        "订单": {
+          "n": 1,
+          "mean": 0.022,
+          "median": 0.022,
+          "p95": 0.022,
+          "success": 1,
+          "input": 0,
+          "output": 0,
+          "tokens": 0,
+          "calls": 0
+        }
+      },
+      "zero_calls": [
+        1,
+        2,
+        3,
+        12,
+        64,
+        89,
+        90
+      ],
+      "failed": [
+        29,
+        32
+      ],
+      "approval_count": 4,
+      "evidence_only_turns": 35
+    }
+  },
+  "retry_only": {
+    "base": {
+      "total": {
+        "n": 3,
+        "mean": 2.05,
+        "median": 2.2297,
+        "p95": 2.2807,
+        "success": 3,
+        "input": 2924,
+        "output": 470,
+        "tokens": 3394,
+        "calls": 5
+      },
+      "per_turn": {
+        "n": 5,
+        "mean": 1.23,
+        "median": 1.6397,
+        "p95": 2.2322
+      },
+      "stages": {
+        "Plan": {
+          "calls": 3,
+          "input": 2130,
+          "output": 402
+        },
+        "evidence": {
+          "calls": 2,
+          "input": 794,
+          "output": 68
+        }
+      },
+      "groups": {
+        "多单": {
+          "n": 1,
+          "mean": 1.6397,
+          "median": 1.6397,
+          "p95": 1.6397,
+          "success": 1,
+          "input": 720,
+          "output": 193,
+          "tokens": 913,
+          "calls": 1
+        },
+        "混合": {
+          "n": 1,
+          "mean": 2.2297,
+          "median": 2.2297,
+          "p95": 2.2297,
+          "success": 1,
+          "input": 1106,
+          "output": 151,
+          "tokens": 1257,
+          "calls": 2
+        },
+        "补参": {
+          "n": 1,
+          "mean": 2.2807,
+          "median": 2.2807,
+          "p95": 2.2807,
+          "success": 1,
+          "input": 1098,
+          "output": 126,
+          "tokens": 1224,
+          "calls": 2
+        }
+      },
+      "zero_calls": [],
+      "failed": [],
+      "approval_count": 0,
+      "evidence_only_turns": 0
+    },
+    "new": {
+      "total": {
+        "n": 3,
+        "mean": 0.5794,
+        "median": 0.7609,
+        "p95": 0.8902,
+        "success": 3,
+        "input": 786,
+        "output": 68,
+        "tokens": 854,
+        "calls": 2
+      },
+      "per_turn": {
+        "n": 5,
+        "mean": 0.3476,
+        "median": 0.087,
+        "p95": 0.8902
+      },
+      "stages": {
+        "evidence": {
+          "calls": 2,
+          "input": 786,
+          "output": 68
+        }
+      },
+      "groups": {
+        "多单": {
+          "n": 1,
+          "mean": 0.087,
+          "median": 0.087,
+          "p95": 0.087,
+          "success": 1,
+          "input": 0,
+          "output": 0,
+          "tokens": 0,
+          "calls": 0
+        },
+        "混合": {
+          "n": 1,
+          "mean": 0.8902,
+          "median": 0.8902,
+          "p95": 0.8902,
+          "success": 1,
+          "input": 387,
+          "output": 34,
+          "tokens": 421,
+          "calls": 1
+        },
+        "补参": {
+          "n": 1,
+          "mean": 0.7609,
+          "median": 0.7609,
+          "p95": 0.7609,
+          "success": 1,
+          "input": 399,
+          "output": 34,
+          "tokens": 433,
+          "calls": 1
+        }
+      },
+      "zero_calls": [
+        58
+      ],
+      "failed": [],
+      "approval_count": 0,
+      "evidence_only_turns": 2
+    }
+  }
+}

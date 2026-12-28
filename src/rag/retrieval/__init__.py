@@ -13,10 +13,10 @@ from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 
-from rag.documents import POLICY_PATH, load_policy_chunks
-from rag.embeddings import FastEmbedChineseEmbeddings
-from rag.lexical import BM25Index, _lexical_overlap
-from rag.rerank import OnnxPolicyReranker, Reranker
+from rag.indexing.documents import POLICY_PATH, load_policy_chunks
+from rag.indexing.embeddings import FastEmbedChineseEmbeddings
+from rag.retrieval.lexical import BM25Index, _lexical_overlap
+from rag.reranking.rerank import OnnxPolicyReranker, Reranker
 
 DEFAULT_CHROMA_PATH = Path("data/chroma")
 COLLECTION_NAME = "customer_service_policy"
@@ -160,7 +160,9 @@ class PolicyKnowledgeBase:
                 lexical_overlaps[chunk_id] = _lexical_overlap(query, document)
                 # A single accidental bigram (for example "处理") should not
                 # override a strong semantic match from the dense retriever.
-                lexical_weight = 1.0 if method == "lexical" else min(1.0, lexical_overlaps[chunk_id] * 2)
+                lexical_weight = (
+                    1.0 if method == "lexical" else min(1.0, lexical_overlaps[chunk_id] * 2)
+                )
                 scores[chunk_id] = scores.get(chunk_id, 0.0) + lexical_weight / (10 + rank)
 
         ordered_ids = sorted(scores, key=scores.get, reverse=True)
@@ -182,10 +184,14 @@ class PolicyKnowledgeBase:
                 for chunk_id in candidate_ids
             ]
             values = self._reranker.score(query, candidate_texts)
-            if len(values) != len(candidate_ids) or not all(math.isfinite(value) for value in values):
+            if len(values) != len(candidate_ids) or not all(
+                math.isfinite(value) for value in values
+            ):
                 raise ValueError("重排模型返回的分数数量或内容无效")
             rerank_scores = dict(zip(candidate_ids, values, strict=True))
-            ordered_ids = sorted(candidate_ids, key=lambda chunk_id: rerank_scores[chunk_id], reverse=True)
+            ordered_ids = sorted(
+                candidate_ids, key=lambda chunk_id: rerank_scores[chunk_id], reverse=True
+            )
             rerank_ranks = {chunk_id: rank for rank, chunk_id in enumerate(ordered_ids, 1)}
         ordered_ids = ordered_ids[:top_k]
         return [
@@ -195,7 +201,11 @@ class PolicyKnowledgeBase:
                 "source": str(documents[chunk_id].metadata["source"]),
                 "chunk_id": chunk_id,
                 "score": round(scores[chunk_id], 4),
-                **({"rerank_score": rerank_scores[chunk_id], "rerank_rank": rerank_ranks[chunk_id]} if use_reranker else {}),
+                **(
+                    {"rerank_score": rerank_scores[chunk_id], "rerank_rank": rerank_ranks[chunk_id]}
+                    if use_reranker
+                    else {}
+                ),
                 "dense_rank": dense_ranks.get(chunk_id),
                 "dense_relevance": (
                     round(dense_relevance[chunk_id], 4) if chunk_id in dense_relevance else None

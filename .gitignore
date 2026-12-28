@@ -202,3 +202,6 @@ privatecredentials/*
 # Local review and personal preparation artifacts
 tmp/
 reports/
+
+# Local project archives may contain environment files
+ecommerce-support-agent.zip

@@ -1,6 +1,6 @@
 """Business tools for the DeepSeek ecommerce customer-support agent."""
 
-from customer_support.store import (
+from infrastructure.repositories.orders import (
     create_support_ticket,
     get_order_status,
     initialize_database,

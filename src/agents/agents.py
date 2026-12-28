@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.pregel import Pregel
 
-from agents.customer_support_agent import customer_support_agent
+from agents.customer_agent import customer_support_agent
 from agents.lazy_agent import LazyLoadingAgent
 from schema import AgentInfo
 

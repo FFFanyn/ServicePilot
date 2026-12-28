@@ -1,0 +1,78 @@
+[
+  [
+    "单据双查",
+    "ORD1001 手机尾号8821，物流到哪了？还能退款吗？",
+    "logistics refund",
+    "get_order_status check_refund_eligibility"
+  ],
+  [
+    "两笔订单",
+    "ORD1001 尾号8821，ORD1002 尾号8821，分别查一下物流。",
+    "logistics logistics",
+    "get_order_status get_order_status"
+  ],
+  [
+    "两笔退款",
+    "ORD1002 尾号8821，ORD1003 尾号8821，分别看能否退款。",
+    "refund refund",
+    "check_refund_eligibility check_refund_eligibility"
+  ],
+  [
+    "条件成立",
+    "ORD1003 尾号8821，能退款吗？如果不能退就转人工。",
+    "refund ticket",
+    "check_refund_eligibility",
+    true
+  ],
+  [
+    "条件不成立",
+    "ORD1002 尾号8821，能退款吗？如果不能退就转人工。",
+    "refund ticket",
+    "check_refund_eligibility"
+  ],
+  [
+    "核验失败",
+    "ORD1002 尾号0000，能退款吗？如果不能退就转人工。",
+    "refund ticket",
+    "check_refund_eligibility"
+  ],
+  [
+    "签收后判断",
+    "ORD1001 尾号8821，查订单状态，如果已签收再判断退款资格。",
+    "order refund",
+    "get_order_status"
+  ],
+  [
+    "缺参恢复",
+    [
+      "查订单状态，另外发票最晚多少天可以开？",
+      "ORD1002 尾号8821"
+    ],
+    "order policy",
+    "search_policy get_order_status"
+  ],
+  [
+    "双政策",
+    "电子产品保修多久？发票最晚多少天能申请？",
+    "policy policy",
+    "search_policy search_policy"
+  ],
+  [
+    "混合三问",
+    "ORD1002 手机尾号8821，物流到哪了，还能退款吗？另外发票最晚多少天能申请？",
+    "logistics refund policy",
+    "get_order_status check_refund_eligibility search_policy"
+  ],
+  [
+    "同主题双问",
+    "银行卡退款多久到账，第三方支付退款又要等多久？",
+    "policy policy",
+    "search_policy search_policy"
+  ],
+  [
+    "跨单核验",
+    "ORD1001 尾号8821，ORD1002 尾号0000，分别查一下物流。",
+    "logistics logistics",
+    "get_order_status get_order_status"
+  ]
+]

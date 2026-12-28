@@ -21,6 +21,36 @@
 - 通过本地初始化、CSV 直接导入、FastAPI/SSE 与 Streamlit 进程完成部署，
   MySQL 业务数据与 SQLite 对话检查点分开管理。
 
+## 多意图客服
+
+同一条消息可以同时咨询多个政策、查询不同订单，或按退款结果决定是否申请人工处理。
+例如“订单 ORD1001 手机尾号 8821，物流到哪了？还能退吗？另外，发票怎么开？”
+多订单请逐笔写明订单号和对应尾号。缺少凭据时，先处理其他问题，在同一会话下一轮补充即可。
+
+- [任务计划](src/orchestration/task_schema.py)通过主题、连接词和多个订单号筛选复合请求。
+  纯补参直接恢复待办，明确独立的政策问句可按规则拆分，其余交给模型。
+  校验任务编号、循环依赖、条件来源和订单绑定后才执行。
+- [分项回复](src/orchestration/fast_answers.py)直接展示可确定的订单状态、退款结论，
+  并引用证据充分且仅有一条短引用的政策原文。其余问题才调用汇总模型。
+  [结果生成评测](evaluation/multi_100_report.md)记录了前一版的优化效果。
+- [多意图规划器](src/orchestration/planner.py)逐项区分公共规则与具体订单。
+  对无上下文、各项均明确的独立只读请求直接规划，凭据只绑定到订单任务。
+  条件、指代、写入或含糊请求交给模型。[100 条同集配对复测](evaluation/planner_100_report.md)
+  同时报告全样本和剔除三对外部调用异常后的结果。
+- [调度器](src/orchestration/scheduler.py)使用 LangGraph 工具节点分批并发，
+  每批最多 4 个只读调用，每轮计划最多 5 项，最多包含 1 个工单。每批完成后检查后续依赖。
+  未启用物流 MCP 时用订单工具查询物流。工单单独申请确认，确认或取消后汇总结果。
+- 只读调用等待上限为 30 秒，超时不代表同步后台线程已经停止。规划和汇总分别限时 45 秒。
+  多意图答复通过 SSE 完整消息返回，内部规划不逐字展示。单意图沿用原有调用流程。
+- 规则筛选和模型拆分均可能漏识别。超过五项请拆分提问。条件支持前置成功、已签收、
+  符合退款条件和不符合退款条件。规划校验失败时不会执行该计划。
+
+离线回归测试使用模拟模型和工具，不需要外部模型服务。
+
+```bash
+.venv/bin/python -m pytest tests/customer_support/test_multi_intent.py -q
+```
+
 ## 架构
 
 ```mermaid
@@ -100,6 +130,29 @@ uv run python scripts/evaluate_agent.py --report evaluation/agent_local.json
 模型固定使用 `deepseek-flash`，缺少密钥时启动失败，不会回退到离线回复。
 不要将真实凭据提交到 Git。
 
+## 跨会话记忆与上下文压缩
+
+客服页面侧栏的「跨会话记忆」默认关闭。点击「生成新密钥」，私下保存密钥，再点击
+「启用或恢复记忆」。启用、切换或关闭记忆都会新建会话。如有待确认工单，请先完成确认或取消。
+
+1. 发送「以后回答简洁一点」，再发送「我的耳机左耳没有声音，想换货」。
+2. 点击「New Chat」，发送「继续上次的问题」。刷新页面或重启服务后，可输入原密钥恢复偏好和主题。
+3. 发送「忘记我的偏好」仅移除回答偏好，发送「清除长期记忆」删除该密钥下的偏好和主题。
+   关闭记忆不会删除数据。清除长期记忆不删除历史会话，验证清除效果请新建会话。
+
+长期记忆使用独立的 `data/conversation_memory.sqlite3`，仅保存简洁或详细的回答偏好和
+最近一次可识别的咨询标签。标签在 7 天后失效，下次访问该档案时清理。规则匹配可能遗漏细节，
+无法恢复完整任务、历史授权或实时订单状态。密钥持有者可读取对应记忆，请勿分享或放进网址。
+这是本地单机方案，未接入账号认证。
+
+接口调用时在 `agent_config.memory_key` 传入由 `secrets.token_hex(32)` 生成的密钥。
+换会话使用相同密钥和新的 `thread_id`。调用 `/history` 时将 `memory_key` 放在请求体顶层，
+同时传入原始 `thread_id`。不传密钥时只使用普通会话。
+
+上下文压缩对客服默认开启。每次模型调用保留最近最多 8 个用户轮次，消息预算约 4096 个
+词元，不含系统提示和工具定义。更早轮次压缩为最多 5 个主题标签。当前轮次及其工具调用链
+始终完整保留，单轮可能超过预算。压缩仅影响模型输入，检查点保留完整历史。
+
 ## 本地 MySQL 运行
 
 预先创建 ecommerce_support 数据库，填写 .env 中的 MYSQL_*，并设置
@@ -117,15 +170,27 @@ uv run python scripts/import_olist.py --database ecommerce_support
 ## 主要目录
 
 ```text
-src/customer_support/    RAG、业务规则、订单与工单数据访问
-src/agents/              LangGraph 客服 Agent 与工具路由
-src/service/             FastAPI、SSE、鉴权与就绪检查
+src/api/                 FastAPI、鉴权、流式响应与数据库路由
+src/agents/              客服图、提示词和中间件
+src/orchestration/       规划、依赖校验、调度、异常隔离和分项汇总
+src/domain/              订单凭据、退款、工单和审批规则
+src/tools/               客服工具定义与注册
+src/rag/                 索引、检索、重排和证据判断
+src/memory/              会话检查点、用户记忆和上下文
+src/infrastructure/      数据库连接、仓储、Redis、MCP 和模型适配
+src/observability/       路由与工具调用追踪
+src/frontend/            Streamlit 客服和数据库浏览页面
+src/customer_support/    原业务模块兼容入口
+src/service/             原服务兼容入口
 scripts/                 数据迁移、评测和部署验收脚本
 tests/customer_support/  客服场景单元测试
-evaluation/              固定评测集与结果
+evaluation/              固定评测集、基线、评测程序、指标与结果
 data/policies/           示例政策知识库
 docs/                    数据、部署和问题排查记录
 ```
+
+服务入口为 `api.app:app`，原有 `service:app`、Streamlit 和脚本命令仍可使用。
+新功能请在上表对应模块中实现。详见[模块边界与回归方法](docs/architecture-refactor.md)。
 
 ## 安全与边界
 
